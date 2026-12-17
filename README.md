@@ -1,30 +1,72 @@
 # Limo website
 
 Black car and chauffeur booking site. Built from a Google Stitch design draft
-("Aurelia Chauffeur"), with the fabricated content stripped out.
+("Aurelia Chauffeur"), rebuilt on Next.js with the fabricated content stripped
+out.
 
-**Status:** design draft. Not ready to publish — see *Before launch* below.
+**Status:** pre-launch. Not ready to publish — see *Before launch* below.
 
 ---
 
-## What is here
+## Stack
+
+| | |
+|---|---|
+| Framework | Next.js 15, App Router, plain JavaScript |
+| Styling | Tailwind CSS 3, compiled (no CDN) |
+| Rendering | Every page prerendered to static HTML at build time |
+| Hosting | Vercel (detects Next.js automatically — no `vercel.json` needed) |
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build; prints the route table
+```
+
+---
+
+## Where things live
 
 ```
-index.html                  Homepage — booking widget, fare calculator, services,
-                            fleet, how it works, cities, FAQ
-pages/airport-transfers.html
-pages/booking.html          Checkout and confirmation flow
-pages/cities.html           City and airport directory
-pages/corporate-events.html Corporate roadshows and weddings
-pages/fleet.html            Fleet and cabin showcase
-pages/ride-tracking.html    Live ride tracking and chauffeur profile
-assets/js/rate-card.js      ⚠️ Every price on the site comes from this one file
-docs/design-system.md       Colours, type scale, spacing, components
+lib/site.js            Brand, domain, phone, email, nav. ⚠️ Change these ONCE here.
+lib/cities.js          One entry per city. Adding a city = adding an object.
+lib/rate-card.js       ⚠️ Every price on the site comes from this one file.
+lib/schema.js          JSON-LD builders. No LocalBusiness, no AggregateRating.
+
+components/Header.js   Site header + mobile menu
+components/Footer.js   Footer, links read from lib/site.js and lib/cities.js
+components/Breadcrumb.js
+components/Faq.js      Renders the questions that feed FAQPage schema
+components/Schema.js   Emits one JSON-LD block per page
+
+app/layout.js          Fonts, header, footer, Organization + WebSite schema
+app/page.js            Homepage
+app/[state]/[city]/    City pages, generated from lib/cities.js
+app/services/…         Five service pages
+app/sitemap.js         Sitemap, generated from real routes
+app/robots.js          robots.txt, generated
+
+docs/design-system.md  Colours, type scale, spacing, components
+docs/url-structure.md  URL conventions
+docs/parked-*.html     Archived draft sections, not served
 ```
 
-Styling is Tailwind via CDN. Fonts are Cormorant Garamond (display) and
-Plus Jakarta Sans (UI), loaded from Google Fonts. No build step — open
-`index.html` in a browser.
+### Why this shape
+
+The previous version repeated the header, footer, Tailwind config and schema
+in all 21 HTML files. One restructure silently dropped the JSON-LD from every
+page and left five pages with no breadcrumb, because each file had to be
+edited by hand. The chrome and the schema now come from one place each, so
+that class of bug cannot recur.
+
+---
+
+## URL structure
+
+City pages are state-first: `/pennsylvania/philadelphia`, `/florida/tampa`.
+There are deliberately **no** `/pennsylvania` hub pages — a hub for a single
+city would be a near-duplicate of that city's page. Add hubs once a state has
+three or four cities.
 
 ---
 
@@ -45,48 +87,56 @@ Plus Jakarta Sans (UI), loaded from Google Fonts. No build step — open
 ## What was removed from the Stitch draft, and why
 
 The draft looked finished but contained claims that cannot go on a live site.
-All of it has been taken out or replaced:
 
 | Removed | Why |
 |---|---|
 | "Rated 4.9 / 5 · Verified Reviews" badges | There are no reviews yet. Publishing a rating you do not have is a fake review claim. |
-| Live dispatch ticker (`JFK → MIDTOWN · FLIGHT UA842 TRACKED`) | Fabricated live telemetry. No rides are running. Replaced with a static strip of true statements. |
-| "25+ metro hubs", "25+ major cities" | The real number is three. |
-| "Every chauffeur passes FBI fingerprinting, commercial DOT checks, and diplomatic protocol training" | Unverifiable claim about vetting that has not happened. Replaced with what an operator can actually stand behind. |
-| Chauffeur "Marcus Vance", plate `AUR-580` | A named person and plate presented as a real assignment. Now a clearly generic example. |
+| Live dispatch ticker (`JFK → MIDTOWN · FLIGHT UA842 TRACKED`) | Fabricated live telemetry. No rides are running. |
+| "25+ metro hubs", "25+ major cities" | The real number is five. |
+| "Every chauffeur passes FBI fingerprinting, commercial DOT checks, and diplomatic protocol training" | Unverifiable claim about vetting that has not happened. |
+| Chauffeur "Marcus Vance", plate `AUR-580` | A named person and plate presented as a real assignment. |
 | Phone number `(571) 578-0000` | **This is Genius Limo's real published number**, copied into the draft by Stitch. Replaced with a placeholder. |
-| All prices (`$95`, `$240`, `$295`, `+$35` …) | Invented by the design tool. Moved into `assets/js/rate-card.js` as clearly flagged placeholders. |
+| All prices (`$95`, `$240`, `$295`, `+$35` …) | Invented by the design tool. Moved into `lib/rate-card.js` as flagged placeholders. |
+| Coverage of Los Angeles, Miami, Chicago, San Francisco, New York, Washington DC | Eleven cities claimed, five actually planned. Found during the Next.js migration. |
+| Six "confirmed flat-rate corridors" (JFK→Manhattan, LAX→Beverly Hills, …) | Routes in cities with no operator and no page. |
+| "Direct ramp-side coordination with Signature, Atlantic, or Jet Aviation FBOs" | Named real aviation companies as partners. No such arrangement exists. |
+| `Washington Dulles (BNA)` | Factually wrong: BNA is Nashville, Dulles is IAD. Appeared in four files. |
 
 ---
 
 ## Before launch
 
-Work through these. The first four are blockers.
+The first four are blockers.
 
-1. **Replace every rate.** Open `assets/js/rate-card.js`, get real costs from
-   your operator partner, add your margin, then set `ready: true`. Nothing
-   else needs editing — every price on every page reads from that file.
+1. **Replace every rate.** Open `lib/rate-card.js`, get real costs from the
+   operator partner, add the margin, then set `ready: true`. Nothing else needs
+   editing — every price reads from that file, and no price renders while
+   `ready` is false.
 
-2. **Replace the images.** All photography currently points at
+2. **Replace the images.** Photography still points at
    `lh3.googleusercontent.com/aida/…`, which are Stitch's generated images on
    Google's CDN. Those URLs will stop working and their commercial licensing is
-   not established. Shoot or license your own, put them in `assets/img/`, and
+   not established. Shoot or license your own, put them in `public/img/`, and
    repoint every `<img src>`.
 
-3. **Replace the brand.** The draft is branded "Aurelia Limo". Swap the name,
-   logo mark and `booking@aurelialimo.com` once the real name is registered.
+3. **Replace the brand and contact details.** All four live in `lib/site.js`:
+   `name`, `url`, `phone`, `email`. `(615) 555-0100` is in the
+   reserved-for-fiction `555-01xx` range. `https://example.com` must become the
+   real domain — the sitemap, robots.txt and all schema read from it.
 
-4. **Replace the phone number.** `(615) 555-0100` is a placeholder in the
-   reserved-for-fiction `555-01xx` range. Use a real line that is answered 24/7.
+4. **Give each city page its own content.** The five city pages currently share
+   one template with the city name swapped. Google treats swap-the-name pages
+   as scaled content. Each needs its own routes, drive times, events and local
+   detail before the site is pushed in search.
 
-5. Confirm the commercial insurance figure in `rate-card.js` against your
+5. Confirm the commercial insurance figure in `lib/rate-card.js` against the
    operator's certificate of insurance.
 
-6. Add the policy pages the footer links to: cancellation, terms, privacy,
-   operator insurance.
+6. Confirm or remove the wait-time promises (30 min domestic, 60 min
+   international) — these depend on the operator agreement.
 
-7. Add `Organization` and `Service` schema. Do **not** add `LocalBusiness`
-   schema or `AggregateRating` until there is a real address and real reviews.
+7. Add the policy pages the footer links to: cancellation, terms, privacy,
+   operator insurance.
 
 ---
 
@@ -95,5 +145,6 @@ Work through these. The first four are blockers.
 - There is an unused private repo on this account called
   `limo-website-test-delete-me`, created while checking access. It can be
   deleted from GitHub.
-- Tailwind is loaded from a CDN, which is fine for a draft. Compile it before
-  launch so the site is not depending on a third-party script at runtime.
+- Fonts load from Google Fonts via `<link>`. Switching to `next/font` would
+  self-host them and remove a render-blocking request; point the
+  `--font-display` / `--font-sans` variables in `app/globals.css` at it.

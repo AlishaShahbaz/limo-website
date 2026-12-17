@@ -10,17 +10,17 @@ export default function Header() {
   return (
     <header className="w-full bg-obsidian border-b border-obsidian-border sticky top-0 z-40">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-3 shrink-0">
+        <Link href="/" className="flex items-center gap-3 min-w-0">
           <div className="w-9 h-9 rounded-md border border-champagne flex items-center justify-center">
             <span className="font-display text-xl font-semibold text-champagne">
               {site.name.charAt(0)}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-bold tracking-widest uppercase text-ivory">
+            <span className="text-sm font-bold tracking-widest uppercase text-ivory truncate">
               {site.name}
             </span>
-            <span className="text-xs text-ivory-muted tracking-wider uppercase">
+            <span className="hidden sm:block text-xs text-ivory-muted tracking-wider uppercase">
               {site.tagline}
             </span>
           </div>
@@ -38,7 +38,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
           <a
             href={site.phoneHref}
             className="hidden xl:flex items-center gap-2 text-sm text-ivory-muted hover:text-ivory tabular-nums transition-colors"
@@ -50,7 +50,7 @@ export default function Header() {
           </a>
           <Link
             href="/booking"
-            className="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors"
+            className="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-xs sm:text-sm px-3 sm:px-5 py-2.5 rounded-lg transition-colors whitespace-nowrap"
           >
             Get a Flat Rate
           </Link>

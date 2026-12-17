@@ -34,13 +34,15 @@ export default function HomePage() {
             <div className="flex flex-col gap-3">
               <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-obsidian-card border border-obsidian-border">
                 <span className="material-symbols-outlined text-sm text-champagne" style={{fontVariationSettings: '&#39'}} aria-hidden="true">star</span>
-                <span className="text-xs font-medium text-ivory-muted tabular-nums">Nashville · Charlotte · Philadelphia</span>
+                <span className="text-xs font-medium text-ivory-muted">{cities.map((c) => c.cityName).join(' \u00b7 ')}</span>
               </div>
               <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">
                 Luxury Black Car &amp; Chauffeur Service
               </h1>
               <p className="text-sm lg:text-base text-ivory-muted leading-relaxed">
-                Private airport transfers, corporate travel, weddings and hourly standby in Nashville, Charlotte and Philadelphia.
+                Private airport transfers, corporate travel, weddings and hourly standby in{' '}
+                {cities.slice(0, -1).map((c) => c.cityName).join(', ')} and{' '}
+                {cities[cities.length - 1].cityName}.
               </p>
             </div>
 

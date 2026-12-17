@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { cities } from '@/lib/cities';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
@@ -19,7 +20,7 @@ const trail = [
 const faqs = [
   { q: 'What happens if my flight is delayed or lands early?', a: 'We adjust your chauffeur\'s staging time automatically using live FAA flight data—there is no extra charge for flight delays.' },
   { q: 'Where do I meet my chauffeur for Inside Meet & Greet?', a: 'For domestic arrivals, your chauffeur waits at your designated baggage carousel. For international flights, they meet you immediately outside the customs exit doors.' },
-  { q: 'Do you coordinate with private FBO terminals?', a: 'Yes. Provide your tail number and FBO name (such as Signature, Atlantic, or Jet Aviation) and we arrange ramp-side access where airport security permits.' },
+  { q: 'Do you coordinate with private FBO terminals?', a: 'Yes. Give us the tail number and the FBO name and we arrange ramp-side access where airport security permits it. Access rules differ by airport, so confirm with us when you book.' },
 ];
 
 export default function ServicesAirportTransfersPage() {
@@ -35,7 +36,7 @@ export default function ServicesAirportTransfersPage() {
           <div className="lg:col-span-6 flex flex-col gap-6">
             <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-obsidian-card border border-obsidian-border">
               <span className="w-2 h-2 rounded-full bg-emerald-status"></span>
-              <span className="text-xs font-medium text-ivory-muted uppercase tracking-wider">FAA &amp; FBO Radar Sync Active</span>
+              <span className="text-xs font-medium text-ivory-muted uppercase tracking-wider">Flight numbers tracked on every airport booking</span>
             </div>
 
             <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">
@@ -52,7 +53,7 @@ export default function ServicesAirportTransfersPage() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Arrival Airport</span>
                   <div className="flex items-center gap-2.5 bg-obsidian-card border border-obsidian-border focus-within:border-champagne rounded-xl px-3.5 py-2.5">
                     <span className="material-symbols-outlined text-lg text-champagne" aria-hidden="true">flight_land</span>
-                    <input type="text" value="Washington Dulles (BNA)" className="w-full bg-transparent border-0 p-0 text-sm text-ivory focus:ring-0" />
+                    <input type="text" defaultValue="Nashville International (BNA)" className="w-full bg-transparent border-0 p-0 text-sm text-ivory focus:ring-0" />
                   </div>
                 </label>
 
@@ -60,7 +61,7 @@ export default function ServicesAirportTransfersPage() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Flight / Tail Number</span>
                   <div className="flex items-center gap-2.5 bg-obsidian-card border border-obsidian-border focus-within:border-champagne rounded-xl px-3.5 py-2.5">
                     <span className="material-symbols-outlined text-lg text-champagne" aria-hidden="true">airplane_ticket</span>
-                    <input id="flight-input" type="text" value="UA 842" placeholder="e.g. UA 842 or N418QS" className="w-full bg-transparent border-0 p-0 text-sm tabular-nums text-ivory focus:ring-0" />
+                    <input id="flight-input" type="text" defaultValue="UA 842" placeholder="e.g. UA 842 or N418QS" className="w-full bg-transparent border-0 p-0 text-sm tabular-nums text-ivory focus:ring-0" />
                   </div>
                 </label>
               </div>
@@ -69,7 +70,7 @@ export default function ServicesAirportTransfersPage() {
                 <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Destination Address</span>
                 <div className="flex items-center gap-2.5 bg-obsidian-card border border-obsidian-border focus-within:border-champagne rounded-xl px-3.5 py-2.5">
                   <span className="material-symbols-outlined text-lg text-champagne" aria-hidden="true">location_on</span>
-                  <input type="text" value="The Hay-Adams, Downtown Washington DC" className="w-full bg-transparent border-0 p-0 text-sm text-ivory focus:ring-0" />
+                  <input type="text" defaultValue="Downtown Nashville" className="w-full bg-transparent border-0 p-0 text-sm text-ivory focus:ring-0" />
                 </div>
               </label>
 
@@ -91,27 +92,6 @@ export default function ServicesAirportTransfersPage() {
               <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbj2SjPs4M6-76o6oRROyyZdhw_glpOseKMHBLEv2itRGo0HWF8OTmjvzBX3fBN8d4h7CSGscsdR8gKTktIcsHn95Y7Ul4JBiv98MmrrnqECs9b-GKaQnsoaKElGMhNYBPhtw2cu1PFeZbu63-MWdny5OJbxwYPE4XAJG_GQltDOjvD-lje_aFzkexr0DjkRQuzCTb_F4BfgfRd7jyD4JgVDjkAtJVOE0M2vKwBeNslBBMCvj7xVzCsBBojL45O_8" alt="Uniformed chauffeur greeting traveler beside a black luxury SUV at an airport terminal" className="w-full aspect-[4/3] object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/15 to-transparent"></div>
 
-              {/* Live Arrivals Radar Overlay */}
-              <div className="absolute bottom-4 left-4 right-4 bg-obsidian/90 border border-obsidian-border rounded-xl p-4 flex flex-col gap-3">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="uppercase tracking-widest font-semibold text-champagne">Live Terminal &amp; FBO Feed</span>
-                  <span className="text-emerald-status font-semibold tabular-nums">SYNCED · 14 SEC AGO</span>
-                </div>
-                <div className="grid grid-cols-3 gap-3 text-xs tabular-nums">
-                  <div className="bg-obsidian-card border border-obsidian-border rounded-lg p-2.5">
-                    <p className="font-semibold text-ivory">UA 842 · LHR</p>
-                    <p className="text-emerald-status font-semibold mt-0.5">LANDED · BNA</p>
-                  </div>
-                  <div className="bg-obsidian-card border border-obsidian-border rounded-lg p-2.5">
-                    <p className="font-semibold text-ivory">N418QS · FBO</p>
-                    <p className="text-champagne font-semibold mt-0.5">ON APPROACH</p>
-                  </div>
-                  <div className="bg-obsidian-card border border-obsidian-border rounded-lg p-2.5">
-                    <p className="font-semibold text-ivory">BA 293 · LHR</p>
-                    <p className="text-ivory-muted mt-0.5">ETA 14:20</p>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -175,7 +155,7 @@ export default function ServicesAirportTransfersPage() {
                 <span className="text-xs font-bold uppercase tracking-widest text-charcoal-muted">Tier 03 · Private Aviation</span>
                 <h3 className="font-display text-2xl font-semibold text-charcoal mt-1">FBO Tarmac Ramp</h3>
                 <p className="text-sm text-charcoal-muted mt-2 leading-relaxed">
-                  Direct ramp-side coordination with Signature, Atlantic, or Jet Aviation FBOs for immediate aircraft-to-cabin transfer.
+                  Pickup at the private terminal rather than the main concourse. Give us the tail number and the FBO name and we arrange ramp-side access where the airport permits it.
                 </p>
               </div>
               <div className="pt-4 border-t border-pearl-border flex items-center justify-between text-xs font-semibold tabular-nums">
@@ -187,73 +167,38 @@ export default function ServicesAirportTransfersPage() {
         </div>
       </section>
 
-      {/* Section 3: Flat-Rate Airport Corridors (Obsidian Section) */}
+      {/* Airport routes — read from lib/cities.js. No figure is shown until
+          lib/rate-card.js has real operator rates and ready: true. */}
       <section id="corridors" className="bg-obsidian py-16 lg:py-20 border-t border-obsidian-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-champagne">Transparent Pricing</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-champagne">Flat Rates</span>
               <h2 className="font-display text-3xl lg:text-4xl font-semibold text-ivory mt-1">
-                Confirmed flat-rate airport corridors
+                Airports we cover
               </h2>
             </div>
-            <span className="text-xs text-ivory-muted">All-inclusive sedan rates · Tolls &amp; gratuity included</span>
+            <span className="text-xs text-ivory-muted">One rate agreed before you book &middot; tolls included</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div className="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-6 flex flex-col justify-between gap-4 card-hover-lift">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-champagne">BNA → Nashville, TN</span>
-                <span className="font-display text-2xl font-semibold text-ivory tabular-nums"><span data-rate="sedan.base">$&mdash;</span></span>
-              </div>
-              <p className="text-xs text-ivory-muted">Dulles International to Downtown Nashville, Georgetown, or Capitol Hill · ~38 min</p>
-              <a href="#book-airport" className="text-xs font-semibold uppercase tracking-wider text-champagne hover:underline">Select corridor →</a>
-            </div>
-
-            <div className="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-6 flex flex-col justify-between gap-4 card-hover-lift">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-champagne">JFK → Midtown Manhattan</span>
-                <span className="font-display text-2xl font-semibold text-ivory tabular-nums"><span data-rate="sedan.base">$&mdash;</span></span>
-              </div>
-              <p className="text-xs text-ivory-muted">John F. Kennedy International to Midtown, SoHo, or Upper East Side · ~45 min</p>
-              <a href="#book-airport" className="text-xs font-semibold uppercase tracking-wider text-champagne hover:underline">Select corridor →</a>
-            </div>
-
-            <div className="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-6 flex flex-col justify-between gap-4 card-hover-lift">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-champagne">LAX → Beverly Hills</span>
-                <span className="font-display text-2xl font-semibold text-ivory tabular-nums"><span data-rate="sedan.base">$&mdash;</span></span>
-              </div>
-              <p className="text-xs text-ivory-muted">Los Angeles International to Beverly Hills, Bel Air, or West Hollywood · ~32 min</p>
-              <a href="#book-airport" className="text-xs font-semibold uppercase tracking-wider text-champagne hover:underline">Select corridor →</a>
-            </div>
-
-            <div className="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-6 flex flex-col justify-between gap-4 card-hover-lift">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-champagne">MIA → Miami Beach</span>
-                <span className="font-display text-2xl font-semibold text-ivory tabular-nums"><span data-rate="sedan.base">$&mdash;</span></span>
-              </div>
-              <p className="text-xs text-ivory-muted">Miami International to South Beach, Brickell, or Bal Harbour · ~25 min</p>
-              <a href="#book-airport" className="text-xs font-semibold uppercase tracking-wider text-champagne hover:underline">Select corridor →</a>
-            </div>
-
-            <div className="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-6 flex flex-col justify-between gap-4 card-hover-lift">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-champagne">ORD → The Loop</span>
-                <span className="font-display text-2xl font-semibold text-ivory tabular-nums"><span data-rate="sedan.base">$&mdash;</span></span>
-              </div>
-              <p className="text-xs text-ivory-muted">Chicago O&#39;Hare International to Downtown Loop or Gold Coast · ~35 min</p>
-              <a href="#book-airport" className="text-xs font-semibold uppercase tracking-wider text-champagne hover:underline">Select corridor →</a>
-            </div>
-
-            <div className="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-6 flex flex-col justify-between gap-4 card-hover-lift">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-champagne">SFO → Financial District</span>
-                <span className="font-display text-2xl font-semibold text-ivory tabular-nums"><span data-rate="sedan.base">$&mdash;</span></span>
-              </div>
-              <p className="text-xs text-ivory-muted">San Francisco International to Nob Hill, SoMa, or Financial District · ~28 min</p>
-              <a href="#book-airport" className="text-xs font-semibold uppercase tracking-wider text-champagne hover:underline">Select corridor →</a>
-            </div>
+            {cities.map((c) => (
+              <Link
+                key={`${c.stateSlug}/${c.citySlug}`}
+                href={`/${c.stateSlug}/${c.citySlug}`}
+                className="bg-obsidian-elevated border border-obsidian-border hover:border-champagne rounded-2xl p-6 flex flex-col justify-between gap-4 transition-colors"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-bold uppercase tracking-wider text-champagne">
+                    {c.airport.code} &rarr; {c.cityName}, {c.stateAbbr}
+                  </span>
+                </div>
+                <p className="text-xs text-ivory-muted leading-relaxed">{c.airport.pickup}</p>
+                <span className="text-xs font-semibold uppercase tracking-wider text-champagne">
+                  Quote this route &rarr;
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -301,7 +246,7 @@ export default function ServicesAirportTransfersPage() {
                 <span className="material-symbols-outlined text-charcoal-muted transition-transform group-open:rotate-45" aria-hidden="true">add</span>
               </summary>
               <p className="text-sm text-charcoal-muted mt-3 pr-8 leading-relaxed">
-                Yes. Provide your tail number and FBO name (such as Signature, Atlantic, or Jet Aviation) and we arrange ramp-side access where airport security permits.
+                Yes. Give us the tail number and the FBO name and we arrange ramp-side access where airport security permits it. Access rules differ by airport, so confirm with us when you book.
               </p>
             </details>
           </div>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { cities } from '@/lib/cities';
 import Schema from '@/components/Schema';
 import { graph, faqSchema } from '@/lib/schema';
 
@@ -455,73 +456,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 5: Popular Cities & Airports */}
+      {/* Cities — read from lib/cities.js so this can never claim a city
+          that has no page or no operator. */}
       <section id="cities" className="bg-obsidian py-16 lg:py-20 border-t border-obsidian-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-champagne">Where We Drive</span>
               <h2 className="font-display text-3xl lg:text-4xl font-semibold text-ivory mt-1">
-                Popular cities. One familiar standard.
+                Five metros. One familiar standard.
               </h2>
             </div>
-            <a href="#book" className="text-sm font-semibold text-champagne hover:underline">Explore all our destinations</a>
+            <Link href="/cities" className="text-sm font-semibold text-champagne hover:underline">See all cities and airports</Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-champagne font-semibold">Black Car &amp; Limo</p>
-                <h3 className="text-lg font-semibold text-ivory mt-0.5">Nashville, TN</h3>
-                <p className="text-xs text-ivory-muted mt-1">Dulles (BNA) · Reagan (DCA)</p>
-              </div>
-              <span className="material-symbols-outlined text-ivory-muted" aria-hidden="true">arrow_forward</span>
-            </div>
-
-            <div className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-champagne font-semibold">Black Car &amp; Limo</p>
-                <h3 className="text-lg font-semibold text-ivory mt-0.5">New York City, NY</h3>
-                <p className="text-xs text-ivory-muted mt-1">JFK · LaGuardia · Teterboro (TEB)</p>
-              </div>
-              <span className="material-symbols-outlined text-ivory-muted" aria-hidden="true">arrow_forward</span>
-            </div>
-
-            <div className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-champagne font-semibold">Black Car &amp; Limo</p>
-                <h3 className="text-lg font-semibold text-ivory mt-0.5">Los Angeles, CA</h3>
-                <p className="text-xs text-ivory-muted mt-1">LAX · Van Nuys (VNY)</p>
-              </div>
-              <span className="material-symbols-outlined text-ivory-muted" aria-hidden="true">arrow_forward</span>
-            </div>
-
-            <div className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-champagne font-semibold">Black Car &amp; Limo</p>
-                <h3 className="text-lg font-semibold text-ivory mt-0.5">Miami, FL</h3>
-                <p className="text-xs text-ivory-muted mt-1">MIA · Fort Lauderdale (FLL)</p>
-              </div>
-              <span className="material-symbols-outlined text-ivory-muted" aria-hidden="true">arrow_forward</span>
-            </div>
-
-            <div className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-champagne font-semibold">Black Car &amp; Limo</p>
-                <h3 className="text-lg font-semibold text-ivory mt-0.5">Chicago, IL</h3>
-                <p className="text-xs text-ivory-muted mt-1">O&#39;Hare (ORD) · Midway (MDW)</p>
-              </div>
-              <span className="material-symbols-outlined text-ivory-muted" aria-hidden="true">arrow_forward</span>
-            </div>
-
-            <div className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-champagne font-semibold">Black Car &amp; Limo</p>
-                <h3 className="text-lg font-semibold text-ivory mt-0.5">San Francisco, CA</h3>
-                <p className="text-xs text-ivory-muted mt-1">SFO · San José (SJC)</p>
-              </div>
-              <span className="material-symbols-outlined text-ivory-muted" aria-hidden="true">arrow_forward</span>
-            </div>
+            {cities.map((c) => (
+              <Link
+                key={`${c.stateSlug}/${c.citySlug}`}
+                href={`/${c.stateSlug}/${c.citySlug}`}
+                className="bg-obsidian-elevated border border-obsidian-border hover:border-champagne rounded-xl p-5 flex items-center justify-between transition-colors"
+              >
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-champagne font-semibold">Black Car &amp; Limo</p>
+                  <h3 className="text-lg font-semibold text-ivory mt-0.5">
+                    {c.cityName}, {c.stateAbbr}
+                  </h3>
+                  <p className="text-xs text-ivory-muted mt-1">
+                    {c.airport.name} ({c.airport.code})
+                  </p>
+                </div>
+                <span className="material-symbols-outlined text-ivory-muted" aria-hidden="true">arrow_forward</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

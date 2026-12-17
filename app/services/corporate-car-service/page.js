@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Rate from '@/components/Rate';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema, serviceSchema } from '@/lib/schema';
@@ -69,7 +70,7 @@ export default function ServicesCorporateCarServicePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <article data-pkg="sprinter" data-rate="185" className="fleet-pkg-card cursor-pointer bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <article data-pkg="sprinter" className="fleet-pkg-card cursor-pointer bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">08–14 Guests</span>
                 <h3 className="font-display text-2xl font-semibold text-charcoal mt-1">Executive Sprinter</h3>
@@ -77,10 +78,10 @@ export default function ServicesCorporateCarServicePage() {
                   Stand-up cabin, leather captain chairs, conference tables, and Wi-Fi for roadshows and bridal parties.
                 </p>
               </div>
-              <span className="text-xs font-bold text-charcoal tabular-nums pt-3 border-t border-pearl-border">From <span data-rate="sedan.base">$&mdash;</span> / hr · 3 hr min</span>
+              <span className="text-xs font-bold text-charcoal tabular-nums pt-3 border-t border-pearl-border">From <Rate vehicle="sprinter" field="perHour" /> / hr · 3 hr min</span>
             </article>
 
-            <article data-pkg="stretch" data-rate="220" className="fleet-pkg-card cursor-pointer bg-obsidian text-ivory border-2 border-champagne rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <article data-pkg="stretch" className="fleet-pkg-card cursor-pointer bg-obsidian text-ivory border-2 border-champagne rounded-2xl p-6 flex flex-col justify-between gap-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-champagne">09–16 Guests</span>
                 <h3 className="font-display text-2xl font-semibold text-ivory mt-1">Stretch Limousine</h3>
@@ -88,18 +89,18 @@ export default function ServicesCorporateCarServicePage() {
                   Classic Lincoln and Cadillac Escalade stretch coaches with formal red-carpet chauffeur service.
                 </p>
               </div>
-              <span className="text-xs font-bold text-champagne tabular-nums pt-3 border-t border-obsidian-border">From <span data-rate="sedan.base">$&mdash;</span> / hr · Wedding Packages</span>
+              <span className="text-xs font-bold text-champagne tabular-nums pt-3 border-t border-obsidian-border">From <Rate vehicle="limo" field="perHour" /> / hr · Wedding Packages</span>
             </article>
 
-            <article data-pkg="coach" data-rate="295" className="fleet-pkg-card cursor-pointer bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <article data-pkg="coach" className="fleet-pkg-card cursor-pointer bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">28–55 Guests</span>
-                <h3 className="font-display text-2xl font-semibold text-charcoal mt-1">Grech &amp; Prevost Coaches</h3>
+                <h3 className="font-display text-2xl font-semibold text-charcoal mt-1">Mini Coaches &amp; Motor Coaches</h3>
                 <p className="text-sm text-charcoal-muted mt-2 leading-relaxed">
                   Full-size luxury mini coaches and motor coaches for conferences, galas, and hotel-to-venue shuttles.
                 </p>
               </div>
-              <span className="text-xs font-bold text-charcoal tabular-nums pt-3 border-t border-pearl-border">From <span data-rate="sedan.base">$&mdash;</span> / hr · Custom Quote</span>
+              <span className="text-xs font-bold text-charcoal tabular-nums pt-3 border-t border-pearl-border">Custom quote</span>
             </article>
           </div>
         </div>
@@ -149,7 +150,7 @@ export default function ServicesCorporateCarServicePage() {
               </div>
               <div className="sm:text-right">
                 <span className="text-xs text-ivory-muted block">Est. Manifest Total</span>
-                <span id="manifest-estimate" className="font-display text-2xl font-semibold text-champagne tabular-nums"><span data-rate="sedan.base">$&mdash;</span></span>
+                <span id="manifest-estimate" className="font-display text-2xl font-semibold text-champagne tabular-nums"><Rate vehicle="sedan" field="base" /></span>
               </div>
             </div>
 

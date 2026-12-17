@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Rate from '@/components/Rate';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema } from '@/lib/schema';
@@ -120,7 +121,7 @@ export default function BookingPage() {
               </div>
 
               <button type="button" id="place-booking-btn" className="w-full btn-shimmer text-obsidian font-bold text-sm py-4 px-6 rounded-xl flex items-center justify-center gap-2 mt-2 cursor-pointer">
-                <span id="place-booking-label">Confirm Reservation · <span data-rate="sedan.base">$&mdash;</span></span>
+                <span id="place-booking-label">Confirm Reservation · <Rate total={['sedan', 'meetAndGreet']} /></span>
                 <span className="material-symbols-outlined text-lg" aria-hidden="true">lock</span>
               </button>
 
@@ -142,9 +143,9 @@ export default function BookingPage() {
             <div className="p-6 lg:p-8 flex flex-col gap-5">
               {/* Interactive Vehicle Switcher */}
               <div className="grid grid-cols-3 gap-2">
-                <button type="button" data-veh="sedan" className="veh-switch-btn bg-obsidian text-champagne text-xs font-bold py-2 px-2 rounded-lg transition-colors">Sedan · <span data-rate="sedan.base">$&mdash;</span></button>
-                <button type="button" data-veh="suv" className="veh-switch-btn bg-pearl-card border border-pearl-border text-charcoal-muted hover:text-charcoal text-xs font-bold py-2 px-2 rounded-lg transition-colors">SUV · <span data-rate="sedan.base">$&mdash;</span></button>
-                <button type="button" data-veh="sprinter" className="veh-switch-btn bg-pearl-card border border-pearl-border text-charcoal-muted hover:text-charcoal text-xs font-bold py-2 px-2 rounded-lg transition-colors">Sprinter · <span data-rate="sedan.base">$&mdash;</span></button>
+                <button type="button" data-veh="sedan" className="veh-switch-btn bg-obsidian text-champagne text-xs font-bold py-2 px-2 rounded-lg transition-colors">Sedan · <Rate vehicle="sedan" field="perHour" /></button>
+                <button type="button" data-veh="suv" className="veh-switch-btn bg-pearl-card border border-pearl-border text-charcoal-muted hover:text-charcoal text-xs font-bold py-2 px-2 rounded-lg transition-colors">SUV · <Rate vehicle="suv" field="perHour" /></button>
+                <button type="button" data-veh="sprinter" className="veh-switch-btn bg-pearl-card border border-pearl-border text-charcoal-muted hover:text-charcoal text-xs font-bold py-2 px-2 rounded-lg transition-colors">Sprinter · <Rate vehicle="sprinter" field="perHour" /></button>
               </div>
 
               <div className="flex items-start justify-between gap-4">
@@ -159,11 +160,11 @@ export default function BookingPage() {
               <div className="bg-pearl-card border border-pearl-border rounded-xl p-4 flex flex-col gap-3 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="text-charcoal-muted">Pickup</span>
-                  <span className="font-semibold text-charcoal">Washington Dulles (BNA)</span>
+                  <span className="font-semibold text-charcoal">Nashville International (BNA)</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-charcoal-muted">Destination</span>
-                  <span className="font-semibold text-charcoal">The Hay-Adams, DC</span>
+                  <span className="font-semibold text-charcoal">Downtown Nashville</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-charcoal-muted">Schedule</span>
@@ -178,29 +179,29 @@ export default function BookingPage() {
                     <input id="addon-meet" type="checkbox" checked={true} className="rounded border-pearl-border text-obsidian focus:ring-0" />
                     <span>Inside Terminal Meet &amp; Greet</span>
                   </span>
-                  <span className="font-bold tabular-nums text-charcoal">+<span data-rate="sedan.base">$&mdash;</span></span>
+                  <span className="font-bold tabular-nums text-charcoal">+<Rate extra="meetAndGreet" /></span>
                 </label>
                 <label className="flex items-center justify-between bg-pearl-card border border-pearl-border rounded-lg px-3 py-2 cursor-pointer">
                   <span className="flex items-center gap-2 font-medium text-charcoal">
                     <input id="addon-child" type="checkbox" className="rounded border-pearl-border text-obsidian focus:ring-0" />
                     <span>Executive Child Safety Seat</span>
                   </span>
-                  <span className="font-bold tabular-nums text-charcoal">+<span data-rate="sedan.base">$&mdash;</span></span>
+                  <span className="font-bold tabular-nums text-charcoal">+<Rate extra="childSeat" /></span>
                 </label>
               </div>
 
               <div className="flex flex-col gap-2.5 text-sm border-t border-pearl-border pt-4">
                 <div className="flex justify-between text-charcoal-muted">
                   <span>Base &amp; Corridor (28 mi)</span>
-                  <span id="summary-base-rate" className="tabular-nums font-medium text-charcoal"><span data-rate="sedan.base">$&mdash;</span></span>
+                  <span id="summary-base-rate" className="tabular-nums font-medium text-charcoal"><Rate vehicle="sedan" field="base" /></span>
                 </div>
                 <div id="summary-meet-row" className="flex justify-between text-charcoal-muted">
                   <span>Inside Meet &amp; Greet</span>
-                  <span className="tabular-nums font-medium text-charcoal"><span data-rate="sedan.base">$&mdash;</span></span>
+                  <span className="tabular-nums font-medium text-charcoal"><Rate extra="meetAndGreet" /></span>
                 </div>
                 <div id="summary-child-row" hidden={true} className="flex justify-between text-charcoal-muted">
                   <span>Executive Child Safety Seat</span>
-                  <span className="tabular-nums font-medium text-charcoal"><span data-rate="sedan.base">$&mdash;</span></span>
+                  <span className="tabular-nums font-medium text-charcoal"><Rate extra="childSeat" /></span>
                 </div>
                 <div className="flex justify-between text-charcoal-muted">
                   <span>Tolls, Airport Fees &amp; Gratuity</span>
@@ -208,7 +209,7 @@ export default function BookingPage() {
                 </div>
                 <div className="flex justify-between items-baseline border-t border-pearl-border pt-3 mt-1">
                   <span className="font-bold text-charcoal">Total Confirmed</span>
-                  <span id="summary-total-price" className="font-display text-3xl font-semibold text-charcoal tabular-nums"><span data-rate="sedan.base">$&mdash;</span></span>
+                  <span id="summary-total-price" className="font-display text-3xl font-semibold text-charcoal tabular-nums"><Rate total={['sedan', 'meetAndGreet', 'childSeat']} /></span>
                 </div>
               </div>
             </div>

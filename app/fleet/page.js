@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Rate from '@/components/Rate';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema } from '@/lib/schema';
@@ -55,7 +56,7 @@ export default function FleetPage() {
               <button type="button" data-vkey="sedan" className="v3d-btn text-left p-4 rounded-xl border border-champagne bg-obsidian-elevated transition-colors">
                 <div className="flex items-center justify-between">
                   <span className="text-base font-semibold text-ivory">First Class Sedan</span>
-                  <span className="text-xs font-bold text-champagne tabular-nums"><span data-rate="sedan.base">$&mdash;</span> / HR</span>
+                  <span className="text-xs font-bold text-champagne tabular-nums"><Rate vehicle="sedan" field="perHour" /> / HR</span>
                 </div>
                 <p className="text-xs text-ivory-muted mt-1">Mercedes-Benz S580 Maybach · 3 PAX</p>
               </button>
@@ -63,7 +64,7 @@ export default function FleetPage() {
               <button type="button" data-vkey="suv" className="v3d-btn text-left p-4 rounded-xl border border-obsidian-border bg-obsidian-card hover:border-champagne/60 transition-colors">
                 <div className="flex items-center justify-between">
                   <span className="text-base font-semibold text-ivory">Luxury SUV</span>
-                  <span className="text-xs font-bold text-ivory-muted tabular-nums"><span data-rate="sedan.base">$&mdash;</span> / HR</span>
+                  <span className="text-xs font-bold text-ivory-muted tabular-nums"><Rate vehicle="suv" field="perHour" /> / HR</span>
                 </div>
                 <p className="text-xs text-ivory-muted mt-1">Cadillac Escalade ESV · 6 PAX</p>
               </button>
@@ -71,7 +72,7 @@ export default function FleetPage() {
               <button type="button" data-vkey="sprinter" className="v3d-btn text-left p-4 rounded-xl border border-obsidian-border bg-obsidian-card hover:border-champagne/60 transition-colors">
                 <div className="flex items-center justify-between">
                   <span className="text-base font-semibold text-ivory">Executive Sprinter</span>
-                  <span className="text-xs font-bold text-ivory-muted tabular-nums"><span data-rate="sedan.base">$&mdash;</span> / HR</span>
+                  <span className="text-xs font-bold text-ivory-muted tabular-nums"><Rate vehicle="sprinter" field="perHour" /> / HR</span>
                 </div>
                 <p className="text-xs text-ivory-muted mt-1">Mercedes Sprinter Jet Class · 14 PAX</p>
               </button>
@@ -79,7 +80,7 @@ export default function FleetPage() {
               <button type="button" data-vkey="limo" className="v3d-btn text-left p-4 rounded-xl border border-obsidian-border bg-obsidian-card hover:border-champagne/60 transition-colors">
                 <div className="flex items-center justify-between">
                   <span className="text-base font-semibold text-ivory">Stretch Limousine</span>
-                  <span className="text-xs font-bold text-ivory-muted tabular-nums"><span data-rate="sedan.base">$&mdash;</span> / HR</span>
+                  <span className="text-xs font-bold text-ivory-muted tabular-nums"><Rate vehicle="limo" field="perHour" /> / HR</span>
                 </div>
                 <p className="text-xs text-ivory-muted mt-1">Formal Stretch Coach · 9–16 PAX</p>
               </button>

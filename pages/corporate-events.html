@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corporate Roadshows &amp; Weddings — Aurelia Limo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/rate-card.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'obsidian': '#0C0E12',
+            'obsidian-elevated': '#141820',
+            'obsidian-card': '#1A1F29',
+            'obsidian-border': '#272D3B',
+            'champagne': '#D4AF37',
+            'champagne-hover': '#E5C358',
+            'ivory': '#F5F3EE',
+            'ivory-muted': '#A8ADB8',
+            'pearl': '#F8F7F4',
+            'pearl-card': '#FFFFFF',
+            'pearl-border': '#E4E1D8',
+            'charcoal': '#12151C',
+            'charcoal-muted': '#525866',
+            'emerald-status': '#10B981',
+          },
+          fontFamily: {
+            'display': ['"Cormorant Garamond"', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-slide-in { animation: slideFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+    .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+    .fleet-pkg-card { transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease; }
+    .fleet-pkg-card:hover { transform: translateY(-4px); }
+  </style>
+</head>
+<body class="bg-obsidian text-ivory font-sans antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Obsidian Navigation -->
+    <header class="w-full bg-obsidian border-b border-obsidian-border sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
+        <a href="../homepage-modern/ChauffeurModernHome.html" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-md border border-champagne flex items-center justify-center">
+            <span class="font-display text-xl font-semibold text-champagne">A</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-sm font-bold tracking-widest uppercase text-ivory">Aurelia Limo</span>
+            <span class="text-xs text-ivory-muted tracking-wider uppercase">Premier Chauffeur</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-sm font-medium text-ivory-muted">
+          <a href="../homepage-modern/ChauffeurModernHome.html" class="hover:text-ivory transition-colors">Home</a>
+          <a href="../airport-transfers/AirportTransferDetails.html" class="hover:text-ivory transition-colors">Airport Transfers</a>
+          <a href="#corporate" class="text-champagne font-semibold transition-colors">Corporate &amp; Events</a>
+          <a href="../fleet-3d/Fleet3DShowcase.html" class="hover:text-ivory transition-colors">3D Fleet View</a>
+        </nav>
+
+        <div class="flex items-center gap-5">
+          <a href="tel:+16155550100" class="hidden lg:flex items-center gap-2 text-sm text-ivory-muted hover:text-ivory tabular-nums">
+            <span class="material-symbols-outlined text-base text-champagne" aria-hidden="true">call</span>
+            <span>(615) 555-0100</span>
+          </a>
+          <a href="#event-inquiry" class="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors">
+            Request Event Desk
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Section 1: Corporate & Diplomatic Roadshows -->
+      <section id="corporate" class="bg-obsidian py-14 lg:py-20 border-b border-obsidian-border">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-champagne">Corporate &amp; Diplomatic</span>
+            <h1 class="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">
+              Roadshows, Delegations &amp; Bespoke Weddings
+            </h1>
+            <p class="text-sm lg:text-base text-ivory-muted leading-relaxed">
+              Dedicated multi-vehicle coordination with an on-site dispatch lead, consolidated corporate billing, and strict confidentiality for executives and milestone celebrations.
+            </p>
+            <div class="grid grid-cols-3 gap-4 pt-2">
+              <div class="bg-obsidian-elevated border border-obsidian-border rounded-xl p-4">
+                <p class="font-display text-2xl font-semibold text-champagne tabular-nums">55+</p>
+                <p class="text-xs text-ivory-muted mt-1">Motor Coach Capacity</p>
+              </div>
+              <div class="bg-obsidian-elevated border border-obsidian-border rounded-xl p-4">
+                <p class="font-display text-2xl font-semibold text-ivory tabular-nums">24/7</p>
+                <p class="text-xs text-ivory-muted mt-1">Dedicated Event Lead</p>
+              </div>
+              <div class="bg-obsidian-elevated border border-obsidian-border rounded-xl p-4">
+                <p class="font-display text-2xl font-semibold text-ivory">NDA</p>
+                <p class="text-xs text-ivory-muted mt-1">Diplomatic Discretion</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4 items-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrADEjQQuY2RbcbL-XK7auHEOkT4FwbExsFIYP2RtW1bQEbgKnAggcH7o_UTBNV3_FF5Pj-8I3MiLZQzWHScqU-P6STKsG8zQPshp0o0j33r_3b0bJyyLuRrETHLflMHJO_qHfyeRBW7xkPmelkKwByBbNTx11exiFh2tekytbmqC-Wx0BRXJc1Rydm2zSKXS9gWAKD9_Tu60hMUplMvalhBjSm6cyHe8fgTm7CQxU1XnPCCGOMG9681lF01fB3Jqg" alt="Stretch limousine at stone estate wedding entrance" class="w-full aspect-[3/4] object-cover rounded-2xl border border-obsidian-border animate-float-slow">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHKu5aDEHjhbvo3qYzJxOtjjgfPhIsV11-L59gbE2v9tiBUMMPkC3nOHRzL8JlpYWpgDDObv_eo6m5ny66_6HFydZxwZskAGS9htglLIFJh5Cr33zK5ZiQA7FIllx3fwA1GFrtn5uOaNafoCJ7-uZhqsYa1Ed9GbbkxfTwjL3Nfo21jmmM2_mXgDb1fdV1I_hOBmAuyi824ZUlYJjJ4gVE5uNnvSCfXE0yJdg0X9ENX87pOWbWKC1w2skSIuw8" alt="Executive Sprinter leather interior" class="w-full aspect-[3/4] object-cover rounded-2xl border border-obsidian-border">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Group & Event Fleet Packages (Pearl Section) -->
+      <section class="bg-pearl text-charcoal py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-charcoal-muted">Group &amp; Occasion Fleet</span>
+              <h2 class="font-display text-3xl lg:text-4xl font-semibold text-charcoal mt-1">
+                Synchronized vehicles for any guest count
+              </h2>
+            </div>
+            <span class="text-xs font-semibold text-charcoal-muted">Click a vehicle tier to pre-fill manifest</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article data-pkg="sprinter" data-rate="185" class="fleet-pkg-card cursor-pointer bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-charcoal-muted">08–14 Guests</span>
+                <h3 class="font-display text-2xl font-semibold text-charcoal mt-1">Executive Sprinter</h3>
+                <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+                  Stand-up cabin, leather captain chairs, conference tables, and Wi-Fi for roadshows and bridal parties.
+                </p>
+              </div>
+              <span class="text-xs font-bold text-charcoal tabular-nums pt-3 border-t border-pearl-border">From <span data-rate="sedan.base">$&mdash;</span> / hr · 3 hr min</span>
+            </article>
+
+            <article data-pkg="stretch" data-rate="220" class="fleet-pkg-card cursor-pointer bg-obsidian text-ivory border-2 border-champagne rounded-2xl p-6 flex flex-col justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-champagne">09–16 Guests</span>
+                <h3 class="font-display text-2xl font-semibold text-ivory mt-1">Stretch Limousine</h3>
+                <p class="text-sm text-ivory-muted mt-2 leading-relaxed">
+                  Classic Lincoln and Cadillac Escalade stretch coaches with formal red-carpet chauffeur service.
+                </p>
+              </div>
+              <span class="text-xs font-bold text-champagne tabular-nums pt-3 border-t border-obsidian-border">From <span data-rate="sedan.base">$&mdash;</span> / hr · Wedding Packages</span>
+            </article>
+
+            <article data-pkg="coach" data-rate="295" class="fleet-pkg-card cursor-pointer bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-charcoal-muted">28–55 Guests</span>
+                <h3 class="font-display text-2xl font-semibold text-charcoal mt-1">Grech &amp; Prevost Coaches</h3>
+                <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+                  Full-size luxury mini coaches and motor coaches for conferences, galas, and hotel-to-venue shuttles.
+                </p>
+              </div>
+              <span class="text-xs font-bold text-charcoal tabular-nums pt-3 border-t border-pearl-border">From <span data-rate="sedan.base">$&mdash;</span> / hr · Custom Quote</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Multi-Vehicle Event Inquiry Form -->
+      <section id="event-inquiry" class="bg-obsidian py-16 lg:py-20 border-t border-obsidian-border">
+        <div class="max-w-3xl mx-auto px-6 lg:px-12">
+          <div class="text-center mb-8">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-champagne">
+              <span class="w-2 h-2 rounded-full bg-emerald-status animate-pulse-dot"></span>
+              <span>Event Coordinator Desk</span>
+            </span>
+            <h2 class="font-display text-3xl lg:text-4xl font-semibold text-ivory mt-1">Request a Multi-Vehicle Manifest</h2>
+          </div>
+
+          <form class="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-6 lg:p-8 flex flex-col gap-4" onsubmit="return false;">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Occasion / Event Type</span>
+                <select id="event-type" class="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm text-ivory focus:border-champagne focus:ring-0">
+                  <option>Corporate Roadshow</option>
+                  <option>Wedding &amp; Bridal Party</option>
+                  <option>Diplomatic Delegation</option>
+                  <option>Gala / Concert Group</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Estimated Guest Count</span>
+                <input id="event-guests" type="number" min="1" max="300" value="24" class="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm tabular-nums text-ivory focus:border-champagne focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Hours Required</span>
+                <input id="event-hours" type="number" min="3" max="24" value="6" class="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm tabular-nums text-ivory focus:border-champagne focus:ring-0">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Event Date &amp; Primary City</span>
+              <input id="event-date" type="text" value="May 16, 2027 · Nashville, TN" class="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm text-ivory focus:border-champagne focus:ring-0">
+            </label>
+
+            <!-- Live Fleet Allocation Estimator -->
+            <div class="bg-obsidian border border-obsidian-border rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-champagne">Live Recommended Allocation</span>
+                <p id="manifest-allocation" class="text-sm font-semibold text-ivory mt-0.5">2× Executive Sprinters + 1× Lead SUV</p>
+              </div>
+              <div class="sm:text-right">
+                <span class="text-xs text-ivory-muted block">Est. Manifest Total</span>
+                <span id="manifest-estimate" class="font-display text-2xl font-semibold text-champagne tabular-nums"><span data-rate="sedan.base">$&mdash;</span></span>
+              </div>
+            </div>
+
+            <button type="button" id="event-submit-btn" class="w-full bg-champagne hover:bg-champagne-hover text-obsidian font-bold text-sm py-3.5 px-6 rounded-xl transition-colors mt-2 cursor-pointer">
+              Submit Event Manifest Request
+            </button>
+            <p id="event-sent-msg" hidden class="text-xs text-emerald-status text-center font-medium animate-slide-in">
+              Manifest #EVT-7410 received! Our Events Desk will send a tailored vehicle schedule within 2 hours.
+            </p>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-obsidian border-t border-obsidian-border py-10 text-ivory">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-muted">
+        <span>© 2026 Aurelia Limo · 24/7 Reservations: (615) 555-0100</span>
+        <div class="flex items-center gap-6">
+          <a href="../homepage-modern/ChauffeurModernHome.html" class="hover:text-ivory">Homepage</a>
+          <a href="../cities-directory/CitiesDirectory.html" class="hover:text-ivory">Cities Directory</a>
+          <a href="../booking-checkout/BookingCheckout.html" class="hover:text-ivory">Checkout</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      var guestsInput = document.getElementById('event-guests');
+      var hoursInput = document.getElementById('event-hours');
+      var typeSelect = document.getElementById('event-type');
+      var allocEl = document.getElementById('manifest-allocation');
+      var estEl = document.getElementById('manifest-estimate');
+      var selectedPkg = 'stretch';
+
+      function recalcManifest() {
+        var guests = Math.max(1, parseInt(guestsInput.value, 10) || 12);
+        var hours = Math.max(3, parseInt(hoursInput.value, 10) || 4);
+        var allocation = '';
+        var hourlyRate = 0;
+
+        if (guests <= 14) {
+          if (selectedPkg === 'stretch') {
+            allocation = '1× Stretch Limousine (up to 16 PAX)';
+            hourlyRate = 220;
+          } else {
+            allocation = '1× Executive Sprinter (up to 14 PAX)';
+            hourlyRate = 185;
+          }
+        } else if (guests <= 28) {
+          allocation = '2× Executive Sprinters + 1× Lead SUV';
+          hourlyRate = 185 * 2 + 125;
+        } else if (guests <= 55) {
+          allocation = '1× Grech / Prevost Motor Coach (55 PAX)';
+          hourlyRate = 295;
+        } else {
+          var coaches = Math.ceil(guests / 55);
+          allocation = coaches + '× Prevost Motor Coaches + On-Site Coordinator';
+          hourlyRate = coaches * 295 + 150;
+        }
+
+        allocEl.textContent = allocation;
+        estEl.textContent = '$' + (hourlyRate * hours).toLocaleString();
+      }
+
+      document.querySelectorAll('.fleet-pkg-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('.fleet-pkg-card').forEach(function (c) {
+            c.className = 'fleet-pkg-card cursor-pointer bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-4';
+            c.querySelector('h3').className = 'font-display text-2xl font-semibold text-charcoal mt-1';
+            c.querySelector('p').className = 'text-sm text-charcoal-muted mt-2 leading-relaxed';
+          });
+          card.className = 'fleet-pkg-card cursor-pointer bg-obsidian text-ivory border-2 border-champagne rounded-2xl p-6 flex flex-col justify-between gap-4';
+          card.querySelector('h3').className = 'font-display text-2xl font-semibold text-ivory mt-1';
+          card.querySelector('p').className = 'text-sm text-ivory-muted mt-2 leading-relaxed';
+          selectedPkg = card.getAttribute('data-pkg');
+          if (selectedPkg === 'coach' && (parseInt(guestsInput.value, 10) || 0) < 28) guestsInput.value = 40;
+          if (selectedPkg === 'sprinter' && (parseInt(guestsInput.value, 10) || 0) > 28) guestsInput.value = 14;
+          recalcManifest();
+        });
+      });
+
+      guestsInput.addEventListener('input', recalcManifest);
+      hoursInput.addEventListener('input', recalcManifest);
+      typeSelect.addEventListener('change', recalcManifest);
+      recalcManifest();
+
+      document.getElementById('event-submit-btn').addEventListener('click', function () {
+        var ref = '#EVT-' + Math.floor(1000 + Math.random() * 9000);
+        var msg = document.getElementById('event-sent-msg');
+        msg.textContent = 'Manifest ' + ref + ' (' + typeSelect.value + ' · ' + guestsInput.value + ' guests) received! Events Desk will reply within 2 hours.';
+        msg.removeAttribute('hidden');
+        msg.classList.remove('animate-slide-in');
+        void msg.offsetWidth;
+        msg.classList.add('animate-slide-in');
+      });
+    })();
+  </script>
+
+
+</body></html>

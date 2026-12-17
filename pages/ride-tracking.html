@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Ride Tracking &amp; Chauffeur Bio — Aurelia Limo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/rate-card.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'obsidian': '#0C0E12',
+            'obsidian-elevated': '#141820',
+            'obsidian-card': '#1A1F29',
+            'obsidian-border': '#272D3B',
+            'champagne': '#D4AF37',
+            'champagne-hover': '#E5C358',
+            'ivory': '#F5F3EE',
+            'ivory-muted': '#A8ADB8',
+            'pearl': '#F8F7F4',
+            'pearl-card': '#FFFFFF',
+            'pearl-border': '#E4E1D8',
+            'charcoal': '#12151C',
+            'charcoal-muted': '#525866',
+            'emerald-status': '#10B981',
+          },
+          fontFamily: {
+            'display': ['"Cormorant Garamond"', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    @keyframes routeDash {
+      to { stroke-dashoffset: -24; }
+    }
+    @keyframes radarPulse {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .animate-route-dash {
+      stroke-dasharray: 6 6;
+      animation: routeDash 1.4s linear infinite;
+    }
+    .animate-radar {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radarPulse 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-route-dash, .animate-radar { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-ivory font-sans antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Obsidian Navigation (Matching App Shell) -->
+    <header class="w-full bg-obsidian border-b border-obsidian-border sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
+        <a href="../homepage-modern/ChauffeurModernHome.html" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-md border border-champagne flex items-center justify-center">
+            <span class="font-display text-xl font-semibold text-champagne">A</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-sm font-bold tracking-widest uppercase text-ivory">Aurelia Limo</span>
+            <span class="text-xs text-ivory-muted tracking-wider uppercase">Premier Chauffeur</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-sm font-medium text-ivory-muted">
+          <a href="../homepage-modern/ChauffeurModernHome.html#rate-calculator" class="hover:text-ivory transition-colors">Rate Calculator</a>
+          <a href="../airport-transfers/AirportTransferDetails.html" class="hover:text-ivory transition-colors">Airport Transfers</a>
+          <a href="#live-map" class="text-champagne font-semibold transition-colors">Live Tracking</a>
+          <a href="#chauffeur-bio" class="hover:text-ivory transition-colors">Chauffeur Bio</a>
+          <a href="#cabin-controls" class="hover:text-ivory transition-colors">Cabin Preferences</a>
+        </nav>
+
+        <div class="flex items-center gap-5">
+          <a href="tel:+16155550100" class="hidden lg:flex items-center gap-2 text-sm text-ivory-muted hover:text-ivory tabular-nums transition-colors">
+            <span class="material-symbols-outlined text-base text-champagne" aria-hidden="true">call</span>
+            <span>(615) 555-0100</span>
+          </a>
+          <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-obsidian-card border border-obsidian-border text-xs font-semibold text-emerald-status tabular-nums">
+            <span class="w-2 h-2 rounded-full bg-emerald-status"></span>
+            TRIP #AUR-4821
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Top Status Header + Live Telemetry Map & Chauffeur Dossier -->
+      <section id="live-map" class="bg-obsidian py-10 lg:py-14 border-b border-obsidian-border">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+          <!-- Reservation Status Strip -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-card border border-obsidian-border mb-3">
+                <span class="w-2 h-2 rounded-full bg-emerald-status"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-status">Chauffeur En Route · 14 Min Away</span>
+              </div>
+              <h1 class="font-display text-3xl lg:text-5xl font-semibold text-ivory">
+                Live Ride Tracking &amp; Chauffeur Dossier
+              </h1>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" id="toggle-sign-btn" class="bg-obsidian-elevated hover:bg-obsidian-card border border-obsidian-border hover:border-champagne text-ivory text-xs font-semibold uppercase tracking-wider px-4 py-3 rounded-xl inline-flex items-center gap-2 transition-colors">
+                <span class="material-symbols-outlined text-base text-champagne" aria-hidden="true">tablet_mac</span>
+                <span>Preview Greeting Sign</span>
+              </button>
+              <a href="tel:+16155550100" class="bg-champagne hover:bg-champagne-hover text-obsidian text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-xl inline-flex items-center gap-2 transition-colors">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
+                <span>Call Dispatch</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 8:4 Split: Live Vector Route Map & Timeline / Chauffeur Bio Card -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left 8 Columns: Live Route Telemetry Map + Trip Progress -->
+            <div class="lg:col-span-8 flex flex-col gap-6">
+              <!-- Live Vector Corridor Map -->
+              <div class="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-6 flex flex-col gap-5">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-champagne">Live GPS Telemetry</span>
+                    <p class="text-sm text-ivory-muted mt-0.5 tabular-nums">Dulles Toll Rd East → Georgetown → The Hay-Adams, DC</p>
+                  </div>
+                  <div class="flex items-center gap-4 text-xs tabular-nums">
+                    <div class="bg-obsidian-card border border-obsidian-border rounded-lg px-3 py-2">
+                      <span class="text-ivory-muted">Pickup ETA</span>
+                      <p class="text-sm font-bold text-champagne">14:26 (14 min)</p>
+                    </div>
+                    <div class="bg-obsidian-card border border-obsidian-border rounded-lg px-3 py-2">
+                      <span class="text-ivory-muted">Distance</span>
+                      <p class="text-sm font-bold text-ivory">6.4 mi away</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Stylized Live Radar & Route Map SVG -->
+                <div class="relative rounded-xl bg-obsidian border border-obsidian-border p-4 overflow-hidden">
+                  <svg class="w-full h-64" viewBox="0 0 720 240" fill="none" aria-hidden="true">
+                    <!-- Architectural Map Grid -->
+                    <g stroke="#1A1F29" stroke-width="1">
+                      <line x1="0" y1="48" x2="720" y2="48"></line>
+                      <line x1="0" y1="96" x2="720" y2="96"></line>
+                      <line x1="0" y1="144" x2="720" y2="144"></line>
+                      <line x1="0" y1="192" x2="720" y2="192"></line>
+                      <line x1="120" y1="0" x2="120" y2="240"></line>
+                      <line x1="240" y1="0" x2="240" y2="240"></line>
+                      <line x1="360" y1="0" x2="360" y2="240"></line>
+                      <line x1="480" y1="0" x2="480" y2="240"></line>
+                      <line x1="600" y1="0" x2="600" y2="240"></line>
+                    </g>
+                    <!-- River / Highway Subtle Contours -->
+                    <path d="M 480 0 Q 510 120, 460 240" stroke="#1A1F29" stroke-width="16" stroke-linecap="round"></path>
+                    <!-- Route Path -->
+                    <path d="M 80 175 C 180 165, 250 110, 380 105 C 490 100, 560 75, 640 65" stroke="#272D3B" stroke-width="4" stroke-linecap="round"></path>
+                    <path d="M 80 175 C 180 165, 250 110, 380 105 C 490 100, 560 75, 640 65" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" class="animate-route-dash"></path>
+
+                    <!-- Origin Pin (BNA Terminal) -->
+                    <circle cx="80" cy="175" r="7" fill="#10B981"></circle>
+                    <text x="80" y="202" fill="#A8ADB8" font-size="11" font-family="Plus Jakarta Sans" text-anchor="middle">BNA Terminal (UA 842)</text>
+
+                    <!-- Live Chauffeur Vehicle Beacon -->
+                    <circle cx="340" cy="108" r="14" stroke="#D4AF37" stroke-width="2" class="animate-radar"></circle>
+                    <circle cx="340" cy="108" r="9" fill="#D4AF37"></circle>
+                    <rect x="275" y="64" width="130" height="26" rx="6" fill="#1A1F29" stroke="#D4AF37" stroke-width="1"></rect>
+                    <text x="340" y="81" fill="#F5F3EE" font-size="11" font-weight="600" font-family="Plus Jakarta Sans" text-anchor="middle">S580 · 52 MPH</text>
+
+                    <!-- Destination Pin (The Hay-Adams) -->
+                    <circle cx="640" cy="65" r="7" fill="#0C0E12" stroke="#D4AF37" stroke-width="3"></circle>
+                    <text x="620" y="45" fill="#F5F3EE" font-size="11" font-weight="600" font-family="Plus Jakarta Sans" text-anchor="middle">The Hay-Adams, DC</text>
+                  </svg>
+                </div>
+
+                <!-- 4-Step Interactive Ride Timeline -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                  <div class="bg-obsidian-card border border-emerald-status/40 rounded-xl p-3">
+                    <span class="text-xs font-bold text-emerald-status uppercase">01 · Confirmed</span>
+                    <p class="text-xs text-ivory-muted mt-1 tabular-nums">13:05 · Flight UA 842 synced</p>
+                  </div>
+                  <div class="bg-obsidian-card border border-champagne rounded-xl p-3">
+                    <span class="text-xs font-bold text-champagne uppercase">02 · En Route</span>
+                    <p class="text-xs text-ivory mt-1 tabular-nums">Approaching BNA Gate 4</p>
+                  </div>
+                  <div class="bg-obsidian border border-obsidian-border rounded-xl p-3">
+                    <span class="text-xs font-bold text-ivory-muted uppercase">03 · Staged</span>
+                    <p class="text-xs text-ivory-muted mt-1 tabular-nums">Est. 14:26 · Baggage Claim</p>
+                  </div>
+                  <div class="bg-obsidian border border-obsidian-border rounded-xl p-3">
+                    <span class="text-xs font-bold text-ivory-muted uppercase">04 · On Board</span>
+                    <p class="text-xs text-ivory-muted mt-1 tabular-nums">Est. Arrival 15:08</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Greeting Sign Preview (Toggleable) -->
+              <div id="greeting-sign-card" class="bg-pearl text-charcoal border border-pearl-border rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-widest text-charcoal-muted">Digital Meet &amp; Greet Tablet</span>
+                  <h2 class="font-display text-3xl font-semibold text-charcoal mt-1">Mr. Alexander Vance</h2>
+                  <p class="text-xs text-charcoal-muted mt-1">Baggage Claim Carousel 4 · Flight UA 842 (London LHR → BNA)</p>
+                </div>
+                <div class="bg-obsidian text-champagne px-5 py-3 rounded-xl text-center shrink-0">
+                  <span class="text-xs uppercase tracking-widest font-bold block">Aurelia Limo</span>
+                  <span class="text-xs text-ivory-muted">Chauffeur: Marcus V.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 4 Columns: Chauffeur Bio & Assigned Vehicle -->
+            <aside id="chauffeur-bio" class="lg:col-span-4 flex flex-col gap-6">
+              <div class="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-6 flex flex-col gap-5">
+                <div class="flex items-center gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCK9nV0qbuZ33-YdcvELwAx4TJ2HjA7mEr0SBxnxG_bKQkViSu0AWLtc3znAbvz6NPLZub4ZnGbrSNiaoamAh7G7a11hzklOZOHvDGjKNgZP7FLoyHnz1iEtO82YwoogJs79YYmrhnrU4m7wxQC0igDTvNJdmzxVxVYmynqIGZ_HZk0Zedkw3RGX4rHkOY7xdFO5OqGV6ZVcFMjRHDLMCCWzZNSa_A5vBqnt8ZsgXvJyq8DKziiXIYYimAxt7s48-0" alt="Portrait of senior chauffeur Example Chauffeur" class="w-20 h-20 rounded-xl object-cover border border-champagne">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-champagne">Senior Chauffeur</span>
+                    <h2 class="font-display text-2xl font-semibold text-ivory">Example Chauffeur</h2>
+                    <p class="text-xs text-ivory-muted tabular-nums mt-0.5">4.98 ★ · 1,420+ Private Rides</p>
+                  </div>
+                </div>
+
+                <p class="text-sm text-ivory-muted leading-relaxed">
+                  Former diplomatic security driver with 12 years of executive and private aviation experience across Nashville, TN and New York.
+                </p>
+
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                  <div class="bg-obsidian-card border border-obsidian-border rounded-xl p-3">
+                    <span class="text-ivory-muted">Experience</span>
+                    <p class="text-sm font-semibold text-ivory mt-0.5 tabular-nums">12 Years</p>
+                  </div>
+                  <div class="bg-obsidian-card border border-obsidian-border rounded-xl p-3">
+                    <span class="text-ivory-muted">Languages</span>
+                    <p class="text-sm font-semibold text-ivory mt-0.5">English, French</p>
+                  </div>
+                </div>
+
+                <!-- Assigned Vehicle Details -->
+                <div class="border-t border-obsidian-border pt-4 flex flex-col gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Assigned Vehicle</span>
+                  <div class="flex items-center justify-between">
+                    <p class="text-sm font-semibold text-ivory">2025 Mercedes-Benz S580</p>
+                    <span class="text-xs font-semibold text-champagne tabular-nums">EXAMPLE</span>
+                  </div>
+                  <p class="text-xs text-ivory-muted">Obsidian Black · Acoustic Rear Cabin · Wi-Fi Active</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <button type="button" id="msg-chauffeur-btn" class="bg-obsidian-card hover:bg-obsidian border border-obsidian-border hover:border-champagne text-ivory text-xs font-semibold py-3 px-4 rounded-xl transition-colors">
+                    Message Marcus
+                  </button>
+                  <a href="tel:+16155550100" class="bg-champagne hover:bg-champagne-hover text-obsidian text-xs font-bold py-3 px-4 rounded-xl text-center transition-colors">
+                    Call Chauffeur
+                  </a>
+                </div>
+                <p id="msg-sent-note" hidden class="text-xs text-emerald-status text-center font-medium">
+                  Direct note sent to your chauffeur&#39;s cabin tablet.
+                </p>
+              </div>
+            </aside>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Cabin Preferences (Warm Pearl Contrast Section) -->
+      <section id="cabin-controls" class="bg-pearl text-charcoal py-14 lg:py-16">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-charcoal-muted">Pre-Arrival Concierge</span>
+              <h2 class="font-display text-3xl font-semibold text-charcoal mt-1">
+                Customize your cabin before Marcus arrives
+              </h2>
+            </div>
+            <span class="inline-flex items-center gap-2 bg-obsidian text-emerald-status px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-status"></span>
+              Synced live with vehicle
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <button type="button" class="cabin-pref-btn text-left bg-obsidian text-ivory border border-obsidian rounded-2xl p-5 flex flex-col gap-2 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-champagne text-2xl" aria-hidden="true">thermostat</span>
+                <span class="text-xs font-bold text-champagne uppercase">Active</span>
+              </div>
+              <p class="text-base font-semibold mt-2">68°F Rear Climate</p>
+              <p class="text-xs text-ivory-muted">Pre-cooled cabin before terminal arrival</p>
+            </button>
+
+            <button type="button" class="cabin-pref-btn text-left bg-pearl-card text-charcoal border border-pearl-border hover:border-charcoal rounded-2xl p-5 flex flex-col gap-2 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-charcoal text-2xl" aria-hidden="true">volume_off</span>
+                <span class="text-xs font-semibold text-charcoal-muted uppercase">Quiet</span>
+              </div>
+              <p class="text-base font-semibold mt-2">Silent Ride Mode</p>
+              <p class="text-xs text-charcoal-muted">Minimal conversation for calls or rest</p>
+            </button>
+
+            <button type="button" class="cabin-pref-btn text-left bg-pearl-card text-charcoal border border-pearl-border hover:border-charcoal rounded-2xl p-5 flex flex-col gap-2 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-charcoal text-2xl" aria-hidden="true">local_cafe</span>
+                <span class="text-xs font-semibold text-charcoal-muted uppercase">Chilled</span>
+              </div>
+              <p class="text-base font-semibold mt-2">Sparkling Water</p>
+              <p class="text-xs text-charcoal-muted">San Pellegrino &amp; still spring water stocked</p>
+            </button>
+
+            <button type="button" class="cabin-pref-btn text-left bg-pearl-card text-charcoal border border-pearl-border hover:border-charcoal rounded-2xl p-5 flex flex-col gap-2 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-charcoal text-2xl" aria-hidden="true">wifi</span>
+                <span class="text-xs font-semibold text-charcoal-muted uppercase">5G</span>
+              </div>
+              <p class="text-base font-semibold mt-2">Private Cabin Wi-Fi</p>
+              <p class="text-xs text-charcoal-muted">Encrypted hotspot ready on boarding</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Matching App Shell) -->
+    <footer class="bg-obsidian border-t border-obsidian-border py-12 text-ivory">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-muted">
+        <span>© 2026 Aurelia Limo · 24/7 Dispatch: (615) 555-0100</span>
+        <div class="flex items-center gap-6">
+          <a href="../homepage-modern/ChauffeurModernHome.html" class="hover:text-ivory">Homepage</a>
+          <a href="../airport-transfers/AirportTransferDetails.html" class="hover:text-ivory">Airport Transfers</a>
+          <a href="../homepage-modern/ChauffeurModernHome.html#faq" class="hover:text-ivory">Support</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var signBtn = document.getElementById('toggle-sign-btn');
+      var signCard = document.getElementById('greeting-sign-card');
+      signBtn.addEventListener('click', function () {
+        if (signCard.hasAttribute('hidden')) {
+          signCard.removeAttribute('hidden');
+        } else {
+          signCard.setAttribute('hidden', '');
+        }
+      });
+
+      document.getElementById('msg-chauffeur-btn').addEventListener('click', function () {
+        document.getElementById('msg-sent-note').removeAttribute('hidden');
+      });
+
+      document.querySelectorAll('.cabin-pref-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isActive = btn.classList.contains('bg-obsidian');
+          if (isActive) {
+            btn.classList.remove('bg-obsidian', 'text-ivory', 'border-obsidian');
+            btn.classList.add('bg-pearl-card', 'text-charcoal', 'border-pearl-border');
+          } else {
+            btn.classList.add('bg-obsidian', 'text-ivory', 'border-obsidian');
+            btn.classList.remove('bg-pearl-card', 'text-charcoal', 'border-pearl-border');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

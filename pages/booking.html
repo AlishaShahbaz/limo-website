@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Checkout &amp; Confirmation — Aurelia Limo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/rate-card.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'obsidian': '#0C0E12',
+            'obsidian-elevated': '#141820',
+            'obsidian-card': '#1A1F29',
+            'obsidian-border': '#272D3B',
+            'champagne': '#D4AF37',
+            'champagne-hover': '#E5C358',
+            'ivory': '#F5F3EE',
+            'ivory-muted': '#A8ADB8',
+            'pearl': '#F8F7F4',
+            'pearl-card': '#FFFFFF',
+            'pearl-border': '#E4E1D8',
+            'charcoal': '#12151C',
+            'charcoal-muted': '#525866',
+            'emerald-status': '#10B981',
+          },
+          fontFamily: {
+            'display': ['"Cormorant Garamond"', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    @keyframes shimmerSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .animate-slide-in { animation: slideFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+    .btn-shimmer {
+      background-image: linear-gradient(110deg, #D4AF37 0%, #D4AF37 40%, #F3DC8A 50%, #D4AF37 60%, #D4AF37 100%);
+      background-size: 200% 100%;
+      transition: background-position 0.6s ease, transform 0.2s ease;
+    }
+    .btn-shimmer:hover { background-position: 100% 0; transform: translateY(-1px); }
+  </style>
+</head>
+<body class="bg-obsidian text-ivory font-sans antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Obsidian Navigation -->
+    <header class="w-full bg-obsidian border-b border-obsidian-border sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
+        <a href="../homepage-modern/ChauffeurModernHome.html" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-md border border-champagne flex items-center justify-center">
+            <span class="font-display text-xl font-semibold text-champagne">A</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-sm font-bold tracking-widest uppercase text-ivory">Aurelia Limo</span>
+            <span class="text-xs text-ivory-muted tracking-wider uppercase">Premier Chauffeur</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-sm font-medium text-ivory-muted">
+          <a href="../homepage-modern/ChauffeurModernHome.html" class="hover:text-ivory transition-colors">Home</a>
+          <a href="../airport-transfers/AirportTransferDetails.html" class="hover:text-ivory transition-colors">Airport Transfers</a>
+          <a href="../fleet-3d/Fleet3DShowcase.html" class="hover:text-ivory transition-colors">3D Fleet View</a>
+          <a href="../live-tracking/LiveRideTracking.html" class="hover:text-ivory transition-colors">Live Tracking</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-champagne hidden sm:inline">Step 2 of 2 · Confirm Reservation</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-12 lg:py-16">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+        <div class="mb-10">
+          <a href="../homepage-modern/ChauffeurModernHome.html#rate-calculator" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ivory-muted hover:text-champagne transition-colors mb-3">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+            <span>Back to Rate Calculator</span>
+          </a>
+          <h1 class="font-display text-3xl lg:text-5xl font-semibold text-ivory">
+            Complete Your Chauffeur Reservation
+          </h1>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left 7 Columns: Passenger, Flight & Payment Form -->
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <!-- Passenger Information -->
+            <section class="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-6 lg:p-8 flex flex-col gap-5">
+              <div class="flex items-center justify-between border-b border-obsidian-border pb-4">
+                <h2 class="font-display text-2xl font-semibold text-ivory">01 · Passenger Details</h2>
+                <span class="text-xs text-ivory-muted">Chauffeur receives name &amp; mobile</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Full name</span>
+                  <input id="passenger-name" type="text" value="Alexander Vance" class="bg-obsidian-card border border-obsidian-border focus:border-champagne rounded-xl px-4 py-3 text-sm text-ivory focus:ring-0 transition-colors">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Mobile phone</span>
+                  <input id="passenger-phone" type="tel" value="+1 (202) 555-0184" class="bg-obsidian-card border border-obsidian-border focus:border-champagne rounded-xl px-4 py-3 text-sm tabular-nums text-ivory focus:ring-0 transition-colors">
+                </label>
+                <label class="flex flex-col gap-1.5 sm:col-span-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Email for receipt &amp; tracking link</span>
+                  <input id="passenger-email" type="email" value="guest@example.com" class="bg-obsidian-card border border-obsidian-border focus:border-champagne rounded-xl px-4 py-3 text-sm text-ivory focus:ring-0 transition-colors">
+                </label>
+              </div>
+            </section>
+
+            <!-- Flight & Greeting Details -->
+            <section class="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-6 lg:p-8 flex flex-col gap-5">
+              <div class="flex items-center justify-between border-b border-obsidian-border pb-4 gap-3">
+                <h2 class="font-display text-2xl font-semibold text-ivory">02 · Flight &amp; Greeting Instructions</h2>
+                <span id="flight-status-pill" class="inline-flex items-center gap-2 text-xs text-emerald-status font-semibold uppercase shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-emerald-status animate-pulse-dot"></span>
+                  <span>Flight Tracking Active</span>
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Airline &amp; Flight / Tail #</span>
+                  <div class="flex gap-2">
+                    <input id="flight-input" type="text" value="UA 842 (LHR → BNA)" class="w-full bg-obsidian-card border border-obsidian-border focus:border-champagne rounded-xl px-4 py-3 text-sm tabular-nums text-ivory focus:ring-0 transition-colors">
+                    <button type="button" id="verify-flight-btn" class="px-3.5 py-2 rounded-xl bg-obsidian-card border border-obsidian-border hover:border-champagne text-xs font-semibold text-champagne shrink-0 transition-colors">Verify</button>
+                  </div>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Greeting Sign Name</span>
+                  <input id="greeting-input" type="text" value="Mr. Alexander Vance" class="bg-obsidian-card border border-obsidian-border focus:border-champagne rounded-xl px-4 py-3 text-sm text-ivory focus:ring-0 transition-colors">
+                </label>
+                <div class="sm:col-span-2 bg-obsidian border border-obsidian-border rounded-xl px-4 py-3 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-champagne text-lg" aria-hidden="true">tablet_mac</span>
+                    <span class="text-xs text-ivory-muted uppercase tracking-wider">Live Chauffeur Tablet Sign:</span>
+                  </div>
+                  <span id="live-sign-preview" class="font-display text-lg font-semibold text-champagne italic">Mr. Alexander Vance</span>
+                </div>
+                <label class="flex flex-col gap-1.5 sm:col-span-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Chauffeur Notes (Optional)</span>
+                  <input type="text" value="Quiet cabin preferred, chilled sparkling water." class="bg-obsidian-card border border-obsidian-border focus:border-champagne rounded-xl px-4 py-3 text-sm text-ivory focus:ring-0 transition-colors">
+                </label>
+              </div>
+            </section>
+
+            <!-- Payment Method -->
+            <section class="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-6 lg:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between border-b border-obsidian-border pb-4 gap-2">
+                <h2 class="font-display text-2xl font-semibold text-ivory">03 · Payment</h2>
+                <span class="text-xs text-ivory-muted">256-bit encrypted · Free cancellation up to 24h</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5 sm:col-span-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Card number</span>
+                    <span id="card-brand-badge" class="text-xs font-bold uppercase tracking-wider text-champagne">VISA ···· 4829</span>
+                  </div>
+                  <input id="card-number-input" type="text" value="4242 4242 4242 4829" maxlength="19" class="bg-obsidian-card border border-obsidian-border focus:border-champagne rounded-xl px-4 py-3 text-sm tabular-nums text-ivory focus:ring-0 transition-colors">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Expiry</span>
+                  <input type="text" value="09 / 28" class="bg-obsidian-card border border-obsidian-border focus:border-champagne rounded-xl px-4 py-3 text-sm tabular-nums text-ivory focus:ring-0 transition-colors">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Security code</span>
+                  <input type="password" value="842" maxlength="4" class="bg-obsidian-card border border-obsidian-border focus:border-champagne rounded-xl px-4 py-3 text-sm tabular-nums text-ivory focus:ring-0 transition-colors">
+                </label>
+              </div>
+
+              <button type="button" id="place-booking-btn" class="w-full btn-shimmer text-obsidian font-bold text-sm py-4 px-6 rounded-xl flex items-center justify-center gap-2 mt-2 cursor-pointer">
+                <span id="place-booking-label">Confirm Reservation · <span data-rate="sedan.base">$&mdash;</span></span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">lock</span>
+              </button>
+
+              <div id="booking-success-box" hidden class="bg-obsidian border border-emerald-status rounded-xl p-4 flex items-center justify-between gap-4 animate-slide-in">
+                <div>
+                  <p id="success-code-title" class="text-sm font-semibold text-emerald-status">Reservation Confirmed · #AUR-4821</p>
+                  <p id="success-subtext" class="text-xs text-ivory-muted mt-0.5">Your chauffeur is assigned. A live tracking link is sent to your email.</p>
+                </div>
+                <a href="../live-tracking/LiveRideTracking.html" class="bg-emerald-status text-obsidian text-xs font-bold px-4 py-2 rounded-lg shrink-0 hover:opacity-90 transition-opacity">
+                  Track Ride →
+                </a>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right 5 Columns: Sticky Order & Vehicle Summary -->
+          <aside class="lg:col-span-5 bg-pearl text-charcoal border border-pearl-border rounded-2xl overflow-hidden lg:sticky lg:top-28">
+            <img id="summary-vehicle-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCFY8jC33lHl4Wqg0CuQFGiVQ8TZ23M1i8Sdhm5bP9fTncd_moygaKSIYVLi-q53uWsqX5WkfiK0md1kZC_vx1EKT8glhoO7zo3vjoNz4GYDhkdFH9577VSQ-eMI3F4Jo5hnrXBVcB5sPQepEOnL2v6JoyHatcV8ryLC-RgWb-hROa39tzDp_Gto1TvMwvYC9rta5vaL87YZZrvtDycr6e-R_oNOCTLWLKVcbkkz0pSxTN2JrlncL3E1GvoIA" alt="Mercedes-Benz S-Class First Class Sedan" class="w-full aspect-[16/9] object-cover transition-opacity duration-300">
+            <div class="p-6 lg:p-8 flex flex-col gap-5">
+              <!-- Interactive Vehicle Switcher -->
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-veh="sedan" class="veh-switch-btn bg-obsidian text-champagne text-xs font-bold py-2 px-2 rounded-lg transition-colors">Sedan · <span data-rate="sedan.base">$&mdash;</span></button>
+                <button type="button" data-veh="suv" class="veh-switch-btn bg-pearl-card border border-pearl-border text-charcoal-muted hover:text-charcoal text-xs font-bold py-2 px-2 rounded-lg transition-colors">SUV · <span data-rate="sedan.base">$&mdash;</span></button>
+                <button type="button" data-veh="sprinter" class="veh-switch-btn bg-pearl-card border border-pearl-border text-charcoal-muted hover:text-charcoal text-xs font-bold py-2 px-2 rounded-lg transition-colors">Sprinter · <span data-rate="sedan.base">$&mdash;</span></button>
+              </div>
+
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-charcoal-muted">Selected Vehicle</span>
+                  <h2 id="summary-vehicle-name" class="font-display text-2xl font-semibold text-charcoal mt-0.5">First Class Sedan</h2>
+                  <p id="summary-vehicle-spec" class="text-xs text-charcoal-muted">Mercedes-Benz S580 · Up to 3 PAX · 3 Bags</p>
+                </div>
+                <span class="bg-obsidian text-champagne text-xs font-bold px-3 py-1 rounded-full shrink-0">ALL-INCLUSIVE</span>
+              </div>
+
+              <div class="bg-pearl-card border border-pearl-border rounded-xl p-4 flex flex-col gap-3 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-charcoal-muted">Pickup</span>
+                  <span class="font-semibold text-charcoal">Washington Dulles (BNA)</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-charcoal-muted">Destination</span>
+                  <span class="font-semibold text-charcoal">The Hay-Adams, DC</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-charcoal-muted">Schedule</span>
+                  <span class="font-semibold text-charcoal tabular-nums">Dec 18, 2026 · 14:30</span>
+                </div>
+              </div>
+
+              <!-- Interactive Add-ons -->
+              <div class="flex flex-col gap-2 text-xs">
+                <label class="flex items-center justify-between bg-pearl-card border border-pearl-border rounded-lg px-3 py-2 cursor-pointer">
+                  <span class="flex items-center gap-2 font-medium text-charcoal">
+                    <input id="addon-meet" type="checkbox" checked class="rounded border-pearl-border text-obsidian focus:ring-0">
+                    <span>Inside Terminal Meet &amp; Greet</span>
+                  </span>
+                  <span class="font-bold tabular-nums text-charcoal">+<span data-rate="sedan.base">$&mdash;</span></span>
+                </label>
+                <label class="flex items-center justify-between bg-pearl-card border border-pearl-border rounded-lg px-3 py-2 cursor-pointer">
+                  <span class="flex items-center gap-2 font-medium text-charcoal">
+                    <input id="addon-child" type="checkbox" class="rounded border-pearl-border text-obsidian focus:ring-0">
+                    <span>Executive Child Safety Seat</span>
+                  </span>
+                  <span class="font-bold tabular-nums text-charcoal">+<span data-rate="sedan.base">$&mdash;</span></span>
+                </label>
+              </div>
+
+              <div class="flex flex-col gap-2.5 text-sm border-t border-pearl-border pt-4">
+                <div class="flex justify-between text-charcoal-muted">
+                  <span>Base &amp; Corridor (28 mi)</span>
+                  <span id="summary-base-rate" class="tabular-nums font-medium text-charcoal"><span data-rate="sedan.base">$&mdash;</span></span>
+                </div>
+                <div id="summary-meet-row" class="flex justify-between text-charcoal-muted">
+                  <span>Inside Meet &amp; Greet</span>
+                  <span class="tabular-nums font-medium text-charcoal"><span data-rate="sedan.base">$&mdash;</span></span>
+                </div>
+                <div id="summary-child-row" hidden class="flex justify-between text-charcoal-muted">
+                  <span>Executive Child Safety Seat</span>
+                  <span class="tabular-nums font-medium text-charcoal"><span data-rate="sedan.base">$&mdash;</span></span>
+                </div>
+                <div class="flex justify-between text-charcoal-muted">
+                  <span>Tolls, Airport Fees &amp; Gratuity</span>
+                  <span class="font-semibold text-charcoal">Included</span>
+                </div>
+                <div class="flex justify-between items-baseline border-t border-pearl-border pt-3 mt-1">
+                  <span class="font-bold text-charcoal">Total Confirmed</span>
+                  <span id="summary-total-price" class="font-display text-3xl font-semibold text-charcoal tabular-nums"><span data-rate="sedan.base">$&mdash;</span></span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-obsidian border-t border-obsidian-border py-10 text-ivory">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-muted">
+        <span>© 2026 Aurelia Limo · 24/7 Reservations: (615) 555-0100</span>
+        <div class="flex items-center gap-6">
+          <a href="../homepage-modern/ChauffeurModernHome.html" class="hover:text-ivory">Homepage</a>
+          <a href="../airport-transfers/AirportTransferDetails.html" class="hover:text-ivory">Airport Transfers</a>
+          <a href="../live-tracking/LiveRideTracking.html" class="hover:text-ivory">Live Tracking</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script data-stitch-original-script="2a4df538aa5ae9e1===../../images/modern_hero_sclass.jpg|||e3d29295ddecd59c===../../images/modern_fleet_suv.jpg|||4f6b777a9976a782===../../images/modern_fleet_sprinter.jpg">
+    (function () {
+      var vehicles = {
+        sedan: { name: 'First Class Sedan', spec: 'Mercedes-Benz S580 · Up to 3 PAX · 3 Bags', rate: window.RATE_CARD.vehicles.sedan.base, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCFY8jC33lHl4Wqg0CuQFGiVQ8TZ23M1i8Sdhm5bP9fTncd_moygaKSIYVLi-q53uWsqX5WkfiK0md1kZC_vx1EKT8glhoO7zo3vjoNz4GYDhkdFH9577VSQ-eMI3F4Jo5hnrXBVcB5sPQepEOnL2v6JoyHatcV8ryLC-RgWb-hROa39tzDp_Gto1TvMwvYC9rta5vaL87YZZrvtDycr6e-R_oNOCTLWLKVcbkkz0pSxTN2JrlncL3E1GvoIA' },
+        suv: { name: 'Executive SUV', spec: 'Cadillac Escalade ESV · Up to 6 PAX · 6 Bags', rate: window.RATE_CARD.vehicles.suv.base, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAtA80703GSOiKsK9-2N5RbLovGSP2PD6eNE3aD6x1_ik8zd0bmkRcGjcJyG0q7GH57afT9KhNA7KsgYUGiWZ_lVt0IOLAqSCrPN95kLyXM0lZMq9XTc26rQApXEh_uCvIlXFGdaXdoJdYI3My_abPW-KmINp9wSTRqXVovWA9aSmcIZcR9WdIsyY-FkrIitxcvm6SbLJsvkWGsXV2fvB4xUaIQB2Fk4plKMxhKd3d8uS-YSS1K-1jf6kk' },
+        sprinter: { name: 'Executive Sprinter', spec: 'Mercedes-Benz Jet Class · Up to 12 PAX', rate: window.RATE_CARD.vehicles.sprinter.base, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCHKu5aDEHjhbvo3qYzJxOtjjgfPhIsV11-L59gbE2v9tiBUMMPkC3nOHRzL8JlpYWpgDDObv_eo6m5ny66_6HFydZxwZskAGS9htglLIFJh5Cr33zK5ZiQA7FIllx3fwA1GFrtn5uOaNafoCJ7-uZhqsYa1Ed9GbbkxfTwjL3Nfo21jmmM2_mXgDb1fdV1I_hOBmAuyi824ZUlYJjJ4gVE5uNnvSCfXE0yJdg0X9ENX87pOWbWKC1w2skSIuw8' }
+      };
+      var activeVeh = 'sedan';
+      var addonMeet = document.getElementById('addon-meet');
+      var addonChild = document.getElementById('addon-child');
+
+      function updateTotals() {
+        var base = vehicles[activeVeh].rate;
+        var meetFee = addonMeet.checked ? 35 : 0;
+        var childFee = addonChild.checked ? 25 : 0;
+        var total = base + meetFee + childFee;
+
+        document.getElementById('summary-base-rate').textContent = '$' + base;
+        document.getElementById('summary-meet-row').toggleAttribute('hidden', !addonMeet.checked);
+        document.getElementById('summary-child-row').toggleAttribute('hidden', !addonChild.checked);
+        document.getElementById('summary-total-price').textContent = '$' + total;
+        document.getElementById('place-booking-label').textContent = 'Confirm Reservation · $' + total;
+      }
+
+      document.querySelectorAll('.veh-switch-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.veh-switch-btn').forEach(function (b) {
+            b.className = 'veh-switch-btn bg-pearl-card border border-pearl-border text-charcoal-muted hover:text-charcoal text-xs font-bold py-2 px-2 rounded-lg transition-colors';
+          });
+          btn.className = 'veh-switch-btn bg-obsidian text-champagne text-xs font-bold py-2 px-2 rounded-lg transition-colors';
+          activeVeh = btn.getAttribute('data-veh');
+          var v = vehicles[activeVeh];
+          document.getElementById('summary-vehicle-name').textContent = v.name;
+          document.getElementById('summary-vehicle-spec').textContent = v.spec;
+          document.getElementById('summary-vehicle-img').src = v.img;
+          updateTotals();
+        });
+      });
+
+      addonMeet.addEventListener('change', updateTotals);
+      addonChild.addEventListener('change', updateTotals);
+
+      document.getElementById('greeting-input').addEventListener('input', function (e) {
+        document.getElementById('live-sign-preview').textContent = e.target.value.trim() || 'Guest Name';
+      });
+
+      document.getElementById('verify-flight-btn').addEventListener('click', function () {
+        var pill = document.getElementById('flight-status-pill');
+        var code = document.getElementById('flight-input').value.trim() || 'UA 842';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-status animate-pulse-dot"></span><span>' + code.split(' ')[0] + ' ON TIME · GATE B42</span>';
+      });
+
+      document.getElementById('card-number-input').addEventListener('input', function (e) {
+        var digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+        e.target.value = digits.replace(/(\d{4})(?=\d)/g, '<span data-rate="sedan.base">$&mdash;</span> ');
+        var brand = digits.startsWith('5') ? 'MASTERCARD' : digits.startsWith('3') ? 'AMEX' : 'VISA';
+        var last4 = digits.length >= 4 ? digits.slice(-4) : '••••';
+        document.getElementById('card-brand-badge').textContent = brand + ' ···· ' + last4;
+      });
+
+      document.getElementById('place-booking-btn').addEventListener('click', function () {
+        var btn = this;
+        var label = document.getElementById('place-booking-label');
+        var original = label.textContent;
+        label.textContent = 'Authorizing & Assigning Chauffeur...';
+        btn.disabled = true;
+        setTimeout(function () {
+          btn.disabled = false;
+          label.textContent = original;
+          var ref = '#AUR-' + Math.floor(1000 + Math.random() * 9000);
+          var pax = document.getElementById('passenger-name').value.trim() || 'Guest';
+          document.getElementById('success-code-title').textContent = 'Reservation Confirmed · ' + ref;
+          document.getElementById('success-subtext').textContent = pax + ', Your chauffeur (' + vehicles[activeVeh].name + ') is assigned.';
+          var box = document.getElementById('booking-success-box');
+          box.removeAttribute('hidden');
+          box.classList.remove('animate-slide-in');
+          void box.offsetWidth;
+          box.classList.add('animate-slide-in');
+        }, 450);
+      });
+    })();
+  </script>
+
+
+</body></html>

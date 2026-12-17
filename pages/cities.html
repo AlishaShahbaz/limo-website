@@ -57,7 +57,7 @@
     <!-- Sticky Obsidian Navigation -->
     <header class="w-full bg-obsidian border-b border-obsidian-border sticky top-0 z-40">
       <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
-        <a href="../homepage-modern/ChauffeurModernHome.html" class="flex items-center gap-3">
+        <a href="../index.html" class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-md border border-champagne flex items-center justify-center">
             <span class="font-display text-xl font-semibold text-champagne">A</span>
           </div>
@@ -68,9 +68,9 @@
         </a>
 
         <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-sm font-medium text-ivory-muted">
-          <a href="../homepage-modern/ChauffeurModernHome.html" class="hover:text-ivory transition-colors">Home</a>
-          <a href="../airport-transfers/AirportTransferDetails.html" class="hover:text-ivory transition-colors">Airport Transfers</a>
-          <a href="../corporate-events/CorporateAndEvents.html" class="hover:text-ivory transition-colors">Corporate &amp; Events</a>
+          <a href="../index.html" class="hover:text-ivory transition-colors">Home</a>
+          <a href="airport-transfers.html" class="hover:text-ivory transition-colors">Airport Transfers</a>
+          <a href="corporate-events.html" class="hover:text-ivory transition-colors">Corporate &amp; Events</a>
           <a href="#directory" class="text-champagne font-semibold transition-colors">Cities &amp; Airports</a>
         </nav>
 
@@ -79,7 +79,7 @@
             <span class="material-symbols-outlined text-base text-champagne" aria-hidden="true">call</span>
             <span>(615) 555-0100</span>
           </a>
-          <a href="../booking-checkout/BookingCheckout.html" class="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors">
+          <a href="booking.html" class="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors">
             Book a Ride
           </a>
         </div>
@@ -102,149 +102,59 @@
 
             <div class="flex items-center gap-3 bg-obsidian-elevated border border-obsidian-border rounded-xl px-4 py-2.5 w-full md:w-80">
               <span class="material-symbols-outlined text-champagne text-lg" aria-hidden="true">search</span>
-              <input id="city-search" type="search" placeholder="Search city or airport code (e.g. LAX)" class="w-full bg-transparent border-0 p-0 text-sm text-ivory placeholder:text-ivory-muted focus:ring-0">
+              <input id="city-search" type="search" placeholder="Search city or airport code (e.g. PHL)" class="w-full bg-transparent border-0 p-0 text-sm text-ivory placeholder:text-ivory-muted focus:ring-0">
             </div>
           </div>
 
-          <!-- Region Filter Pills + Live Count -->
-          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <div class="flex flex-wrap gap-2">
-              <button type="button" data-region="all" class="region-btn px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-champagne text-obsidian transition-colors">All 12 Hubs</button>
-              <button type="button" data-region="east" class="region-btn px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-obsidian-elevated text-ivory-muted border border-obsidian-border hover:text-ivory transition-colors">East Coast</button>
-              <button type="button" data-region="west" class="region-btn px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-obsidian-elevated text-ivory-muted border border-obsidian-border hover:text-ivory transition-colors">West Coast</button>
-              <button type="button" data-region="south" class="region-btn px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-obsidian-elevated text-ivory-muted border border-obsidian-border hover:text-ivory transition-colors">South &amp; Midwest</button>
-            </div>
-            <span id="hub-count-label" class="text-xs font-medium text-ivory-muted tabular-nums">Showing 12 of 12 hubs · Click any hub for live ETA</span>
-          </div>
-
-          <!-- Selected Hub Live Dispatch Preview -->
-          <div id="hub-dispatch-bar" class="bg-obsidian-elevated border border-champagne/40 rounded-xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-status animate-pulse-dot shrink-0"></span>
-              <div>
-                <p id="hub-preview-title" class="text-sm font-semibold text-ivory">Nashville, TN — 14 Chauffeurs Active</p>
-                <p id="hub-preview-meta" class="text-xs text-ivory-muted">Avg Pickup ETA: 6 mins · Dulles (BNA) · Reagan (DCA) · BWI</p>
-              </div>
-            </div>
-            <a href="../booking-checkout/BookingCheckout.html" id="hub-preview-cta" class="bg-champagne hover:bg-champagne-hover text-obsidian font-bold text-xs px-4 py-2.5 rounded-lg shrink-0 transition-colors">
-              Book Nashville, TN →
-            </a>
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <p class="text-sm text-ivory-muted leading-relaxed max-w-2xl">
+              Five metros, each with its own airport, routes and flat rates. Chauffeurs are supplied by licensed, insured local operators in each city.
+            </p>
+            <span id="hub-count-label" class="text-xs font-medium text-ivory-muted tabular-nums">5 cities</span>
           </div>
 
           <div id="cities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div data-region="east" data-city="Nashville, TN" data-eta="6 mins" data-drivers="14" class="city-card cursor-pointer bg-obsidian-elevated border border-champagne rounded-xl p-5 flex items-center justify-between">
+            <div data-city="Philadelphia, PA" class="city-card bg-obsidian-elevated border border-champagne rounded-xl p-5 flex items-center justify-between gap-4">
               <div>
-                <p class="text-xs uppercase tracking-wider text-champagne font-semibold">HQ · East Coast</p>
-                <h2 class="text-lg font-semibold text-ivory mt-0.5">Nashville, TN</h2>
-                <p class="text-xs text-ivory-muted mt-1">Dulles (BNA) · Reagan (DCA) · BWI</p>
-              </div>
-              <a href="../booking-checkout/BookingCheckout.html" class="text-xs font-semibold text-champagne hover:underline">Book →</a>
-            </div>
-
-            <div data-region="east" data-city="New York City, NY" data-eta="8 mins" data-drivers="22" class="city-card cursor-pointer bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
-              <div>
-                <p class="text-xs uppercase tracking-wider text-champagne font-semibold">East Coast</p>
-                <h2 class="text-lg font-semibold text-ivory mt-0.5">New York City, NY</h2>
-                <p class="text-xs text-ivory-muted mt-1">JFK · LGA · Newark (EWR) · TEB</p>
-              </div>
-              <a href="../booking-checkout/BookingCheckout.html" class="text-xs font-semibold text-champagne hover:underline">Book →</a>
-            </div>
-
-            <div data-region="east" data-city="Boston, MA" data-eta="7 mins" data-drivers="9" class="city-card cursor-pointer bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
-              <div>
-                <p class="text-xs uppercase tracking-wider text-champagne font-semibold">East Coast</p>
-                <h2 class="text-lg font-semibold text-ivory mt-0.5">Boston, MA</h2>
-                <p class="text-xs text-ivory-muted mt-1">Boston Logan (BOS) · Hanscom FBO</p>
-              </div>
-              <a href="../booking-checkout/BookingCheckout.html" class="text-xs font-semibold text-champagne hover:underline">Book →</a>
-            </div>
-
-            <div data-region="east" data-city="Philadelphia, PA" data-eta="9 mins" data-drivers="7" class="city-card cursor-pointer bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
-              <div>
-                <p class="text-xs uppercase tracking-wider text-champagne font-semibold">East Coast</p>
-                <h2 class="text-lg font-semibold text-ivory mt-0.5">Philadelphia, PA</h2>
+                <h3 class="text-lg font-semibold text-ivory">Philadelphia, PA</h3>
                 <p class="text-xs text-ivory-muted mt-1">Philadelphia International (PHL)</p>
               </div>
-              <a href="../booking-checkout/BookingCheckout.html" class="text-xs font-semibold text-champagne hover:underline">Book →</a>
+              <a href="../philadelphia/airport-car-service.html" class="text-xs font-semibold text-champagne hover:underline shrink-0">PHL airport car service &rarr;</a>
             </div>
-
-            <div data-region="west" data-city="Los Angeles, CA" data-eta="8 mins" data-drivers="18" class="city-card cursor-pointer bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
+            <div data-city="Tampa, FL" class="city-card bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between gap-4">
               <div>
-                <p class="text-xs uppercase tracking-wider text-champagne font-semibold">West Coast</p>
-                <h2 class="text-lg font-semibold text-ivory mt-0.5">Los Angeles, CA</h2>
-                <p class="text-xs text-ivory-muted mt-1">LAX · Van Nuys (VNY) · BUR</p>
+                <h3 class="text-lg font-semibold text-ivory">Tampa, FL</h3>
+                <p class="text-xs text-ivory-muted mt-1">Tampa International (TPA)</p>
               </div>
-              <a href="../booking-checkout/BookingCheckout.html" class="text-xs font-semibold text-champagne hover:underline">Book →</a>
+              <a href="booking.html" class="text-xs font-semibold text-champagne hover:underline shrink-0">Book &rarr;</a>
             </div>
-
-            <div data-region="west" data-city="San Francisco, CA" data-eta="7 mins" data-drivers="12" class="city-card cursor-pointer bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
+            <div data-city="Nashville, TN" class="city-card bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between gap-4">
               <div>
-                <p class="text-xs uppercase tracking-wider text-champagne font-semibold">West Coast</p>
-                <h2 class="text-lg font-semibold text-ivory mt-0.5">San Francisco, CA</h2>
-                <p class="text-xs text-ivory-muted mt-1">SFO · San José (SJC) · OAK</p>
+                <h3 class="text-lg font-semibold text-ivory">Nashville, TN</h3>
+                <p class="text-xs text-ivory-muted mt-1">Nashville International (BNA)</p>
               </div>
-              <a href="../booking-checkout/BookingCheckout.html" class="text-xs font-semibold text-champagne hover:underline">Book →</a>
+              <a href="booking.html" class="text-xs font-semibold text-champagne hover:underline shrink-0">Book &rarr;</a>
             </div>
-
-            <div data-region="west" data-city="Las Vegas, NV" data-eta="5 mins" data-drivers="11" class="city-card cursor-pointer bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
+            <div data-city="Charlotte, NC" class="city-card bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between gap-4">
               <div>
-                <p class="text-xs uppercase tracking-wider text-champagne font-semibold">West Coast</p>
-                <h2 class="text-lg font-semibold text-ivory mt-0.5">Las Vegas, NV</h2>
-                <p class="text-xs text-ivory-muted mt-1">Harry Reid (LAS) · Henderson FBO</p>
+                <h3 class="text-lg font-semibold text-ivory">Charlotte, NC</h3>
+                <p class="text-xs text-ivory-muted mt-1">Charlotte Douglas International (CLT)</p>
               </div>
-              <a href="../booking-checkout/BookingCheckout.html" class="text-xs font-semibold text-champagne hover:underline">Book →</a>
+              <a href="booking.html" class="text-xs font-semibold text-champagne hover:underline shrink-0">Book &rarr;</a>
             </div>
-
-            <div data-region="west" data-city="Seattle, WA" data-eta="9 mins" data-drivers="8" class="city-card cursor-pointer bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
+            <div data-city="Austin, TX" class="city-card bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between gap-4">
               <div>
-                <p class="text-xs uppercase tracking-wider text-champagne font-semibold">West Coast</p>
-                <h2 class="text-lg font-semibold text-ivory mt-0.5">Seattle, WA</h2>
-                <p class="text-xs text-ivory-muted mt-1">Seattle-Tacoma (SEA) · Boeing Field</p>
+                <h3 class="text-lg font-semibold text-ivory">Austin, TX</h3>
+                <p class="text-xs text-ivory-muted mt-1">Austin-Bergstrom International (AUS)</p>
               </div>
-              <a href="../booking-checkout/BookingCheckout.html" class="text-xs font-semibold text-champagne hover:underline">Book →</a>
-            </div>
-
-            <div data-region="south" data-city="Miami, FL" data-eta="6 mins" data-drivers="15" class="city-card cursor-pointer bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
-              <div>
-                <p class="text-xs uppercase tracking-wider text-champagne font-semibold">South</p>
-                <h2 class="text-lg font-semibold text-ivory mt-0.5">Miami, FL</h2>
-                <p class="text-xs text-ivory-muted mt-1">MIA · Opa-locka (OPF) · FLL</p>
-              </div>
-              <a href="../booking-checkout/BookingCheckout.html" class="text-xs font-semibold text-champagne hover:underline">Book →</a>
-            </div>
-
-            <div data-region="south" data-city="Houston &amp; Dallas, TX" data-eta="8 mins" data-drivers="13" class="city-card cursor-pointer bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
-              <div>
-                <p class="text-xs uppercase tracking-wider text-champagne font-semibold">South</p>
-                <h2 class="text-lg font-semibold text-ivory mt-0.5">Houston &amp; Dallas, TX</h2>
-                <p class="text-xs text-ivory-muted mt-1">IAH · DFW · Austin (AUS)</p>
-              </div>
-              <a href="../booking-checkout/BookingCheckout.html" class="text-xs font-semibold text-champagne hover:underline">Book →</a>
-            </div>
-
-            <div data-region="south" data-city="Chicago, IL" data-eta="7 mins" data-drivers="11" class="city-card cursor-pointer bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
-              <div>
-                <p class="text-xs uppercase tracking-wider text-champagne font-semibold">Midwest</p>
-                <h2 class="text-lg font-semibold text-ivory mt-0.5">Chicago, IL</h2>
-                <p class="text-xs text-ivory-muted mt-1">O&#39;Hare (ORD) · Midway (MDW)</p>
-              </div>
-              <a href="../booking-checkout/BookingCheckout.html" class="text-xs font-semibold text-champagne hover:underline">Book →</a>
-            </div>
-
-            <div data-region="south" data-city="Atlanta, GA" data-eta="8 mins" data-drivers="10" class="city-card cursor-pointer bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between">
-              <div>
-                <p class="text-xs uppercase tracking-wider text-champagne font-semibold">South</p>
-                <h2 class="text-lg font-semibold text-ivory mt-0.5">Atlanta, GA</h2>
-                <p class="text-xs text-ivory-muted mt-1">Hartsfield-Jackson (ATL) · PDK</p>
-              </div>
-              <a href="../booking-checkout/BookingCheckout.html" class="text-xs font-semibold text-champagne hover:underline">Book →</a>
+              <a href="booking.html" class="text-xs font-semibold text-champagne hover:underline shrink-0">Book &rarr;</a>
             </div>
           </div>
 
           <!-- Empty Search State -->
           <div id="empty-cities-state" hidden class="bg-obsidian-elevated border border-obsidian-border rounded-xl p-8 text-center mt-4">
-            <p class="text-sm text-ivory font-medium">No metropolitan hubs matched your search.</p>
-            <button type="button" id="reset-cities-btn" class="mt-3 text-xs font-bold uppercase tracking-wider text-champagne hover:underline">Reset Filters</button>
+            <p class="text-sm text-ivory font-medium">No city matched your search.</p>
+            <button type="button" id="reset-cities-btn" class="mt-3 text-xs font-bold uppercase tracking-wider text-champagne hover:underline">Clear search</button>
           </div>
         </div>
       </section>
@@ -256,7 +166,7 @@
             <span class="text-xs font-bold uppercase tracking-widest text-charcoal-muted">24/7 Concierge</span>
             <h2 class="font-display text-3xl lg:text-4xl font-semibold text-charcoal mt-1">Need a custom intercity route?</h2>
             <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
-              Our dispatchers coordinate city-to-city transfers, private aviation connections, and recurring corporate accounts across all 48 contiguous U.S. states.
+              Dispatch can arrange city-to-city transfers and recurring corporate accounts between the five cities above and the regions around them.
             </p>
           </div>
           <div class="bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -276,11 +186,12 @@
 
     <footer class="bg-obsidian border-t border-obsidian-border py-10 text-ivory">
       <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-muted">
-        <span>© 2026 Aurelia Limo · Manassas, VA</span>
+        <span>© 2026 Aurelia Limo</span>
         <div class="flex items-center gap-6">
-          <a href="../homepage-modern/ChauffeurModernHome.html" class="hover:text-ivory">Homepage</a>
-          <a href="../fleet-3d/Fleet3DShowcase.html" class="hover:text-ivory">3D Fleet View</a>
-          <a href="../live-tracking/LiveRideTracking.html" class="hover:text-ivory">Live Tracking</a>
+          <a href="../index.html" class="hover:text-ivory">Homepage</a>
+          <a href="../philadelphia/airport-car-service.html" class="hover:text-ivory">PHL Airport Car Service</a>
+          <a href="fleet.html" class="hover:text-ivory">3D Fleet View</a>
+          <a href="ride-tracking.html" class="hover:text-ivory">Live Tracking</a>
         </div>
       </div>
     </footer>
@@ -289,69 +200,28 @@
   <script>
     (function () {
       var search = document.getElementById('city-search');
-      var cards = document.querySelectorAll('.city-card');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.city-card'));
       var countLabel = document.getElementById('hub-count-label');
       var emptyState = document.getElementById('empty-cities-state');
-      var activeRegion = 'all';
 
       function filterCards() {
         var q = search.value.toLowerCase().trim();
         var visible = 0;
         cards.forEach(function (c) {
-          var matchesRegion = activeRegion === 'all' || c.getAttribute('data-region') === activeRegion;
-          var matchesText = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
-          if (matchesRegion && matchesText) {
-            c.removeAttribute('hidden');
-            c.classList.remove('animate-slide-in');
-            void c.offsetWidth;
-            c.classList.add('animate-slide-in');
-            visible++;
-          } else {
-            c.setAttribute('hidden', '');
-          }
+          var match = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+          if (match) { c.removeAttribute('hidden'); visible++; }
+          else { c.setAttribute('hidden', ''); }
         });
-        countLabel.textContent = 'Showing ' + visible + ' of 12 hubs · Click any hub for live ETA';
+        countLabel.textContent = visible === cards.length
+          ? cards.length + ' cities'
+          : visible + ' of ' + cards.length + ' cities';
         emptyState.toggleAttribute('hidden', visible > 0);
       }
 
-      cards.forEach(function (card) {
-        card.addEventListener('click', function () {
-          cards.forEach(function (c) {
-            c.classList.remove('border-champagne');
-            c.classList.add('border-obsidian-border');
-          });
-          card.classList.remove('border-obsidian-border');
-          card.classList.add('border-champagne');
-
-          var city = card.getAttribute('data-city');
-          var eta = card.getAttribute('data-eta');
-          var drivers = card.getAttribute('data-drivers');
-          var airports = card.querySelector('p.text-xs.text-ivory-muted').textContent;
-
-          document.getElementById('hub-preview-title').textContent = city + ' — ' + drivers + ' Chauffeurs Active';
-          document.getElementById('hub-preview-meta').textContent = 'Avg Pickup ETA: ' + eta + ' · ' + airports;
-          document.getElementById('hub-preview-cta').textContent = 'Book ' + city + ' →';
-        });
-      });
-
-      document.querySelectorAll('.region-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.region-btn').forEach(function (b) {
-            b.classList.remove('bg-champagne', 'text-obsidian');
-            b.classList.add('bg-obsidian-elevated', 'text-ivory-muted', 'border', 'border-obsidian-border');
-          });
-          btn.classList.add('bg-champagne', 'text-obsidian');
-          btn.classList.remove('bg-obsidian-elevated', 'text-ivory-muted', 'border', 'border-obsidian-border');
-          activeRegion = btn.getAttribute('data-region');
-          filterCards();
-        });
-      });
-
-      document.getElementById('reset-cities-btn').addEventListener('click', function () {
-        search.value = '';
-        document.querySelector('.region-btn[data-region="all"]').click();
-      });
-
+      var resetBtn = document.getElementById('reset-cities-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () { search.value = ''; filterCards(); });
+      }
       search.addEventListener('input', filterCards);
     })();
   </script>

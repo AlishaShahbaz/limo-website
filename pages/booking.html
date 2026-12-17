@@ -57,7 +57,12 @@
       transition: background-position 0.6s ease, transform 0.2s ease;
     }
     .btn-shimmer:hover { background-position: 100% 0; transform: translateY(-1px); }
-  </style>
+  .vehicle-stage{position:relative;display:flex;align-items:center;justify-content:center;padding:2rem 1rem 3rem}
+  .vehicle-stage::after{content:"";position:absolute;left:50%;bottom:1.5rem;transform:translateX(-50%);
+    width:72%;height:38px;border-radius:50%;background:radial-gradient(ellipse at center,
+    rgba(212,175,55,0.22) 0%, rgba(212,175,55,0.06) 45%, rgba(12,14,18,0) 72%);filter:blur(10px);z-index:0}
+  .vehicle-stage>*{position:relative;z-index:1}
+    </style>
 </head>
 <body class="bg-obsidian text-ivory font-sans antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">

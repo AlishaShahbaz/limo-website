@@ -1,0 +1,14 @@
+<svg viewBox="0 0 380 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sprinter van, side view" class="w-full h-auto">
+<title>Sprinter van, side view</title>
+<path d="M 26 122 L 24 44 C 24 34 30 28 42 28 L 268 28 C 278 28 286 31 292 39 L 330 82 C 344 86 352 92 352 104 L 352 122 Z" fill="#141820" stroke="#D4AF37" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 44 44 L 150 44 L 150 74 L 44 74 Z M 162 44 L 254 44 L 254 74 L 162 74 Z M 272 48 C 276 48 279 50 282 54 L 306 82 L 272 82 Z" fill="#D4AF37" fill-opacity="0.16" stroke="#D4AF37" stroke-width="1.5" stroke-opacity="0.5"/>
+<line x1="26" y1="122" x2="352" y2="122" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+<line x1="156" y1="40" x2="156" y2="118" stroke="#D4AF37" stroke-width="1.5" stroke-opacity="0.45"/>
+<path d="M 342 96 L 352 96" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+<circle cx="96" cy="122" r="24" fill="#0C0E12" stroke="#D4AF37" stroke-width="3"/>
+<circle cx="96" cy="122" r="15" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-opacity="0.55"/>
+<circle cx="96" cy="122" r="3" fill="#D4AF37" fill-opacity="0.8"/>
+<circle cx="292" cy="122" r="24" fill="#0C0E12" stroke="#D4AF37" stroke-width="3"/>
+<circle cx="292" cy="122" r="15" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-opacity="0.55"/>
+<circle cx="292" cy="122" r="3" fill="#D4AF37" fill-opacity="0.8"/>
+</svg>

@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Booking Checkout &amp; Confirmation — Aurelia Limo</title>
+  <title>Get a Flat Rate | Book a Chauffeur Car | Aurelia Limo</title>
+<meta name="description" content="Quote and book a chauffeured sedan, SUV or Sprinter van. Flat rate shown before you confirm, with flight tracking on every airport booking and 24-hour dispatch.">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../assets/js/rate-card.js"></script>
   <script>
@@ -68,36 +69,39 @@
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Sticky Obsidian Navigation -->
-    <header class="w-full bg-obsidian border-b border-obsidian-border sticky top-0 z-40">
-      <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
-        <a href="../index.html" class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-md border border-champagne flex items-center justify-center">
-            <span class="font-display text-xl font-semibold text-champagne">A</span>
-          </div>
-          <div class="flex flex-col">
-            <span class="text-sm font-bold tracking-widest uppercase text-ivory">Aurelia Limo</span>
-            <span class="text-xs text-ivory-muted tracking-wider uppercase">Premier Chauffeur</span>
-          </div>
-        </a>
-
-        <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-sm font-medium text-ivory-muted">
-          <a href="../index.html" class="hover:text-ivory transition-colors">Home</a>
-          <a href="airport-transfers.html" class="hover:text-ivory transition-colors">Airport Transfers</a>
-          <a href="fleet.html" class="hover:text-ivory transition-colors">3D Fleet View</a>
-          <a href="ride-tracking.html" class="hover:text-ivory transition-colors">Live Tracking</a>
-        </nav>
-
-        <div class="flex items-center gap-4">
-          <span class="text-xs font-semibold uppercase tracking-wider text-champagne hidden sm:inline">Step 2 of 2 · Confirm Reservation</span>
-        </div>
+<header class="w-full bg-obsidian border-b border-obsidian-border sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-3 shrink-0">
+      <div class="w-9 h-9 rounded-md border border-champagne flex items-center justify-center">
+        <span class="font-display text-xl font-semibold text-champagne">A</span>
       </div>
-    </header>
+      <div class="flex flex-col">
+        <span class="text-sm font-bold tracking-widest uppercase text-ivory">Aurelia Limo</span>
+        <span class="text-xs text-ivory-muted tracking-wider uppercase">Premier Chauffeur</span>
+      </div>
+    </a>
+    <nav aria-label="Primary" class="hidden lg:flex items-center gap-7 text-sm font-medium">
+      <a href="/services" class="text-ivory-muted hover:text-ivory transition-colors">Services</a>
+      <a href="/cities" class="text-ivory-muted hover:text-ivory transition-colors">Cities</a>
+      <a href="/fleet" class="text-ivory-muted hover:text-ivory transition-colors">Fleet</a>
+      <a href="/blog" class="text-ivory-muted hover:text-ivory transition-colors">Blog</a>
+      <a href="/about" class="text-ivory-muted hover:text-ivory transition-colors">About</a>
+      <a href="/contact" class="text-ivory-muted hover:text-ivory transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-4 shrink-0">
+      <a href="tel:+16155550100" class="hidden xl:flex items-center gap-2 text-sm text-ivory-muted hover:text-ivory tabular-nums transition-colors">
+        <span class="material-symbols-outlined text-base text-champagne" aria-hidden="true">call</span><span>(615) 555-0100</span>
+      </a>
+      <a href="/booking" class="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors">Get a Flat Rate</a>
+    </div>
+  </div>
+</header>
 
     <main class="flex-1 py-12 lg:py-16">
       <div class="max-w-7xl mx-auto px-6 lg:px-12">
 
         <div class="mb-10">
-          <a href="../index.html#rate-calculator" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ivory-muted hover:text-champagne transition-colors mb-3">
+          <a href="/#rate-calculator" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ivory-muted hover:text-champagne transition-colors mb-3">
             <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
             <span>Back to Rate Calculator</span>
           </a>
@@ -204,7 +208,7 @@
                   <p id="success-code-title" class="text-sm font-semibold text-emerald-status">Reservation Confirmed · #AUR-4821</p>
                   <p id="success-subtext" class="text-xs text-ivory-muted mt-0.5">Your chauffeur is assigned. A live tracking link is sent to your email.</p>
                 </div>
-                <a href="ride-tracking.html" class="bg-emerald-status text-obsidian text-xs font-bold px-4 py-2 rounded-lg shrink-0 hover:opacity-90 transition-opacity">
+                <a href="/contact" class="bg-emerald-status text-obsidian text-xs font-bold px-4 py-2 rounded-lg shrink-0 hover:opacity-90 transition-opacity">
                   Track Ride →
                 </a>
               </div>
@@ -292,102 +296,45 @@
         </div>
       </div>
     </main>
-
-    <footer class="bg-obsidian border-t border-obsidian-border py-10 text-ivory">
-      <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-muted">
-        <span>© 2026 Aurelia Limo · 24/7 Reservations: (615) 555-0100</span>
-        <div class="flex items-center gap-6">
-          <a href="../index.html" class="hover:text-ivory">Homepage</a>
-          <a href="../philadelphia/airport-car-service.html" class="hover:text-ivory">PHL Airport Car Service</a>
-          <a href="airport-transfers.html" class="hover:text-ivory">Airport Transfers</a>
-          <a href="ride-tracking.html" class="hover:text-ivory">Live Tracking</a>
-        </div>
+<footer class="bg-obsidian border-t border-obsidian-border py-14 text-ivory mt-auto">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 pb-10 border-b border-obsidian-border">
+      <div class="col-span-2 md:col-span-1 flex flex-col gap-3">
+        <span class="text-sm font-bold tracking-widest uppercase text-ivory">Aurelia Limo</span>
+        <p class="text-xs text-ivory-muted leading-relaxed">Reservations and dispatch, 24 hours.</p>
+        <span class="text-xs text-ivory-muted">Licensed &amp; insured operators</span>
       </div>
-    </footer>
-
+      <div class="flex flex-col gap-2 text-xs text-ivory-muted">
+        <span class="font-bold uppercase tracking-wider text-ivory mb-1">Services</span>
+        <a href="/services/airport-transfers" class="hover:text-ivory transition-colors">Airport Transfers</a>
+        <a href="/services/corporate-car-service" class="hover:text-ivory transition-colors">Corporate Car Service</a>
+        <a href="/services/hourly-charter" class="hover:text-ivory transition-colors">Hourly Charter</a>
+        <a href="/services/sprinter-van-service" class="hover:text-ivory transition-colors">Sprinter Van Service</a>
+        <a href="/services/wedding-limo-service" class="hover:text-ivory transition-colors">Wedding Limo Service</a>
+      </div>
+      <div class="flex flex-col gap-2 text-xs text-ivory-muted">
+        <span class="font-bold uppercase tracking-wider text-ivory mb-1">Cities</span>
+        <a href="/pennsylvania/philadelphia" class="hover:text-ivory transition-colors">Philadelphia, PA</a>
+        <a href="/florida/tampa" class="hover:text-ivory transition-colors">Tampa, FL</a>
+        <a href="/tennessee/nashville" class="hover:text-ivory transition-colors">Nashville, TN</a>
+        <a href="/north-carolina/charlotte" class="hover:text-ivory transition-colors">Charlotte, NC</a>
+        <a href="/texas/austin" class="hover:text-ivory transition-colors">Austin, TX</a>
+      </div>
+      <div class="flex flex-col gap-2 text-xs text-ivory-muted">
+        <span class="font-bold uppercase tracking-wider text-ivory mb-1">Company</span>
+        <a href="/about" class="hover:text-ivory transition-colors">About</a>
+        <a href="/blog" class="hover:text-ivory transition-colors">Blog</a>
+        <a href="/contact" class="hover:text-ivory transition-colors">Contact</a>
+        <a href="/fleet" class="hover:text-ivory transition-colors">Fleet</a>
+      </div>
+      <div class="flex flex-col gap-2 text-xs text-ivory-muted">
+        <span class="font-bold uppercase tracking-wider text-ivory mb-1">Reservations</span>
+        <a href="tel:+16155550100" class="text-ivory font-semibold tabular-nums hover:text-champagne">(615) 555-0100</a>
+        <a href="mailto:booking@aurelialimo.com" class="hover:text-ivory">booking@aurelialimo.com</a>
+      </div>
+    </div>
+    <div class="pt-8 text-xs text-ivory-muted">© 2026 Aurelia Limo. All rights reserved.</div>
   </div>
-  <script data-stitch-original-script="2a4df538aa5ae9e1===../../images/modern_hero_sclass.jpg|||e3d29295ddecd59c===../../images/modern_fleet_suv.jpg|||4f6b777a9976a782===../../images/modern_fleet_sprinter.jpg">
-    (function () {
-      var vehicles = {
-        sedan: { name: 'First Class Sedan', spec: 'Mercedes-Benz S580 · Up to 3 PAX · 3 Bags', rate: window.RATE_CARD.vehicles.sedan.base, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCFY8jC33lHl4Wqg0CuQFGiVQ8TZ23M1i8Sdhm5bP9fTncd_moygaKSIYVLi-q53uWsqX5WkfiK0md1kZC_vx1EKT8glhoO7zo3vjoNz4GYDhkdFH9577VSQ-eMI3F4Jo5hnrXBVcB5sPQepEOnL2v6JoyHatcV8ryLC-RgWb-hROa39tzDp_Gto1TvMwvYC9rta5vaL87YZZrvtDycr6e-R_oNOCTLWLKVcbkkz0pSxTN2JrlncL3E1GvoIA' },
-        suv: { name: 'Executive SUV', spec: 'Cadillac Escalade ESV · Up to 6 PAX · 6 Bags', rate: window.RATE_CARD.vehicles.suv.base, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAtA80703GSOiKsK9-2N5RbLovGSP2PD6eNE3aD6x1_ik8zd0bmkRcGjcJyG0q7GH57afT9KhNA7KsgYUGiWZ_lVt0IOLAqSCrPN95kLyXM0lZMq9XTc26rQApXEh_uCvIlXFGdaXdoJdYI3My_abPW-KmINp9wSTRqXVovWA9aSmcIZcR9WdIsyY-FkrIitxcvm6SbLJsvkWGsXV2fvB4xUaIQB2Fk4plKMxhKd3d8uS-YSS1K-1jf6kk' },
-        sprinter: { name: 'Executive Sprinter', spec: 'Mercedes-Benz Jet Class · Up to 12 PAX', rate: window.RATE_CARD.vehicles.sprinter.base, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCHKu5aDEHjhbvo3qYzJxOtjjgfPhIsV11-L59gbE2v9tiBUMMPkC3nOHRzL8JlpYWpgDDObv_eo6m5ny66_6HFydZxwZskAGS9htglLIFJh5Cr33zK5ZiQA7FIllx3fwA1GFrtn5uOaNafoCJ7-uZhqsYa1Ed9GbbkxfTwjL3Nfo21jmmM2_mXgDb1fdV1I_hOBmAuyi824ZUlYJjJ4gVE5uNnvSCfXE0yJdg0X9ENX87pOWbWKC1w2skSIuw8' }
-      };
-      var activeVeh = 'sedan';
-      var addonMeet = document.getElementById('addon-meet');
-      var addonChild = document.getElementById('addon-child');
-
-      function updateTotals() {
-        var base = vehicles[activeVeh].rate;
-        var meetFee = addonMeet.checked ? 35 : 0;
-        var childFee = addonChild.checked ? 25 : 0;
-        var total = base + meetFee + childFee;
-
-        document.getElementById('summary-base-rate').textContent = '$' + base;
-        document.getElementById('summary-meet-row').toggleAttribute('hidden', !addonMeet.checked);
-        document.getElementById('summary-child-row').toggleAttribute('hidden', !addonChild.checked);
-        document.getElementById('summary-total-price').textContent = '$' + total;
-        document.getElementById('place-booking-label').textContent = 'Confirm Reservation · $' + total;
-      }
-
-      document.querySelectorAll('.veh-switch-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.veh-switch-btn').forEach(function (b) {
-            b.className = 'veh-switch-btn bg-pearl-card border border-pearl-border text-charcoal-muted hover:text-charcoal text-xs font-bold py-2 px-2 rounded-lg transition-colors';
-          });
-          btn.className = 'veh-switch-btn bg-obsidian text-champagne text-xs font-bold py-2 px-2 rounded-lg transition-colors';
-          activeVeh = btn.getAttribute('data-veh');
-          var v = vehicles[activeVeh];
-          document.getElementById('summary-vehicle-name').textContent = v.name;
-          document.getElementById('summary-vehicle-spec').textContent = v.spec;
-          document.getElementById('summary-vehicle-img').src = v.img;
-          updateTotals();
-        });
-      });
-
-      addonMeet.addEventListener('change', updateTotals);
-      addonChild.addEventListener('change', updateTotals);
-
-      document.getElementById('greeting-input').addEventListener('input', function (e) {
-        document.getElementById('live-sign-preview').textContent = e.target.value.trim() || 'Guest Name';
-      });
-
-      document.getElementById('verify-flight-btn').addEventListener('click', function () {
-        var pill = document.getElementById('flight-status-pill');
-        var code = document.getElementById('flight-input').value.trim() || 'UA 842';
-        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-status animate-pulse-dot"></span><span>' + code.split(' ')[0] + ' ON TIME · GATE B42</span>';
-      });
-
-      document.getElementById('card-number-input').addEventListener('input', function (e) {
-        var digits = e.target.value.replace(/\D/g, '').slice(0, 16);
-        e.target.value = digits.replace(/(\d{4})(?=\d)/g, '<span data-rate="sedan.base">$&mdash;</span> ');
-        var brand = digits.startsWith('5') ? 'MASTERCARD' : digits.startsWith('3') ? 'AMEX' : 'VISA';
-        var last4 = digits.length >= 4 ? digits.slice(-4) : '••••';
-        document.getElementById('card-brand-badge').textContent = brand + ' ···· ' + last4;
-      });
-
-      document.getElementById('place-booking-btn').addEventListener('click', function () {
-        var btn = this;
-        var label = document.getElementById('place-booking-label');
-        var original = label.textContent;
-        label.textContent = 'Authorizing & Assigning Chauffeur...';
-        btn.disabled = true;
-        setTimeout(function () {
-          btn.disabled = false;
-          label.textContent = original;
-          var ref = '#AUR-' + Math.floor(1000 + Math.random() * 9000);
-          var pax = document.getElementById('passenger-name').value.trim() || 'Guest';
-          document.getElementById('success-code-title').textContent = 'Reservation Confirmed · ' + ref;
-          document.getElementById('success-subtext').textContent = pax + ', Your chauffeur (' + vehicles[activeVeh].name + ') is assigned.';
-          var box = document.getElementById('booking-success-box');
-          box.removeAttribute('hidden');
-          box.classList.remove('animate-slide-in');
-          void box.offsetWidth;
-          box.classList.add('animate-slide-in');
-        }, 450);
-      });
-    })();
-  </script>
-
-
+</footer>
+</div>
 </body></html>

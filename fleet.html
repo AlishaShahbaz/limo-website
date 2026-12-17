@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Fleet &amp; Cabin Showcase — Aurelia Limo</title>
+  <title>Our Fleet | Sedans, SUVs and Mercedes Sprinter Vans</title>
+<meta name="description" content="Vehicle classes, how many passengers each seats and how much luggage actually fits. Choose by group size and checked bags, not by the badge on the bonnet.">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../assets/js/rate-card.js"></script>
   <script>
@@ -85,36 +86,33 @@
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Sticky Obsidian Navigation (Matching App Shell) -->
-    <header class="w-full bg-obsidian border-b border-obsidian-border sticky top-0 z-40">
-      <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
-        <a href="../index.html" class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-md border border-champagne flex items-center justify-center">
-            <span class="font-display text-xl font-semibold text-champagne">A</span>
-          </div>
-          <div class="flex flex-col">
-            <span class="text-sm font-bold tracking-widest uppercase text-ivory">Aurelia Limo</span>
-            <span class="text-xs text-ivory-muted tracking-wider uppercase">Premier Chauffeur</span>
-          </div>
-        </a>
-
-        <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-sm font-medium text-ivory-muted">
-          <a href="../index.html#rate-calculator" class="hover:text-ivory transition-colors">Rate Calculator</a>
-          <a href="airport-transfers.html" class="hover:text-ivory transition-colors">Airport Transfers</a>
-          <a href="ride-tracking.html" class="hover:text-ivory transition-colors">Live Tracking</a>
-          <a href="#stage-3d" class="text-champagne font-semibold transition-colors">3D Fleet View</a>
-        </nav>
-
-        <div class="flex items-center gap-5">
-          <a href="tel:+16155550100" class="hidden lg:flex items-center gap-2 text-sm text-ivory-muted hover:text-ivory tabular-nums transition-colors">
-            <span class="material-symbols-outlined text-base text-champagne" aria-hidden="true">call</span>
-            <span>(615) 555-0100</span>
-          </a>
-          <a href="../index.html#book" class="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors">
-            Reserve Vehicle
-          </a>
-        </div>
+<header class="w-full bg-obsidian border-b border-obsidian-border sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-3 shrink-0">
+      <div class="w-9 h-9 rounded-md border border-champagne flex items-center justify-center">
+        <span class="font-display text-xl font-semibold text-champagne">A</span>
       </div>
-    </header>
+      <div class="flex flex-col">
+        <span class="text-sm font-bold tracking-widest uppercase text-ivory">Aurelia Limo</span>
+        <span class="text-xs text-ivory-muted tracking-wider uppercase">Premier Chauffeur</span>
+      </div>
+    </a>
+    <nav aria-label="Primary" class="hidden lg:flex items-center gap-7 text-sm font-medium">
+      <a href="/services" class="text-ivory-muted hover:text-ivory transition-colors">Services</a>
+      <a href="/cities" class="text-ivory-muted hover:text-ivory transition-colors">Cities</a>
+      <a href="/fleet" class="text-ivory transition-colors">Fleet</a>
+      <a href="/blog" class="text-ivory-muted hover:text-ivory transition-colors">Blog</a>
+      <a href="/about" class="text-ivory-muted hover:text-ivory transition-colors">About</a>
+      <a href="/contact" class="text-ivory-muted hover:text-ivory transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-4 shrink-0">
+      <a href="tel:+16155550100" class="hidden xl:flex items-center gap-2 text-sm text-ivory-muted hover:text-ivory tabular-nums transition-colors">
+        <span class="material-symbols-outlined text-base text-champagne" aria-hidden="true">call</span><span>(615) 555-0100</span>
+      </a>
+      <a href="/booking" class="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors">Get a Flat Rate</a>
+    </div>
+  </div>
+</header>
 
     <main class="flex-1">
 
@@ -202,7 +200,7 @@
                     <p id="v3d-len" class="text-base font-bold tabular-nums text-ivory">~17 ft</p>
                   </div>
                 </div>
-                <a href="../index.html#rate-calculator" class="w-full bg-champagne hover:bg-champagne-hover text-obsidian font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl text-center transition-colors">
+                <a href="/#rate-calculator" class="w-full bg-champagne hover:bg-champagne-hover text-obsidian font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl text-center transition-colors">
                   Calculate rate for this vehicle
                 </a>
               </div>
@@ -299,170 +297,45 @@
     </main>
 
     <!-- Footer (Matching App Shell) -->
-    <footer class="bg-obsidian border-t border-obsidian-border py-12 text-ivory">
-      <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-muted">
-        <span>© 2026 Aurelia Limo · 24/7 Dispatch: (615) 555-0100</span>
-        <div class="flex items-center gap-6">
-          <a href="../index.html" class="hover:text-ivory">Homepage</a>
-          <a href="../philadelphia/airport-car-service.html" class="hover:text-ivory">PHL Airport Car Service</a>
-          <a href="airport-transfers.html" class="hover:text-ivory">Airport Transfers</a>
-          <a href="ride-tracking.html" class="hover:text-ivory">Live Tracking</a>
-        </div>
+<footer class="bg-obsidian border-t border-obsidian-border py-14 text-ivory mt-auto">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 pb-10 border-b border-obsidian-border">
+      <div class="col-span-2 md:col-span-1 flex flex-col gap-3">
+        <span class="text-sm font-bold tracking-widest uppercase text-ivory">Aurelia Limo</span>
+        <p class="text-xs text-ivory-muted leading-relaxed">Reservations and dispatch, 24 hours.</p>
+        <span class="text-xs text-ivory-muted">Licensed &amp; insured operators</span>
       </div>
-    </footer>
-
+      <div class="flex flex-col gap-2 text-xs text-ivory-muted">
+        <span class="font-bold uppercase tracking-wider text-ivory mb-1">Services</span>
+        <a href="/services/airport-transfers" class="hover:text-ivory transition-colors">Airport Transfers</a>
+        <a href="/services/corporate-car-service" class="hover:text-ivory transition-colors">Corporate Car Service</a>
+        <a href="/services/hourly-charter" class="hover:text-ivory transition-colors">Hourly Charter</a>
+        <a href="/services/sprinter-van-service" class="hover:text-ivory transition-colors">Sprinter Van Service</a>
+        <a href="/services/wedding-limo-service" class="hover:text-ivory transition-colors">Wedding Limo Service</a>
+      </div>
+      <div class="flex flex-col gap-2 text-xs text-ivory-muted">
+        <span class="font-bold uppercase tracking-wider text-ivory mb-1">Cities</span>
+        <a href="/pennsylvania/philadelphia" class="hover:text-ivory transition-colors">Philadelphia, PA</a>
+        <a href="/florida/tampa" class="hover:text-ivory transition-colors">Tampa, FL</a>
+        <a href="/tennessee/nashville" class="hover:text-ivory transition-colors">Nashville, TN</a>
+        <a href="/north-carolina/charlotte" class="hover:text-ivory transition-colors">Charlotte, NC</a>
+        <a href="/texas/austin" class="hover:text-ivory transition-colors">Austin, TX</a>
+      </div>
+      <div class="flex flex-col gap-2 text-xs text-ivory-muted">
+        <span class="font-bold uppercase tracking-wider text-ivory mb-1">Company</span>
+        <a href="/about" class="hover:text-ivory transition-colors">About</a>
+        <a href="/blog" class="hover:text-ivory transition-colors">Blog</a>
+        <a href="/contact" class="hover:text-ivory transition-colors">Contact</a>
+        <a href="/fleet" class="hover:text-ivory transition-colors">Fleet</a>
+      </div>
+      <div class="flex flex-col gap-2 text-xs text-ivory-muted">
+        <span class="font-bold uppercase tracking-wider text-ivory mb-1">Reservations</span>
+        <a href="tel:+16155550100" class="text-ivory font-semibold tabular-nums hover:text-champagne">(615) 555-0100</a>
+        <a href="mailto:booking@aurelialimo.com" class="hover:text-ivory">booking@aurelialimo.com</a>
+      </div>
+    </div>
+    <div class="pt-8 text-xs text-ivory-muted">© 2026 Aurelia Limo. All rights reserved.</div>
   </div>
-
-  <script data-stitch-original-script="020d2b383b2e2755===../../images/fleet_3d_sclass_studio.jpg|||10ee5153e2bef6bc===../../images/fleet_3d_cabin_interior.jpg|||e3d29295ddecd59c===../../images/modern_fleet_suv.jpg|||10ee5153e2bef6bc===../../images/fleet_3d_cabin_interior.jpg|||4f6b777a9976a782===../../images/modern_fleet_sprinter.jpg|||4f6b777a9976a782===../../images/modern_fleet_sprinter.jpg|||e44f242a95243f1e===../../images/modern_service_wedding.jpg|||10ee5153e2bef6bc===../../images/fleet_3d_cabin_interior.jpg">
-    (function () {
-      var stage = document.getElementById('stage-3d-card');
-      var readout = document.getElementById('orbit-angle-readout');
-      var yaw = 0;
-      var pitch = 0;
-
-      function applyTilt(y, p) {
-        yaw = y;
-        pitch = p;
-        stage.style.transform = 'rotateY(' + y + 'deg) rotateX(' + p + 'deg)';
-        readout.textContent = 'YAW ' + Math.round(y) + '° · PITCH ' + Math.round(p) + '°';
-      }
-
-      stage.addEventListener('mousemove', function (e) {
-        var rect = stage.getBoundingClientRect();
-        var nx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
-        var ny = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
-        applyTilt(nx, ny);
-      });
-      stage.addEventListener('mouseleave', function () {
-        applyTilt(0, 0);
-      });
-
-      document.querySelectorAll('.angle-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.angle-btn').forEach(function (b) {
-            b.classList.remove('bg-champagne', 'text-obsidian');
-            b.classList.add('bg-obsidian-card', 'text-ivory-muted', 'border', 'border-obsidian-border');
-          });
-          btn.classList.add('bg-champagne', 'text-obsidian');
-          btn.classList.remove('bg-obsidian-card', 'text-ivory-muted', 'border', 'border-obsidian-border');
-          applyTilt(parseFloat(btn.getAttribute('data-yaw')), parseFloat(btn.getAttribute('data-pitch')));
-        });
-      });
-
-      // Exterior / Interior Toggle
-      var currentVehicle = 'sedan';
-      var currentView = 'exterior';
-      var fleetAssets = {
-        sedan: {
-          ext: 'https://lh3.googleusercontent.com/aida/ALJJyrB7HgXExIkg9mNFhn5mDRrOd_n4p232O5CH5U6_ge3Xb2D66JcuEfG80GiovwlPStAlzmJYxhq1IexDpw9aRTBxQREz4aFTaTbpHDuCVO9rDhpu96qygXZjfTN9wZT0PL2ZVgUN-y5OOymnvzRdRUw-tFnOWmhfwjDqtYqmhgMJQuVytCpDg14b0NgAiIMQL4-s-_F4rvfVReN0UXhVjonr7IXQtr-JFDJmeUKPnbysCV3kJ_IeOUPBLIhNxnYs8jA',
-          int: 'https://lh3.googleusercontent.com/aida/ALJJyrCEfpRDPFgM1jP5U61SwOSYv_g_EQy6_2y9RnQvBV_dKCTWEe5HUZbFh19kX67P766udnzLuZk_P-K8o9Q8eIZeOp0H70lqaIGUKoxuG_XOlydsMBVg-H27lcK5yV3rCLCLMv4or0TH6uuowP-QVdWLwHh1fGZcjaqbSK7wjlKCe8JR9PbEJK2n7nwICEc1qgsh0pSoxReEcK2IEjr7OgwJJ_fPY-OxzmDonUW0eyoLQ5BR9FDhQYN27kkKxTMnKvYa',
-          model: 'Mercedes-Benz S580 Maybach',
-          title: 'First Class Sedan',
-          pax: '3',
-          bags: '3',
-          len: '~17 ft'
-        },
-        suv: {
-          ext: 'https://lh3.googleusercontent.com/aida/ALJJyrAtA80703GSOiKsK9-2N5RbLovGSP2PD6eNE3aD6x1_ik8zd0bmkRcGjcJyG0q7GH57afT9KhNA7KsgYUGiWZ_lVt0IOLAqSCrPN95kLyXM0lZMq9XTc26rQApXEh_uCvIlXFGdaXdoJdYI3My_abPW-KmINp9wSTRqXVovWA9aSmcIZcR9WdIsyY-FkrIitxcvm6SbLJsvkWGsXV2fvB4xUaIQB2Fk4plKMxhKd3d8uS-YSS1K-1jf6kk',
-          int: 'https://lh3.googleusercontent.com/aida/ALJJyrCEfpRDPFgM1jP5U61SwOSYv_g_EQy6_2y9RnQvBV_dKCTWEe5HUZbFh19kX67P766udnzLuZk_P-K8o9Q8eIZeOp0H70lqaIGUKoxuG_XOlydsMBVg-H27lcK5yV3rCLCLMv4or0TH6uuowP-QVdWLwHh1fGZcjaqbSK7wjlKCe8JR9PbEJK2n7nwICEc1qgsh0pSoxReEcK2IEjr7OgwJJ_fPY-OxzmDonUW0eyoLQ5BR9FDhQYN27kkKxTMnKvYa',
-          model: 'Cadillac Escalade ESV',
-          title: 'Luxury SUV',
-          pax: '6',
-          bags: '8',
-          len: '~18.8 ft'
-        },
-        sprinter: {
-          ext: 'https://lh3.googleusercontent.com/aida/ALJJyrCHKu5aDEHjhbvo3qYzJxOtjjgfPhIsV11-L59gbE2v9tiBUMMPkC3nOHRzL8JlpYWpgDDObv_eo6m5ny66_6HFydZxwZskAGS9htglLIFJh5Cr33zK5ZiQA7FIllx3fwA1GFrtn5uOaNafoCJ7-uZhqsYa1Ed9GbbkxfTwjL3Nfo21jmmM2_mXgDb1fdV1I_hOBmAuyi824ZUlYJjJ4gVE5uNnvSCfXE0yJdg0X9ENX87pOWbWKC1w2skSIuw8',
-          int: 'https://lh3.googleusercontent.com/aida/ALJJyrCHKu5aDEHjhbvo3qYzJxOtjjgfPhIsV11-L59gbE2v9tiBUMMPkC3nOHRzL8JlpYWpgDDObv_eo6m5ny66_6HFydZxwZskAGS9htglLIFJh5Cr33zK5ZiQA7FIllx3fwA1GFrtn5uOaNafoCJ7-uZhqsYa1Ed9GbbkxfTwjL3Nfo21jmmM2_mXgDb1fdV1I_hOBmAuyi824ZUlYJjJ4gVE5uNnvSCfXE0yJdg0X9ENX87pOWbWKC1w2skSIuw8',
-          model: 'Mercedes-Benz Sprinter Jet Class',
-          title: 'Executive Sprinter',
-          pax: '14',
-          bags: '15',
-          len: '~24 ft'
-        },
-        limo: {
-          ext: 'https://lh3.googleusercontent.com/aida/ALJJyrDoyv9Ej2ffHr9aclEwxVD00j-s534WZwgkLA7kgKTKTZrpGFkK5SMUeL_k1e1Lc9gn6Lw4fyK_zMLowrbhGV8sJmyNdmsM2LBfD8EiXGIwWPmV3c-v-IbWj3m3n825BUz0Iyu30WlYlCBnUEL07pJf6Yax3tZ0OuJJyhFLl403S6X9Id7tNnCfPndt16-cXePnpacPf9UfO59NhCHAOovsvunk9mGkdnbctGgHXCbke2aKb58IFh6V6K1MePbsbg',
-          int: 'https://lh3.googleusercontent.com/aida/ALJJyrCEfpRDPFgM1jP5U61SwOSYv_g_EQy6_2y9RnQvBV_dKCTWEe5HUZbFh19kX67P766udnzLuZk_P-K8o9Q8eIZeOp0H70lqaIGUKoxuG_XOlydsMBVg-H27lcK5yV3rCLCLMv4or0TH6uuowP-QVdWLwHh1fGZcjaqbSK7wjlKCe8JR9PbEJK2n7nwICEc1qgsh0pSoxReEcK2IEjr7OgwJJ_fPY-OxzmDonUW0eyoLQ5BR9FDhQYN27kkKxTMnKvYa',
-          model: 'Lincoln / Escalade Stretch',
-          title: 'Stretch Limousine',
-          pax: '9–16',
-          bags: '6',
-          len: '~28 ft'
-        }
-      };
-
-      function refreshStage() {
-        var v = fleetAssets[currentVehicle];
-        document.getElementById('v3d-img').src = currentView === 'exterior' ? v.ext : v.int;
-        document.getElementById('v3d-model').textContent = v.model;
-        document.getElementById('v3d-title').textContent = v.title;
-        document.getElementById('v3d-pax').textContent = v.pax;
-        document.getElementById('v3d-bags').textContent = v.bags;
-        document.getElementById('v3d-len').textContent = v.len;
-      }
-
-      var extBtn = document.getElementById('view-ext-btn');
-      var intBtn = document.getElementById('view-int-btn');
-      extBtn.addEventListener('click', function () {
-        currentView = 'exterior';
-        extBtn.classList.add('bg-champagne', 'text-obsidian');
-        extBtn.classList.remove('text-ivory-muted');
-        intBtn.classList.remove('bg-champagne', 'text-obsidian');
-        intBtn.classList.add('text-ivory-muted');
-        refreshStage();
-      });
-      intBtn.addEventListener('click', function () {
-        currentView = 'interior';
-        intBtn.classList.add('bg-champagne', 'text-obsidian');
-        intBtn.classList.remove('text-ivory-muted');
-        extBtn.classList.remove('bg-champagne', 'text-obsidian');
-        extBtn.classList.add('text-ivory-muted');
-        refreshStage();
-      });
-
-      document.querySelectorAll('.v3d-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.v3d-btn').forEach(function (b) {
-            b.classList.remove('border-champagne', 'bg-obsidian-elevated');
-            b.classList.add('border-obsidian-border', 'bg-obsidian-card');
-          });
-          btn.classList.add('border-champagne', 'bg-obsidian-elevated');
-          btn.classList.remove('border-obsidian-border', 'bg-obsidian-card');
-          currentVehicle = btn.getAttribute('data-vkey');
-          refreshStage();
-        });
-      });
-
-      // Hotspots
-      var spots = {
-        glass: {
-          tag: 'Hotspot 01 · Acoustic Engineering',
-          title: 'Laminated Acoustic Glass',
-          desc: 'Dual-pane infrared-absorbing glass reduces cabin road noise to 42 dB for uninterrupted executive calls.'
-        },
-        lounge: {
-          tag: 'Hotspot 02 · Rear Comfort',
-          title: 'Executive Reclining Lounge',
-          desc: '43.5° power-reclining calf-rest seating with heated/ventilated Nappa leather and privacy shades.'
-        },
-        luggage: {
-          tag: 'Hotspot 03 · Capacity',
-          title: 'Soft-Close Luggage Bay',
-          desc: 'Generous carpeted trunk accommodates up to 3 full-size international suitcases and garment bags.'
-        }
-      };
-
-      document.querySelectorAll('.hotspot-pin').forEach(function (pin) {
-        pin.addEventListener('click', function () {
-          var s = spots[pin.getAttribute('data-spot')];
-          if (!s) return;
-          document.getElementById('spot-tag').textContent = s.tag;
-          document.getElementById('spot-title').textContent = s.title;
-          document.getElementById('spot-desc').textContent = s.desc;
-        });
-      });
-    })();
-  </script>
-
-
+</footer>
+</div>
 </body></html>

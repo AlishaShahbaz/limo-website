@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import HowItWorks from '@/components/HowItWorks';
 import Img from '@/components/Img';
 import { cities } from '@/lib/cities';
 import Schema from '@/components/Schema';
@@ -458,6 +459,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <HowItWorks />
 
       {/* Cities — read from lib/cities.js so this can never claim a city
           that has no page or no operator. */}

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Img from '@/components/Img';
 import { cities } from '@/lib/cities';
 import Schema from '@/components/Schema';
 import { graph, faqSchema } from '@/lib/schema';
@@ -139,7 +140,7 @@ export default function HomePage() {
           {/* Right 7 Columns: Full-Color Hero Car Stage + Illustrative Route Card */}
           <div className="lg:col-span-7 flex flex-col gap-5">
             <div className="relative rounded-2xl overflow-hidden border border-obsidian-border bg-obsidian-elevated">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFY8jC33lHl4Wqg0CuQFGiVQ8TZ23M1i8Sdhm5bP9fTncd_moygaKSIYVLi-q53uWsqX5WkfiK0md1kZC_vx1EKT8glhoO7zo3vjoNz4GYDhkdFH9577VSQ-eMI3F4Jo5hnrXBVcB5sPQepEOnL2v6JoyHatcV8ryLC-RgWb-hROa39tzDp_Gto1TvMwvYC9rta5vaL87YZZrvtDycr6e-R_oNOCTLWLKVcbkkz0pSxTN2JrlncL3E1GvoIA" alt="Black Mercedes-Benz S-Class with uniformed chauffeur at a warm-lit luxury hotel entrance" className="w-full aspect-[16/10] object-cover" />
+              <Img alt={'Chauffeur beside a premium sedan at a hotel entrance'} className="w-full aspect-[16/10] object-cover" ratio="" />
               <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
 
               {/* Floating Route Preview Overlay with Animated SVG Path */}
@@ -330,7 +331,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-up">
             {/* Airport Transfers */}
             <article className="bg-obsidian-elevated border border-obsidian-border rounded-2xl overflow-hidden flex flex-col card-hover-lift">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfWmD9cnCUfdQ4oHbeUsGXPGzPfLM7pV8xp5I7tnQnvF3lnJKjy-bChpnZQWMC6g0JRvqF6YYt72TuRdgIRpp79-_jX35GE5DQtItTx0SqHDismmTZgtwrccaa28Dq-MnFVJRpYTZzKBi6FA5zaE1-J-3mHX7a_33btl5bT9JAZirzUjf9D-SAq9xPjaEaYG1H5yo2x48X8bsjgquhelCei3_SJQU_jodY4GO-8e2LJuSkTRymUVWqUroEaMomVkM" alt="Chauffeur greeting traveler beside black SUV at airport terminal" className="w-full aspect-[4/3] object-cover" />
+              <Img alt={'Chauffeur greeting a traveller at an airport terminal'} className="w-full aspect-[4/3] object-cover" ratio="" />
               <div className="p-6 flex flex-col gap-2">
                 <h3 className="font-display text-2xl font-semibold text-ivory">Airport Transfers</h3>
                 <p className="text-sm text-ivory-muted leading-relaxed">
@@ -341,7 +342,7 @@ export default function HomePage() {
 
             {/* Corporate Travel */}
             <article className="bg-obsidian-elevated border border-obsidian-border rounded-2xl overflow-hidden flex flex-col card-hover-lift">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFY8jC33lHl4Wqg0CuQFGiVQ8TZ23M1i8Sdhm5bP9fTncd_moygaKSIYVLi-q53uWsqX5WkfiK0md1kZC_vx1EKT8glhoO7zo3vjoNz4GYDhkdFH9577VSQ-eMI3F4Jo5hnrXBVcB5sPQepEOnL2v6JoyHatcV8ryLC-RgWb-hROa39tzDp_Gto1TvMwvYC9rta5vaL87YZZrvtDycr6e-R_oNOCTLWLKVcbkkz0pSxTN2JrlncL3E1GvoIA" alt="Executive black sedan waiting outside luxury hotel" className="w-full aspect-[4/3] object-cover" />
+              <Img alt={'Executive sedan waiting outside a hotel'} className="w-full aspect-[4/3] object-cover" ratio="" />
               <div className="p-6 flex flex-col gap-2">
                 <h3 className="font-display text-2xl font-semibold text-ivory">Corporate &amp; Hourly</h3>
                 <p className="text-sm text-ivory-muted leading-relaxed">
@@ -352,7 +353,7 @@ export default function HomePage() {
 
             {/* Weddings & Events */}
             <article className="bg-obsidian-elevated border border-obsidian-border rounded-2xl overflow-hidden flex flex-col card-hover-lift">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrADEjQQuY2RbcbL-XK7auHEOkT4FwbExsFIYP2RtW1bQEbgKnAggcH7o_UTBNV3_FF5Pj-8I3MiLZQzWHScqU-P6STKsG8zQPshp0o0j33r_3b0bJyyLuRrETHLflMHJO_qHfyeRBW7xkPmelkKwByBbNTx11exiFh2tekytbmqC-Wx0BRXJc1Rydm2zSKXS9gWAKD9_Tu60hMUplMvalhBjSm6cyHe8fgTm7CQxU1XnPCCGOMG9681lF01fB3Jqg" alt="Classic black stretch limousine at a wedding estate entrance" className="w-full aspect-[4/3] object-cover" />
+              <Img alt={'Stretch limousine at a wedding venue entrance'} className="w-full aspect-[4/3] object-cover" ratio="" />
               <div className="p-6 flex flex-col gap-2">
                 <h3 className="font-display text-2xl font-semibold text-ivory">Weddings &amp; Galas</h3>
                 <p className="text-sm text-ivory-muted leading-relaxed">
@@ -415,7 +416,7 @@ export default function HomePage() {
 
             {/* Right 7 Columns: Active Vehicle Showcase */}
             <div className="lg:col-span-7 bg-pearl-card border border-pearl-border rounded-2xl overflow-hidden">
-              <img id="m-fleet-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCFY8jC33lHl4Wqg0CuQFGiVQ8TZ23M1i8Sdhm5bP9fTncd_moygaKSIYVLi-q53uWsqX5WkfiK0md1kZC_vx1EKT8glhoO7zo3vjoNz4GYDhkdFH9577VSQ-eMI3F4Jo5hnrXBVcB5sPQepEOnL2v6JoyHatcV8ryLC-RgWb-hROa39tzDp_Gto1TvMwvYC9rta5vaL87YZZrvtDycr6e-R_oNOCTLWLKVcbkkz0pSxTN2JrlncL3E1GvoIA" alt="Mercedes-Benz S-Class Premium Sedan" className="w-full aspect-[16/9] object-cover" />
+              <Img alt={'Premium sedan, three-quarter view'} className="w-full aspect-[16/9] object-cover" ratio="" />
               <div className="p-6 lg:p-8 flex flex-col gap-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>

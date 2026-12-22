@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Img from '@/components/Img';
 import { cities } from '@/lib/cities';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
@@ -89,7 +90,7 @@ export default function ServicesAirportTransfersPage() {
           {/* Right 6 Columns: Full-Color Airport Photo + Live Arrivals Telemetry */}
           <div className="lg:col-span-6 flex flex-col gap-5">
             <div className="relative rounded-2xl overflow-hidden border border-obsidian-border bg-obsidian-elevated">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbj2SjPs4M6-76o6oRROyyZdhw_glpOseKMHBLEv2itRGo0HWF8OTmjvzBX3fBN8d4h7CSGscsdR8gKTktIcsHn95Y7Ul4JBiv98MmrrnqECs9b-GKaQnsoaKElGMhNYBPhtw2cu1PFeZbu63-MWdny5OJbxwYPE4XAJG_GQltDOjvD-lje_aFzkexr0DjkRQuzCTb_F4BfgfRd7jyD4JgVDjkAtJVOE0M2vKwBeNslBBMCvj7xVzCsBBojL45O_8" alt="Uniformed chauffeur greeting traveler beside a black luxury SUV at an airport terminal" className="w-full aspect-[4/3] object-cover" />
+              <Img alt={'Chauffeur greeting a traveller beside an SUV at arrivals'} className="w-full aspect-[4/3] object-cover" ratio="" />
               <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/15 to-transparent"></div>
 
             </div>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Img from '@/components/Img';
 import Rate from '@/components/Rate';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
@@ -50,8 +51,8 @@ export default function ServicesCorporateCarServicePage() {
           </div>
 
           <div className="lg:col-span-6 grid grid-cols-2 gap-4 items-center">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrADEjQQuY2RbcbL-XK7auHEOkT4FwbExsFIYP2RtW1bQEbgKnAggcH7o_UTBNV3_FF5Pj-8I3MiLZQzWHScqU-P6STKsG8zQPshp0o0j33r_3b0bJyyLuRrETHLflMHJO_qHfyeRBW7xkPmelkKwByBbNTx11exiFh2tekytbmqC-Wx0BRXJc1Rydm2zSKXS9gWAKD9_Tu60hMUplMvalhBjSm6cyHe8fgTm7CQxU1XnPCCGOMG9681lF01fB3Jqg" alt="Stretch limousine at stone estate wedding entrance" className="w-full aspect-[3/4] object-cover rounded-2xl border border-obsidian-border animate-float-slow" />
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHKu5aDEHjhbvo3qYzJxOtjjgfPhIsV11-L59gbE2v9tiBUMMPkC3nOHRzL8JlpYWpgDDObv_eo6m5ny66_6HFydZxwZskAGS9htglLIFJh5Cr33zK5ZiQA7FIllx3fwA1GFrtn5uOaNafoCJ7-uZhqsYa1Ed9GbbkxfTwjL3Nfo21jmmM2_mXgDb1fdV1I_hOBmAuyi824ZUlYJjJ4gVE5uNnvSCfXE0yJdg0X9ENX87pOWbWKC1w2skSIuw8" alt="Executive Sprinter leather interior" className="w-full aspect-[3/4] object-cover rounded-2xl border border-obsidian-border" />
+            <Img alt={'Stretch limousine at a wedding venue entrance'} className="w-full aspect-[3/4] object-cover rounded-2xl border border-obsidian-border animate-float-slow" ratio="" />
+            <Img alt={'Executive Sprinter interior'} className="w-full aspect-[3/4] object-cover rounded-2xl border border-obsidian-border" ratio="" />
           </div>
         </div>
       </section>

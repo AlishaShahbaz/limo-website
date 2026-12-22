@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Img from '@/components/Img';
 import Rate from '@/components/Rate';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
@@ -125,7 +126,7 @@ export default function FleetPage() {
 
                 {/* 3D Tiltable Stage */}
                 <div id="stage-3d-card" className="stage-3d-card relative rounded-xl overflow-hidden border border-obsidian-border bg-obsidian cursor-grab active:cursor-grabbing">
-                  <img id="v3d-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB7HgXExIkg9mNFhn5mDRrOd_n4p232O5CH5U6_ge3Xb2D66JcuEfG80GiovwlPStAlzmJYxhq1IexDpw9aRTBxQREz4aFTaTbpHDuCVO9rDhpu96qygXZjfTN9wZT0PL2ZVgUN-y5OOymnvzRdRUw-tFnOWmhfwjDqtYqmhgMJQuVytCpDg14b0NgAiIMQL4-s-_F4rvfVReN0UXhVjonr7IXQtr-JFDJmeUKPnbysCV3kJ_IeOUPBLIhNxnYs8jA" alt="3D studio render of obsidian black Mercedes-Benz S-Class on circular turntable" className="w-full aspect-[16/9] object-cover select-none pointer-events-none" />
+                  <Img alt={'Premium sedan on a studio turntable'} className="w-full aspect-[16/9] object-cover select-none pointer-events-none" ratio="" />
                   <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent pointer-events-none"></div>
 
                   {/* Interactive 3D Hotspot Pins */}

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Img from '@/components/Img';
 import Rate from '@/components/Rate';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
@@ -139,7 +140,7 @@ export default function BookingPage() {
 
           {/* Right 5 Columns: Sticky Order & Vehicle Summary */}
           <aside className="lg:col-span-5 bg-pearl text-charcoal border border-pearl-border rounded-2xl overflow-hidden lg:sticky lg:top-28">
-            <img id="summary-vehicle-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCFY8jC33lHl4Wqg0CuQFGiVQ8TZ23M1i8Sdhm5bP9fTncd_moygaKSIYVLi-q53uWsqX5WkfiK0md1kZC_vx1EKT8glhoO7zo3vjoNz4GYDhkdFH9577VSQ-eMI3F4Jo5hnrXBVcB5sPQepEOnL2v6JoyHatcV8ryLC-RgWb-hROa39tzDp_Gto1TvMwvYC9rta5vaL87YZZrvtDycr6e-R_oNOCTLWLKVcbkkz0pSxTN2JrlncL3E1GvoIA" alt="Mercedes-Benz S-Class First Class Sedan" className="w-full aspect-[16/9] object-cover transition-opacity duration-300" />
+            <Img alt={'Premium sedan, three-quarter view'} className="w-full aspect-[16/9] object-cover transition-opacity duration-300" ratio="" />
             <div className="p-6 lg:p-8 flex flex-col gap-5">
               {/* Interactive Vehicle Switcher */}
               <div className="grid grid-cols-3 gap-2">

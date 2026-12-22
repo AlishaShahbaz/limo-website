@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CityFinder from '@/components/CityFinder';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema } from '@/lib/schema';
@@ -29,65 +30,14 @@ export default function CitiesPage() {
               <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory mt-1">
                 Cities &amp; Major Airports
               </h1>
-              <p className="text-sm text-ivory-muted mt-2">One service standard across every city we cover, including private aviation terminals.</p>
-            </div>
-
-            <div className="flex items-center gap-3 bg-obsidian-elevated border border-obsidian-border rounded-xl px-4 py-2.5 w-full md:w-80">
-              <span className="material-symbols-outlined text-champagne text-lg" aria-hidden="true">search</span>
-              <input id="city-search" type="search" placeholder="Search city or airport code (e.g. PHL)" className="w-full bg-transparent border-0 p-0 text-sm text-ivory placeholder:text-ivory-muted focus:ring-0" />
+              <p className="text-sm text-ivory-muted mt-2">
+                One service standard across every city we cover, including private
+                aviation terminals.
+              </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-            <p className="text-sm text-ivory-muted leading-relaxed max-w-2xl">
-              Five metros, each with its own airport, routes and flat rates. Chauffeurs are supplied by licensed, insured local operators in each city.
-            </p>
-            <span id="hub-count-label" className="text-xs font-medium text-ivory-muted tabular-nums">5 cities</span>
-          </div>
-
-          <div id="cities-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div data-city="Philadelphia, PA" className="city-card bg-obsidian-elevated border border-champagne rounded-xl p-5 flex items-center justify-between gap-4">
-              <div>
-                <h3 className="text-lg font-semibold text-ivory">Philadelphia, PA</h3>
-                <p className="text-xs text-ivory-muted mt-1">Philadelphia International (PHL)</p>
-              </div>
-              <Link href="/pennsylvania/philadelphia" className="text-xs font-semibold text-champagne hover:underline shrink-0">Philadelphia car service &rarr;</Link>
-            </div>
-            <div data-city="Tampa, FL" className="city-card bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between gap-4">
-              <div>
-                <h3 className="text-lg font-semibold text-ivory">Tampa, FL</h3>
-                <p className="text-xs text-ivory-muted mt-1">Tampa International (TPA)</p>
-              </div>
-              <Link href="/pennsylvania/philadelphia" className="text-xs font-semibold text-champagne hover:underline shrink-0">Philadelphia car service &rarr;</Link>
-            </div>
-            <div data-city="Nashville, TN" className="city-card bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between gap-4">
-              <div>
-                <h3 className="text-lg font-semibold text-ivory">Nashville, TN</h3>
-                <p className="text-xs text-ivory-muted mt-1">Nashville International (BNA)</p>
-              </div>
-              <Link href="/pennsylvania/philadelphia" className="text-xs font-semibold text-champagne hover:underline shrink-0">Philadelphia car service &rarr;</Link>
-            </div>
-            <div data-city="Charlotte, NC" className="city-card bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between gap-4">
-              <div>
-                <h3 className="text-lg font-semibold text-ivory">Charlotte, NC</h3>
-                <p className="text-xs text-ivory-muted mt-1">Charlotte Douglas International (CLT)</p>
-              </div>
-              <Link href="/pennsylvania/philadelphia" className="text-xs font-semibold text-champagne hover:underline shrink-0">Philadelphia car service &rarr;</Link>
-            </div>
-            <div data-city="Austin, TX" className="city-card bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 flex items-center justify-between gap-4">
-              <div>
-                <h3 className="text-lg font-semibold text-ivory">Austin, TX</h3>
-                <p className="text-xs text-ivory-muted mt-1">Austin-Bergstrom International (AUS)</p>
-              </div>
-              <Link href="/pennsylvania/philadelphia" className="text-xs font-semibold text-champagne hover:underline shrink-0">Philadelphia car service &rarr;</Link>
-            </div>
-          </div>
-
-          {/* Empty Search State */}
-          <div id="empty-cities-state" hidden={true} className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-8 text-center mt-4">
-            <p className="text-sm text-ivory font-medium">No city matched your search.</p>
-            <button type="button" id="reset-cities-btn" className="mt-3 text-xs font-bold uppercase tracking-wider text-champagne hover:underline">Clear search</button>
-          </div>
+          <CityFinder />
         </div>
       </section>
 

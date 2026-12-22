@@ -41,9 +41,7 @@ export default function AirportShell({ content, trail }) {
 
   return (
     <>
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-6">
-        <Breadcrumb trail={trail} />
-      </div>
+      <Breadcrumb trail={trail} />
 
       <section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">

@@ -64,10 +64,7 @@ export default async function CityPage({ params }) {
           faqSchema(c.faqs)
         )}
       />
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-6">
-        <Breadcrumb trail={trail} />
-      </div>
+      <Breadcrumb trail={trail} />
 
       {/* Hero */}
       <section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border">

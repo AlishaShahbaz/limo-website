@@ -37,7 +37,7 @@ export default function CitiesPage() {
             </div>
           </div>
 
-          <CityFinder />
+          <CityFinder /><div className="mt-8 flex flex-wrap gap-4 text-sm"><Link href="/airports" className="font-semibold text-champagne hover:underline">Browse all five airport pickup guides →</Link><Link href="/services/city-to-city" className="font-semibold text-champagne hover:underline">Request a city-to-city journey →</Link></div>
         </div>
       </section>
 

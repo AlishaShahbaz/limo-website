@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import Stepper from '@/components/Stepper';
+import QuoteForm from '@/components/QuoteForm';
 import HowItWorks from '@/components/HowItWorks';
 import Img from '@/components/Img';
 import { cities } from '@/lib/cities';
@@ -60,7 +62,7 @@ export default function HomePage() {
                 </button>
               </div>
 
-              <form className="flex flex-col gap-4" onsubmit="return false;">
+              <QuoteForm className="flex flex-col gap-4">
                 <label className="flex flex-col gap-1.5">
                   <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Pickup location</span>
                   <div className="flex items-center gap-3 bg-obsidian-card border border-obsidian-border focus-within:border-champagne rounded-xl px-3.5 py-2.5 transition-colors">
@@ -97,18 +99,8 @@ export default function HomePage() {
                   <div className="flex flex-col gap-1.5">
                     <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Guests &amp; Bags</span>
                     <div className="flex items-center justify-between bg-obsidian-card border border-obsidian-border rounded-xl px-3.5 py-2">
-                      <div className="flex items-center gap-2">
-                        <span className="material-symbols-outlined text-base text-ivory-muted" aria-hidden="true">group</span>
-                        <button type="button" id="m-pax-minus" className="w-5 h-5 rounded bg-obsidian text-ivory-muted hover:text-ivory text-xs">-</button>
-                        <span id="m-pax-val" className="text-sm font-semibold tabular-nums">2</span>
-                        <button type="button" id="m-pax-plus" className="w-5 h-5 rounded bg-obsidian text-ivory-muted hover:text-ivory text-xs">+</button>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="material-symbols-outlined text-base text-ivory-muted" aria-hidden="true">luggage</span>
-                        <button type="button" id="m-bag-minus" className="w-5 h-5 rounded bg-obsidian text-ivory-muted hover:text-ivory text-xs">-</button>
-                        <span id="m-bag-val" className="text-sm font-semibold tabular-nums">2</span>
-                        <button type="button" id="m-bag-plus" className="w-5 h-5 rounded bg-obsidian text-ivory-muted hover:text-ivory text-xs">+</button>
-                      </div>
+                      <Stepper icon="group" label="guest" initial={2} min={1} max={16} />
+                      <Stepper icon="luggage" label="bag" initial={2} min={0} max={20} />
                     </div>
                   </div>
                 </div>
@@ -125,11 +117,11 @@ export default function HomePage() {
                   </button>
                 </div>
 
-                <a href="#rate-calculator" className="w-full bg-champagne hover:bg-champagne-hover text-obsidian font-bold text-sm py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors mt-1">
+                <button type="submit" className="w-full bg-champagne hover:bg-champagne-hover text-obsidian font-bold text-sm py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors mt-1">
                   <span>Calculate instant fare</span>
                   <span className="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
-                </a>
-              </form>
+                </button>
+              </QuoteForm>
 
               <div className="pt-3 border-t border-obsidian-border flex items-center justify-between text-xs text-ivory-muted">
                 <span>Need immediate dispatch?</span>

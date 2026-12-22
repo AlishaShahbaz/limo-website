@@ -102,6 +102,24 @@ The draft looked finished but contained claims that cannot go on a live site.
 | "Direct ramp-side coordination with Signature, Atlantic, or Jet Aviation FBOs" | Named real aviation companies as partners. No such arrangement exists. |
 | `Washington Dulles (BNA)` | Factually wrong: BNA is Nashville, Dulles is IAD. Appeared in four files. |
 
+## Interactive parts the rebuild left dead, and the fixes
+
+The Stitch draft's interactivity lived in inline scripts. Moving to Next.js
+dropped them, and the markup they drove kept looking functional.
+
+| What looked fine | What it actually did | Fix |
+|---|---|---|
+| "Calculate instant fare" — the homepage's main call to action | Linked to `#rate-calculator`, an anchor that does not exist anywhere on the site. Clicking it did nothing. | Now a real submit button |
+| Both quote forms | Carried `onsubmit="return false"`, which React does not recognise, so submitting reloaded the page and lost everything typed | `components/QuoteForm.js` |
+| Guests and bags steppers | `+` and `−` were wired to the removed script; the number never changed | `components/Stepper.js` |
+| City search on `/cities` | Wired to the removed script; typing did nothing and the empty state never showed | `components/CityFinder.js` |
+| City cards on `/cities` | All five linked to `/pennsylvania/philadelphia` and read "Philadelphia car service" | Driven by `lib/cities.js` |
+| 21 price placeholders | Filled by the removed rate-card script, so they rendered a bare dash forever | `components/Rate.js` |
+
+The lesson for future checks: verifying that links resolve is not the same as
+verifying they point at the right page, and markup that renders is not the
+same as markup that works.
+
 ---
 
 ## Before launch
@@ -137,6 +155,12 @@ The first four are blockers.
 
 7. Add the policy pages the footer links to: cancellation, terms, privacy,
    operator insurance.
+
+8. **Build the booking backend.** There isn't one. The quote forms on the
+   homepage and the corporate page now explain that on submit and give the
+   phone and email, which is honest but is not a booking system. When a
+   backend exists, post the form data in `components/QuoteForm.js` and replace
+   the notice with a real confirmation.
 
 ---
 

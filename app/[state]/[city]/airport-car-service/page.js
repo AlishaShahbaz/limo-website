@@ -4,6 +4,14 @@ import PhiladelphiaAirport from '@/components/airports/Philadelphia';
 import NashvilleAirport from '@/components/airports/Nashville';
 import { faqs as phlFaqs } from '@/components/airports/philadelphia.faqs';
 import { faqs as bnaFaqs } from '@/components/airports/nashville.faqs';
+import AirportShell from '@/components/airports/AirportShell';
+import { tampaContent } from '@/components/airports/tampa.content';
+import { austinContent } from '@/components/airports/austin.content';
+
+/* Pages built from the shared shell pass their content through. */
+const shell = (content) => function ShellPage({ trail }) {
+  return <AirportShell content={content} trail={trail} />;
+};
 
 /* One airport page per city, each with its own researched content. A city
    appears here only once its page carries real, city-specific material —
@@ -34,6 +42,32 @@ const AIRPORT_PAGES = {
       'Nashville airport car service to and from BNA. Where the car waits in the Ground Transportation Center, real drive times to downtown, Brentwood and Franklin, and what the construction changed.',
     faqs: bnaFaqs,
     Component: NashvilleAirport,
+  },
+  'florida/tampa': {
+    state: 'florida',
+    city: 'tampa',
+    cityName: 'Tampa',
+    stateName: 'Florida',
+    code: 'TPA',
+    crumb: 'TPA Airport Car Service',
+    title: 'TPA Airport Car Service | Tampa Transfers 24/7',
+    description:
+      'Tampa airport car service to and from TPA. Where a pre-booked car meets you on Level 1, how the Red and Blue sides work, and why the rideshare kerb is further than it looks.',
+    faqs: tampaContent.faqs,
+    Component: shell(tampaContent),
+  },
+  'texas/austin': {
+    state: 'texas',
+    city: 'austin',
+    cityName: 'Austin',
+    stateName: 'Texas',
+    code: 'AUS',
+    crumb: 'AUS Airport Car Service',
+    title: 'AUS Airport Car Service | Austin Transfers 24/7',
+    description:
+      'Austin airport car service to and from AUS. One terminal since the South Terminal closed, where pre-arranged cars pick up, and how the convention centre rebuild changes a business trip.',
+    faqs: austinContent.faqs,
+    Component: shell(austinContent),
   },
 };
 

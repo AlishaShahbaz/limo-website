@@ -22,8 +22,41 @@ export default function EventCalendar({ calendar, cityName }) {
   if (events.length === 0) return null;
 
   const months = groupByMonth(events);
-  const total = events.reduce((s, e) => s + e.attendance, 0);
-  const biggest = events.reduce((a, b) => (b.attendance > a.attendance ? b : a));
+
+  /* Some venues publish attendance, some don't. Show the figures only where
+     they genuinely exist — never estimate them. */
+  const withAttendance = events.filter((e) => typeof e.attendance === 'number');
+  const hasAttendance = withAttendance.length > 0;
+  const total = withAttendance.reduce((s, e) => s + e.attendance, 0);
+  const biggest = hasAttendance
+    ? withAttendance.reduce((a, b) => (b.attendance > a.attendance ? b : a))
+    : null;
+
+  const longest = events.reduce((a, b) => {
+    const span = (x) => new Date(x.end) - new Date(x.start);
+    return span(b) > span(a) ? b : a;
+  });
+
+  const stats = hasAttendance
+    ? [
+        { v: events.length.toString(), l: 'events of 2,000+ people' },
+        { v: total.toLocaleString(), l: 'visitors expected in total' },
+        {
+          v: biggest.attendance.toLocaleString(),
+          l: `largest single event — ${biggest.name.split(' ').slice(0, 3).join(' ')}`,
+        },
+      ]
+    : [
+        { v: events.length.toString(), l: 'events currently on the calendar' },
+        {
+          v: months.length.toString(),
+          l: months.length === 1 ? 'month covered' : 'months covered',
+        },
+        {
+          v: longest.dates.split(' ')[0],
+          l: `longest run — ${longest.name.split(' ').slice(0, 3).join(' ')}`,
+        },
+      ];
 
   return (
     <section className="bg-obsidian border-t border-obsidian-border py-16 lg:py-24">
@@ -45,11 +78,7 @@ export default function EventCalendar({ calendar, cityName }) {
 
         {/* Headline figures, drawn straight from the list below */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-obsidian-border rounded-2xl overflow-hidden mb-10">
-          {[
-            { v: events.length.toString(), l: 'events of 2,000+ people' },
-            { v: total.toLocaleString(), l: 'visitors expected in total' },
-            { v: biggest.attendance.toLocaleString(), l: `largest single event — ${biggest.name.split(' ').slice(0, 3).join(' ')}` },
-          ].map((s) => (
+          {stats.map((s) => (
             <div key={s.l} className="bg-obsidian-elevated px-6 py-7">
               <div className="font-display text-4xl font-semibold text-champagne tabular-nums">
                 {s.v}
@@ -75,9 +104,11 @@ export default function EventCalendar({ calendar, cityName }) {
                       {e.dates}
                     </span>
                     <span className="text-base text-ivory flex-1 leading-snug">{e.name}</span>
-                    <span className="text-sm text-ivory-muted tabular-nums shrink-0">
-                      {e.attendance.toLocaleString()} expected
-                    </span>
+                    {typeof e.attendance === 'number' && (
+                      <span className="text-sm text-ivory-muted tabular-nums shrink-0">
+                        {e.attendance.toLocaleString()} expected
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

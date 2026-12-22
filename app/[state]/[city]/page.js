@@ -3,8 +3,9 @@ import Breadcrumb from '@/components/Breadcrumb';
 import Faq from '@/components/Faq';
 import Schema from '@/components/Schema';
 import { cities, getCity } from '@/lib/cities';
-import { getEvents } from '@/lib/events';
+import { getEvents, getVenueNotice } from '@/lib/events';
 import EventCalendar from '@/components/EventCalendar';
+import VenueNotice from '@/components/VenueNotice';
 import { graph, breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
 
 /* One page file for every city. Next builds a static HTML page per entry in
@@ -36,6 +37,7 @@ export default async function CityPage({ params }) {
   const c = getCity(state, city);
   if (!c) return null;
   const calendar = getEvents(state, city);
+  const notice = getVenueNotice(state, city);
 
   const trail = [
     { name: 'Home', href: '/' },
@@ -184,6 +186,7 @@ export default async function CityPage({ params }) {
       </section>
 
       {calendar && <EventCalendar calendar={calendar} cityName={c.cityName} />}
+      {notice && <VenueNotice notice={notice} cityName={c.cityName} />}
 
       <Faq faqs={c.faqs} />
 

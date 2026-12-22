@@ -260,7 +260,7 @@ export default function ServicesCorporateCarServicePage() {
                 <span className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">08–14 Guests</span>
                 <h3 className="font-display text-2xl font-semibold text-charcoal mt-1">Executive Sprinter</h3>
                 <p className="text-sm text-charcoal-muted mt-2 leading-relaxed">
-                  Stand-up cabin, leather captain chairs, conference tables, and Wi-Fi for roadshows and bridal parties.
+                  Room for eight to fourteen people and their luggage in one vehicle, so a group arrives together rather than in three cars.
                 </p>
               </div>
               <span className="text-xs font-bold text-charcoal tabular-nums pt-3 border-t border-pearl-border">From <Rate vehicle="sprinter" field="perHour" /> / hr · 3 hr min</span>
@@ -271,7 +271,7 @@ export default function ServicesCorporateCarServicePage() {
                 <span className="text-xs font-bold uppercase tracking-wider text-champagne">09–16 Guests</span>
                 <h3 className="font-display text-2xl font-semibold text-ivory mt-1">Stretch Limousine</h3>
                 <p className="text-sm text-ivory-muted mt-2 leading-relaxed">
-                  Classic Lincoln and Cadillac Escalade stretch coaches with formal red-carpet chauffeur service.
+                  The formal option for weddings and milestone events, where the car is part of the occasion.
                 </p>
               </div>
               <span className="text-xs font-bold text-champagne tabular-nums pt-3 border-t border-obsidian-border">From <Rate vehicle="limo" field="perHour" /> / hr · Wedding Packages</span>

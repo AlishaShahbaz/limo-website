@@ -1,13 +1,14 @@
 import Link from 'next/link';
-import Img from '@/components/Img';
-import Rate from '@/components/Rate';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
-import { graph, breadcrumbSchema } from '@/lib/schema';
+import Rate from '@/components/Rate';
+import { graph, breadcrumbSchema, faqSchema } from '@/lib/schema';
+import { rateCard } from '@/lib/rate-card';
 
 export const metadata = {
-  title: 'Our Fleet | Sedans, SUVs and Mercedes Sprinter Vans',
-  description: 'Vehicle classes, how many passengers each seats and how much luggage actually fits. Choose by group size and checked bags, not by the badge on the bonnet.',
+  title: 'Our Fleet | Sedans, SUVs and Sprinter Vans',
+  description:
+    'Vehicle classes, how many passengers each seats and how much luggage actually fits. Choose by group size and checked bags, not by the badge on the bonnet.',
   alternates: { canonical: '/fleet' },
 };
 
@@ -16,187 +17,211 @@ const trail = [
   { name: 'Fleet' },
 ];
 
+/* Capacities come from lib/rate-card.js so the fleet page and the quote
+   cannot disagree. No specific models are named: the cars are supplied by
+   local operators and vary by city, and naming a model we cannot guarantee is
+   the same problem as quoting a price we have not agreed. */
+const CLASSES = [
+  {
+    key: 'sedan',
+    blurb:
+      'The default for one or two people with normal luggage. Comfortable for a 90-minute run, and the cheapest way to arrive in something that is not a taxi.',
+    good: ['One or two passengers', 'Airport runs with carry-on and one checked bag each', 'Executive transfers across a city'],
+    watch: 'Three adults will fit in a sedan but three adults with three large checked bags will not. Book the SUV.',
+  },
+  {
+    key: 'suv',
+    blurb:
+      'The workhorse. More luggage room than seats, which is usually the constraint that matters, and a higher ride that older passengers find easier to get in and out of.',
+    good: ['Three or four passengers with full luggage', 'Golf clubs, ski bags, equipment cases', 'Winter weather and poor roads'],
+    watch: 'Six seats is the maximum, not the comfortable number. Six adults for two hours is tight; four is pleasant.',
+  },
+  {
+    key: 'sprinter',
+    blurb:
+      'A small group in one vehicle rather than three cars. Everybody arrives together, there is one rate rather than three, and the luggage goes with the people.',
+    good: ['Groups of eight to fourteen', 'Corporate teams moving between venues', 'Conference and roadshow days'],
+    watch: 'Height clearance matters. Some city-centre hotel entrances and car parks will not take a Sprinter — tell us the address and we will check.',
+  },
+  {
+    key: 'limo',
+    blurb:
+      'The formal choice, for occasions where the vehicle is part of the event rather than a way of getting to it.',
+    good: ['Weddings and formal events', 'Milestone celebrations', 'Groups who want to travel together in one car'],
+    watch: 'Seating is high but luggage space is not. A stretch seats more people than an SUV and carries less baggage than one.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'How do I know which vehicle I need?',
+    a: 'Count the bags before you count the people. Most bookings that go wrong go wrong on luggage, not seats: a vehicle that seats four rarely has room for four large checked bags as well. If you are near the limit, give us the number of bags and we will tell you which class fits.',
+  },
+  {
+    q: 'Can I request a specific make or model?',
+    a: 'You can ask, and we will tell you honestly whether it is available in that city on that date. We book by vehicle class rather than badge, because the cars come from licensed local operators and the fleet differs between cities. What is guaranteed is the class: the seats, the luggage capacity and the standard.',
+  },
+  {
+    q: 'What counts as a large bag?',
+    a: 'A standard checked suitcase, roughly 28 inches. Two carry-ons take about the space of one checked bag. Golf clubs, skis, pushchairs, instrument cases and equipment boxes need declaring at booking, because they change the answer more than an extra passenger does.',
+  },
+  {
+    q: 'Can you fit a child seat?',
+    a: 'Yes, with notice. Tell us the child\u2019s age and weight at booking so the right seat is fitted before the car leaves, rather than the chauffeur arriving with the wrong one.',
+  },
+  {
+    q: 'Is a stretch limousine bigger than an SUV?',
+    a: 'For people, yes. For luggage, no. A stretch is built around the cabin, so it seats a group comfortably and carries very little baggage. If you are moving a group and their suitcases, the Sprinter is the vehicle, not the stretch.',
+  },
+];
+
 export default function FleetPage() {
   return (
     <>
-      <Schema data={graph(breadcrumbSchema(trail))} />
-<Breadcrumb trail={trail} />
+      <Schema data={graph(breadcrumbSchema(trail), faqSchema(faqs))} />
+      <Breadcrumb trail={trail} />
 
-      {/* Section 1: Interactive 3D Vehicle & Cabin Studio */}
-      <section id="stage-3d" className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border">
+      <section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-
-          {/* Header Bar */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-card border border-obsidian-border mb-3">
-                <span className="material-symbols-outlined text-sm text-champagne" aria-hidden="true">3d_rotation</span>
-                <span className="text-xs font-semibold uppercase tracking-wider text-champagne">Interactive 360° Studio</span>
-              </div>
-              <h1 className="font-display text-3xl lg:text-5xl font-semibold text-ivory">
-                3D Fleet &amp; Executive Cabin Explorer
-              </h1>
-            </div>
-
-            {/* Exterior / Interior Toggle */}
-            <div className="inline-flex p-1 rounded-xl bg-obsidian-elevated border border-obsidian-border self-start md:self-auto">
-              <button type="button" id="view-ext-btn" className="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-champagne text-obsidian transition-colors">
-                Exterior 3D
-              </button>
-              <button type="button" id="view-int-btn" className="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-ivory-muted hover:text-ivory transition-colors">
-                Cabin Interior
-              </button>
-            </div>
-          </div>
-
-          {/* 4:8 Split: Fleet Class Selector / Interactive 3D Stage */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-            {/* Left 4 Columns: Vehicle Class Switcher & Specs */}
-            <div className="lg:col-span-4 flex flex-col gap-4">
-              <button type="button" data-vkey="sedan" className="v3d-btn text-left p-4 rounded-xl border border-champagne bg-obsidian-elevated transition-colors">
-                <div className="flex items-center justify-between">
-                  <span className="text-base font-semibold text-ivory">First Class Sedan</span>
-                  <span className="text-xs font-bold text-champagne tabular-nums"><Rate vehicle="sedan" field="perHour" /> / HR</span>
-                </div>
-                <p className="text-xs text-ivory-muted mt-1">Mercedes-Benz S580 Maybach · 3 PAX</p>
-              </button>
-
-              <button type="button" data-vkey="suv" className="v3d-btn text-left p-4 rounded-xl border border-obsidian-border bg-obsidian-card hover:border-champagne/60 transition-colors">
-                <div className="flex items-center justify-between">
-                  <span className="text-base font-semibold text-ivory">Luxury SUV</span>
-                  <span className="text-xs font-bold text-ivory-muted tabular-nums"><Rate vehicle="suv" field="perHour" /> / HR</span>
-                </div>
-                <p className="text-xs text-ivory-muted mt-1">Cadillac Escalade ESV · 6 PAX</p>
-              </button>
-
-              <button type="button" data-vkey="sprinter" className="v3d-btn text-left p-4 rounded-xl border border-obsidian-border bg-obsidian-card hover:border-champagne/60 transition-colors">
-                <div className="flex items-center justify-between">
-                  <span className="text-base font-semibold text-ivory">Executive Sprinter</span>
-                  <span className="text-xs font-bold text-ivory-muted tabular-nums"><Rate vehicle="sprinter" field="perHour" /> / HR</span>
-                </div>
-                <p className="text-xs text-ivory-muted mt-1">Mercedes Sprinter Jet Class · 14 PAX</p>
-              </button>
-
-              <button type="button" data-vkey="limo" className="v3d-btn text-left p-4 rounded-xl border border-obsidian-border bg-obsidian-card hover:border-champagne/60 transition-colors">
-                <div className="flex items-center justify-between">
-                  <span className="text-base font-semibold text-ivory">Stretch Limousine</span>
-                  <span className="text-xs font-bold text-ivory-muted tabular-nums"><Rate vehicle="limo" field="perHour" /> / HR</span>
-                </div>
-                <p className="text-xs text-ivory-muted mt-1">Formal Stretch Coach · 9–16 PAX</p>
-              </button>
-
-              {/* Selected Vehicle Quick Summary */}
-              <div className="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-5 flex flex-col gap-4 mt-2">
-                <div>
-                  <span id="v3d-model" className="text-xs font-bold uppercase tracking-wider text-champagne">Mercedes-Benz S580</span>
-                  <h2 id="v3d-title" className="font-display text-2xl font-semibold text-ivory mt-0.5">First Class Sedan</h2>
-                </div>
-                <div className="grid grid-cols-3 gap-3 text-center border-t border-b border-obsidian-border py-3">
-                  <div>
-                    <span className="text-xs text-ivory-muted">Guests</span>
-                    <p id="v3d-pax" className="text-base font-bold tabular-nums text-ivory">3</p>
-                  </div>
-                  <div>
-                    <span className="text-xs text-ivory-muted">Bags</span>
-                    <p id="v3d-bags" className="text-base font-bold tabular-nums text-ivory">3</p>
-                  </div>
-                  <div>
-                    <span className="text-xs text-ivory-muted">Length</span>
-                    <p id="v3d-len" className="text-base font-bold tabular-nums text-ivory">~17 ft</p>
-                  </div>
-                </div>
-                <Link href="/#rate-calculator" className="w-full bg-champagne hover:bg-champagne-hover text-obsidian font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl text-center transition-colors">
-                  Calculate rate for this vehicle
-                </Link>
-              </div>
-            </div>
-
-            {/* Right 8 Columns: 3D Perspective Orbit Stage with Hotspots */}
-            <div className="lg:col-span-8 flex flex-col gap-4">
-              <div className="stage-3d-wrap relative bg-obsidian-elevated border border-obsidian-border rounded-2xl p-5 overflow-hidden">
-                {/* Top Telemetry Bar */}
-                <div className="flex items-center justify-between text-xs text-ivory-muted mb-4">
-                  <span className="inline-flex items-center gap-2 uppercase tracking-widest font-semibold text-champagne">
-                    <span className="material-symbols-outlined text-base" aria-hidden="true">touch_app</span>
-                    Drag or move cursor to orbit 3D stage
-                  </span>
-                  <span id="orbit-angle-readout" className="tabular-nums font-semibold text-ivory">YAW 0° · PITCH 0°</span>
-                </div>
-
-                {/* 3D Tiltable Stage */}
-                <div id="stage-3d-card" className="stage-3d-card relative rounded-xl overflow-hidden border border-obsidian-border bg-obsidian cursor-grab active:cursor-grabbing">
-                  <Img alt={'Premium sedan on a studio turntable'} className="w-full aspect-[16/9] object-cover select-none pointer-events-none" ratio="" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent pointer-events-none"></div>
-
-                  {/* Interactive 3D Hotspot Pins */}
-                  <button type="button" data-spot="glass" aria-label="Acoustic Glass" className="hotspot-pin absolute top-[34%] left-[44%] w-7 h-7 rounded-full bg-obsidian/90 border border-champagne text-champagne flex items-center justify-center text-xs font-bold">
-                    <span className="absolute inset-0 rounded-full border border-champagne animate-hotspot"></span>
-                    1
-                  </button>
-
-                  <button type="button" data-spot="lounge" aria-label="Executive Rear Lounge" className="hotspot-pin absolute top-[44%] left-[56%] w-7 h-7 rounded-full bg-obsidian/90 border border-champagne text-champagne flex items-center justify-center text-xs font-bold">
-                    <span className="absolute inset-0 rounded-full border border-champagne animate-hotspot"></span>
-                    2
-                  </button>
-
-                  <button type="button" data-spot="luggage" aria-label="Luggage Bay" className="hotspot-pin absolute top-[48%] left-[74%] w-7 h-7 rounded-full bg-obsidian/90 border border-champagne text-champagne flex items-center justify-center text-xs font-bold">
-                    <span className="absolute inset-0 rounded-full border border-champagne animate-hotspot"></span>
-                    3
-                  </button>
-
-                  {/* Floating Hotspot Inspector Callout */}
-                  <div id="hotspot-callout" className="absolute bottom-4 left-4 right-4 sm:right-auto sm:w-80 bg-obsidian/95 border border-champagne rounded-xl p-4">
-                    <span id="spot-tag" className="text-xs font-bold uppercase tracking-wider text-champagne">Hotspot 01 · Acoustic Engineering</span>
-                    <h3 id="spot-title" className="text-base font-semibold text-ivory mt-0.5">Laminated Acoustic Glass</h3>
-                    <p id="spot-desc" className="text-xs text-ivory-muted mt-1 leading-relaxed">
-                      Dual-pane infrared-absorbing glass reduces cabin road noise to 42 dB for uninterrupted executive calls.
-                    </p>
-                  </div>
-                </div>
-
-                {/* 3D Camera Angle Presets + Turntable Ring */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 mt-4 border-t border-obsidian-border">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button type="button" data-yaw="0" data-pitch="0" className="angle-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-champagne text-obsidian transition-colors">Studio Center</button>
-                    <button type="button" data-yaw="-10" data-pitch="4" className="angle-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-card text-ivory-muted border border-obsidian-border hover:text-ivory transition-colors">Front 3/4</button>
-                    <button type="button" data-yaw="10" data-pitch="3" className="angle-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-card text-ivory-muted border border-obsidian-border hover:text-ivory transition-colors">Rear Lounge</button>
-                    <button type="button" data-yaw="0" data-pitch="8" className="angle-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-card text-ivory-muted border border-obsidian-border hover:text-ivory transition-colors">Elevated</button>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-xs text-ivory-muted">
-                    <svg className="w-5 h-5 text-champagne animate-spin-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9" strokeDasharray="4 3" />
-                      <circle cx="12" cy="12" r="2" fill="currentColor" />
-                    </svg>
-                    <span className="tabular-nums">360° Turntable Active</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
+          <div className="max-w-3xl flex flex-col gap-5">
+            <span className="text-xs font-bold uppercase tracking-widest text-champagne">
+              The fleet
+            </span>
+            <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">
+              Four classes, chosen by luggage
+            </h1>
+            <p className="text-base text-ivory-muted leading-relaxed">
+              We book by vehicle class rather than by model. The cars come from licensed,
+              insured local operators, so the exact badge differs between cities &mdash;
+              what does not differ is the number of seats, the amount of luggage that
+              fits and the standard the car turns up in.
+            </p>
+            <p className="text-base text-ivory-muted leading-relaxed">
+              Almost every booking that goes wrong goes wrong on luggage rather than
+              seats. The table below gives both.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Section 2: Cabin Standards (Warm Pearl Section) */}
-      <section className="bg-pearl text-charcoal py-14 lg:py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-pearl-card border border-pearl-border rounded-2xl p-6">
-            <span className="text-xs font-bold uppercase tracking-widest text-charcoal-muted">01 · Cabin Air</span>
-            <h3 className="font-display text-2xl font-semibold text-charcoal mt-1">HEPA &amp; Ionized Climate</h3>
-            <p className="text-sm text-charcoal-muted mt-2 leading-relaxed">Four-zone climate control pre-set to your preferred temperature 30 minutes prior to pickup.</p>
+      {/* Capacity table */}
+      <section className="bg-pearl text-charcoal py-14 lg:py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <h2 className="font-display text-3xl lg:text-4xl font-semibold mb-8">
+            Seats and bags at a glance
+          </h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-pearl-border">
+                  <th className="py-3 pr-4 text-xs font-bold uppercase tracking-widest text-charcoal-muted">
+                    Class
+                  </th>
+                  <th className="py-3 px-4 text-xs font-bold uppercase tracking-widest text-charcoal-muted">
+                    Passengers
+                  </th>
+                  <th className="py-3 px-4 text-xs font-bold uppercase tracking-widest text-charcoal-muted">
+                    Large bags
+                  </th>
+                  <th className="py-3 pl-4 text-xs font-bold uppercase tracking-widest text-charcoal-muted">
+                    Hourly from
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-pearl-border">
+                {CLASSES.map((c) => {
+                  const v = rateCard.vehicles[c.key];
+                  return (
+                    <tr key={c.key}>
+                      <td className="py-3.5 pr-4 text-sm text-charcoal font-semibold">{v.name}</td>
+                      <td className="py-3.5 px-4 text-sm text-charcoal-muted tabular-nums">
+                        Up to {v.pax}
+                      </td>
+                      <td className="py-3.5 px-4 text-sm text-charcoal-muted tabular-nums">
+                        Up to {v.bags}
+                      </td>
+                      <td className="py-3.5 pl-4 text-sm text-charcoal-muted">
+                        <Rate vehicle={c.key} field="perHour" />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
-          <div className="bg-pearl-card border border-pearl-border rounded-2xl p-6">
-            <span className="text-xs font-bold uppercase tracking-widest text-charcoal-muted">02 · Connectivity</span>
-            <h3 className="font-display text-2xl font-semibold text-charcoal mt-1">Encrypted 5G &amp; USB-C</h3>
-            <p className="text-sm text-charcoal-muted mt-2 leading-relaxed">Dedicated high-speed cabin Wi-Fi and 100W laptop charging ports in every rear armrest.</p>
+          <p className="text-xs text-charcoal-muted mt-5 max-w-3xl leading-relaxed">
+            Maximums, not comfortable numbers. A vehicle at its passenger limit is rarely
+            at its luggage limit at the same time &mdash; if you are close to both, tell us
+            and we will say which class actually works.
+          </p>
+        </div>
+      </section>
+
+      {/* Class detail */}
+      <section className="bg-obsidian border-b border-obsidian-border py-14 lg:py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {CLASSES.map((c) => {
+              const v = rateCard.vehicles[c.key];
+              return (
+                <div
+                  key={c.key}
+                  className="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-7 flex flex-col gap-4"
+                >
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="font-display text-2xl font-semibold text-ivory">{v.name}</h3>
+                    <span className="text-xs text-ivory-muted tabular-nums shrink-0">
+                      {v.pax} seats &middot; {v.bags} bags
+                    </span>
+                  </div>
+                  <p className="text-sm text-ivory-muted leading-relaxed">{c.blurb}</p>
+                  <ul className="flex flex-col gap-2 text-sm text-ivory-muted">
+                    {c.good.map((g) => (
+                      <li key={g} className="flex gap-2.5">
+                        <span className="text-champagne shrink-0">&bull;</span>
+                        <span>{g}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-sm text-ivory-muted leading-relaxed border-t border-obsidian-border pt-4">
+                    <strong className="text-ivory font-semibold">Worth knowing:</strong>{' '}
+                    {c.watch}
+                  </p>
+                </div>
+              );
+            })}
           </div>
-          <div className="bg-pearl-card border border-pearl-border rounded-2xl p-6">
-            <span className="text-xs font-bold uppercase tracking-widest text-charcoal-muted">03 · Hospitality</span>
-            <h3 className="font-display text-2xl font-semibold text-charcoal mt-1">San Pellegrino &amp; Press</h3>
-            <p className="text-sm text-charcoal-muted mt-2 leading-relaxed">Chilled glass-bottled sparkling and still water, fresh mints, and daily financial press on request.</p>
+
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link
+              href="/booking"
+              className="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-6 py-3 rounded-lg transition-colors"
+            >
+              Get a flat rate
+            </Link>
+            <Link
+              href="/services/sprinter-van-service"
+              className="border border-obsidian-border hover:border-champagne text-ivory font-semibold text-sm px-6 py-3 rounded-lg transition-colors"
+            >
+              Moving a group? &rarr;
+            </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-pearl text-charcoal py-14 lg:py-20">
+        <div className="max-w-3xl mx-auto px-6 lg:px-12">
+          <h2 className="font-display text-3xl lg:text-4xl font-semibold mb-8">
+            Choosing a vehicle
+          </h2>
+          <dl className="flex flex-col divide-y divide-pearl-border border-t border-pearl-border">
+            {faqs.map((f) => (
+              <div key={f.q} className="py-6 flex flex-col gap-2">
+                <dt className="font-display text-xl font-semibold">{f.q}</dt>
+                <dd className="text-base text-charcoal-muted leading-relaxed">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
     </>

@@ -7,6 +7,7 @@ import { faqs as bnaFaqs } from '@/components/airports/nashville.faqs';
 import AirportShell from '@/components/airports/AirportShell';
 import { tampaContent } from '@/components/airports/tampa.content';
 import { austinContent } from '@/components/airports/austin.content';
+import { charlotteContent } from '@/components/airports/charlotte.content';
 
 /* Pages built from the shared shell pass their content through. */
 const shell = (content) => function ShellPage({ trail }) {
@@ -39,7 +40,7 @@ const AIRPORT_PAGES = {
     crumb: 'BNA Airport Car Service',
     title: 'BNA Airport Car Service | Nashville Transfers 24/7',
     description:
-      'Nashville airport car service to and from BNA. Where the car waits in the Ground Transportation Center, real drive times to downtown, Brentwood and Franklin, and what the construction changed.',
+      'Nashville airport car service to and from BNA. Where the car waits, real drive times to downtown, Brentwood and Franklin, and what the construction changed.',
     faqs: bnaFaqs,
     Component: NashvilleAirport,
   },
@@ -52,7 +53,7 @@ const AIRPORT_PAGES = {
     crumb: 'TPA Airport Car Service',
     title: 'TPA Airport Car Service | Tampa Transfers 24/7',
     description:
-      'Tampa airport car service to and from TPA. Where a pre-booked car meets you on Level 1, how the Red and Blue sides work, and why the rideshare kerb is further than it looks.',
+      'Tampa airport car service to and from TPA. Where a pre-booked car meets you on Level 1, how the Red and Blue sides work, and where rideshare really waits.',
     faqs: tampaContent.faqs,
     Component: shell(tampaContent),
   },
@@ -65,9 +66,22 @@ const AIRPORT_PAGES = {
     crumb: 'AUS Airport Car Service',
     title: 'AUS Airport Car Service | Austin Transfers 24/7',
     description:
-      'Austin airport car service to and from AUS. One terminal since the South Terminal closed, where pre-arranged cars pick up, and how the convention centre rebuild changes a business trip.',
+      'Austin airport car service to and from AUS. One terminal since the South Terminal closed, where pre-arranged cars pick up, and what the rebuild changed.',
     faqs: austinContent.faqs,
     Component: shell(austinContent),
+  },
+  'north-carolina/charlotte': {
+    state: 'north-carolina',
+    city: 'charlotte',
+    cityName: 'Charlotte',
+    stateName: 'North Carolina',
+    code: 'CLT',
+    crumb: 'CLT Airport Car Service',
+    title: 'CLT Airport Car Service | Charlotte Transfers 24/7',
+    description:
+      'Charlotte airport car service to and from CLT. Why the rideshare pickup is on the upper level, where pre-booked cars wait, and how a hub airport changes your timings.',
+    faqs: charlotteContent.faqs,
+    Component: shell(charlotteContent),
   },
 };
 

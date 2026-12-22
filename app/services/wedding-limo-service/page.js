@@ -5,7 +5,7 @@ import { graph, breadcrumbSchema, serviceSchema } from '@/lib/schema';
 
 export const metadata = {
   title: 'Wedding Limo Service | Chauffeured Cars for Weddings',
-  description: 'Chauffeured wedding cars and limos for the ceremony, photos and send-off. Decorated vehicles, red-carpet arrival and a timed plan built around your schedule.',
+  description: 'Chauffeured wedding cars and limos for the ceremony, photos and send-off. A timed plan built around your schedule, with the rate agreed before you book.',
   alternates: { canonical: '/services/wedding-limo-service' },
 };
 
@@ -18,7 +18,7 @@ const trail = [
 export default function ServicesWeddingLimoServicePage() {
   return (
     <>
-      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Wedding Limo Service', description: 'Chauffeured wedding cars and limos for the ceremony, photos and send-off. Decorated vehicles, red-carpet arrival and a timed plan built around your schedule.', url: '/services/wedding-limo-service' }))} />
+      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Wedding Limo Service', description: 'Chauffeured wedding cars and limos for the ceremony, photos and send-off. A timed plan built around your schedule, with the rate agreed before you book.', url: '/services/wedding-limo-service' }))} />
 <Breadcrumb trail={trail} /><section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border"><div className="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
       <span className="text-xs font-semibold uppercase tracking-widest text-champagne">Weddings</span>
       <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Wedding Limo & Chauffeur Service</h1>

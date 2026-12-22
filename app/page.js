@@ -283,7 +283,7 @@ export default function HomePage() {
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-charcoal">Private Transfer</p>
-                    <p className="text-xs text-charcoal-muted">Nashville, TN · Bottled water &amp; Wi-Fi</p>
+                    <p className="text-xs text-charcoal-muted">Nashville, TN · Flat rate agreed first</p>
                   </div>
                 </div>
                 <div className="h-1.5 w-full bg-pearl-border rounded-full overflow-hidden mt-2">
@@ -339,7 +339,7 @@ export default function HomePage() {
               <div className="p-6 flex flex-col gap-2">
                 <h3 className="font-display text-2xl font-semibold text-ivory">Corporate &amp; Hourly</h3>
                 <p className="text-sm text-ivory-muted leading-relaxed">
-                  Executive sedans and SUVs on standby for board meetings, diplomatic roadshows, and client pickups.
+                  Executive sedans and SUVs for board meetings, client roadshows and guest pickups.
                 </p>
               </div>
             </article>
@@ -385,7 +385,7 @@ export default function HomePage() {
               <button type="button" data-car="suv" className="fleet-btn text-left bg-pearl-card text-charcoal border border-pearl-border hover:border-charcoal rounded-xl p-4 flex items-center justify-between transition-colors">
                 <div>
                   <p className="font-semibold text-base">Premium SUV</p>
-                  <p className="text-xs text-charcoal-muted mt-0.5">Cadillac Escalade ESV or Suburban</p>
+                  <p className="text-xs text-charcoal-muted mt-0.5">Up to 6 passengers · 8 bags</p>
                 </div>
                 <span className="text-xs font-semibold tabular-nums text-charcoal-muted">6 PAX · 8 BAGS</span>
               </button>
@@ -393,7 +393,7 @@ export default function HomePage() {
               <button type="button" data-car="sprinter" className="fleet-btn text-left bg-pearl-card text-charcoal border border-pearl-border hover:border-charcoal rounded-xl p-4 flex items-center justify-between transition-colors">
                 <div>
                   <p className="font-semibold text-base">Executive Sprinter</p>
-                  <p className="text-xs text-charcoal-muted mt-0.5">Mercedes-Benz Sprinter Jet Class</p>
+                  <p className="text-xs text-charcoal-muted mt-0.5">Up to 14 passengers · 15 bags</p>
                 </div>
                 <span className="text-xs font-semibold tabular-nums text-charcoal-muted">14 PAX · 15 BAGS</span>
               </button>
@@ -401,7 +401,7 @@ export default function HomePage() {
               <button type="button" data-car="limo" className="fleet-btn text-left bg-pearl-card text-charcoal border border-pearl-border hover:border-charcoal rounded-xl p-4 flex items-center justify-between transition-colors">
                 <div>
                   <p className="font-semibold text-base">Stretch Limousine</p>
-                  <p className="text-xs text-charcoal-muted mt-0.5">Lincoln / Escalade Stretch · Events</p>
+                  <p className="text-xs text-charcoal-muted mt-0.5">Formal events · up to 16 passengers</p>
                 </div>
                 <span className="text-xs font-semibold tabular-nums text-charcoal-muted">9–16 PAX</span>
               </button>
@@ -426,9 +426,9 @@ export default function HomePage() {
                 </p>
 
                 <div className="flex flex-wrap gap-2">
-                  <span className="px-3 py-1 rounded-full bg-pearl border border-pearl-border text-xs font-medium text-charcoal">Heated Seats</span>
-                  <span className="px-3 py-1 rounded-full bg-pearl border border-pearl-border text-xs font-medium text-charcoal">Bottled Water</span>
-                  <span className="px-3 py-1 rounded-full bg-pearl border border-pearl-border text-xs font-medium text-charcoal">Free WiFi</span>
+                  <span className="px-3 py-1 rounded-full bg-pearl border border-pearl-border text-xs font-medium text-charcoal">Up to 3 passengers</span>
+                  <span className="px-3 py-1 rounded-full bg-pearl border border-pearl-border text-xs font-medium text-charcoal">3 large bags</span>
+                  <span className="px-3 py-1 rounded-full bg-pearl border border-pearl-border text-xs font-medium text-charcoal">Flat rate</span>
                   <span className="px-3 py-1 rounded-full bg-pearl border border-pearl-border text-xs font-medium text-charcoal">Flight Tracking</span>
                 </div>
 

@@ -7,9 +7,13 @@ import { graph, organizationSchema, webSiteSchema } from '@/lib/schema';
 
 export const metadata = {
   metadataBase: new URL(site.url),
+  /* No title template. Page titles are written complete, 42-54 characters,
+     which is where Google stops showing them. A template appending the brand
+     pushed every page past 65, and the brand is the first thing truncated —
+     so it cost keywords and showed nothing. Two pages also carried the brand
+     already and ended up saying it twice. */
   title: {
     default: `${site.name} — Premier Black Car & Limo Service`,
-    template: `%s | ${site.name}`,
   },
   description: site.description,
   alternates: { canonical: '/' },

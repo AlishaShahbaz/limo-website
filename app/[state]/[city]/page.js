@@ -25,6 +25,12 @@ export async function generateMetadata({ params }) {
   };
 }
 
+/* Cities with a verified photograph of their own. Each hero is a different
+   frame from the one on that city's card, so the page does not repeat the
+   homepage. It sits above the fold, so it is eager-loaded with a high fetch
+   priority rather than lazy, and sized to the column it renders in. */
+const HAS_HERO = new Set(['philadelphia', 'tampa', 'nashville', 'charlotte', 'austin']);
+
 const RELATED = [
   { href: '/blog/what-is-black-car-service', text: 'The five ways people book a chauffeur.' },
   { href: '/fleet', text: 'Seats and luggage capacity by vehicle.' },
@@ -69,7 +75,8 @@ export default async function CityPage({ params }) {
       {/* Hero */}
       <section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="max-w-3xl flex flex-col gap-5">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+          <div className="flex flex-col gap-5">
             <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">
               {c.h1}
             </h1>
@@ -88,6 +95,18 @@ export default async function CityPage({ params }) {
                 Ask a question
               </Link>
             </div>
+          </div>
+          {HAS_HERO.has(c.citySlug) ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={`/images/city-${c.citySlug}-hero.webp`}
+              alt={`${c.cityName}, ${c.stateName}`}
+              width={1200}
+              height={750}
+              fetchPriority="high"
+              className="w-full aspect-[16/10] object-cover rounded-2xl border border-obsidian-border"
+            />
+          ) : null}
           </div>
         </div>
       </section>

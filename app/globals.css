@@ -54,13 +54,13 @@
 
 .card-hover-lift{transition:transform 250ms ease,border-color 250ms ease}
 
-.card-hover-lift:hover{transform:translateY(-4px);border-color:#D4AF37}
+.card-hover-lift:hover{transform:translateY(-4px);border-color:#C9A657}
 
 .vehicle-stage{position:relative;display:flex;align-items:center;justify-content:center;padding:2rem 1rem 3rem}
 
 .vehicle-stage::after{content:"";position:absolute;left:50%;bottom:1.5rem;transform:translateX(-50%);
     width:72%;height:38px;border-radius:50%;background:radial-gradient(ellipse at center,
-    rgba(212,175,55,0.22) 0%, rgba(212,175,55,0.06) 45%, rgba(12,14,18,0) 72%);filter:blur(10px);z-index:0}
+    rgba(201, 166, 87,0.22) 0%, rgba(201, 166, 87,0.06) 45%, rgba(9, 12, 17,0) 72%);filter:blur(10px);z-index:0}
 
 .vehicle-stage>*{position:relative;z-index:1}
 
@@ -86,7 +86,7 @@
 .animate-pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
 
 .btn-shimmer {
-      background-image: linear-gradient(110deg, #D4AF37 0%, #D4AF37 40%, #F3DC8A 50%, #D4AF37 60%, #D4AF37 100%);
+      background-image: linear-gradient(110deg, #C9A657 0%, #C9A657 40%, #D8B76A 50%, #C9A657 60%, #C9A657 100%);
       background-size: 200% 100%;
       transition: background-position 0.6s ease, transform 0.2s ease;
     }
@@ -102,7 +102,7 @@
 
 .city-card { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease; }
 
-.city-card:hover { transform: translateY(-3px); border-color: rgba(212, 175, 55, 0.6); }
+.city-card:hover { transform: translateY(-3px); border-color: rgba(201, 166, 87, 0.6); }
 
 @keyframes spinSlow {
       to { transform: rotate(360deg); }
@@ -184,11 +184,11 @@
 
 .card-hover-lift:hover {
       transform: translateY(-4px);
-      border-color: #D4AF37;
+      border-color: #C9A657;
     }
 
 .bento-glow {
-      background: radial-gradient(ellipse 75% 55% at 50% 0%, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.06) 45%, transparent 75%);
+      background: radial-gradient(ellipse 75% 55% at 50% 0%, rgba(201, 166, 87, 0.22) 0%, rgba(201, 166, 87, 0.06) 45%, transparent 75%);
     }
 
 .bento-card {
@@ -197,13 +197,13 @@
 
 .bento-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(212, 175, 55, 0.65);
-      box-shadow: 0 18px 40px -18px rgba(212, 175, 55, 0.22);
+      border-color: rgba(201, 166, 87, 0.65);
+      box-shadow: 0 18px 40px -18px rgba(201, 166, 87, 0.22);
     }
 
 @keyframes digitGlow {
-      0%, 100% { border-color: #272D3B; color: #F5F3EE; }
-      50% { border-color: #D4AF37; color: #D4AF37; }
+      0%, 100% { border-color: #1E242E; color: #F6F3EC; }
+      50% { border-color: #C9A657; color: #C9A657; }
     }
 
 .animate-digit-1 { animation: digitGlow 3.2s ease-in-out infinite 0s; }

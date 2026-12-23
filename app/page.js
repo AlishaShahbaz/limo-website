@@ -3,6 +3,7 @@ import Hero from '@/components/Hero';
 import CityCards from '@/components/CityCards';
 import HowItWorks from '@/components/HowItWorks';
 import Img from '@/components/Img';
+import FleetExplorer from '@/components/FleetExplorer';
 import { cities } from '@/lib/cities';
 import Schema from '@/components/Schema';
 import { graph, faqSchema } from '@/lib/schema';
@@ -53,7 +54,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-up">
             {/* Airport Transfers */}
             <article className="bg-obsidian-elevated border border-obsidian-border rounded-2xl overflow-hidden flex flex-col card-hover-lift">
-              <Img alt={'Chauffeur greeting a traveller at an airport terminal'} className="w-full aspect-[4/3] object-cover" ratio="" />
+              <Img src="/images/service-airport.webp" alt={'Chauffeur greeting a traveller at an airport terminal'} className="w-full aspect-[4/3] object-cover" ratio="" />
               <div className="p-6 flex flex-col gap-2">
                 <h3 className="font-display text-2xl font-semibold text-ivory">Airport Transfers</h3>
                 <p className="text-sm text-ivory-muted leading-relaxed">
@@ -100,84 +101,7 @@ export default function HomePage() {
             <span className="text-sm text-charcoal-muted">Select a vehicle class to inspect specs</span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left 5 Columns: Vehicle Class Selector */}
-            <div className="lg:col-span-5 flex flex-col gap-3">
-              <button type="button" data-car="sedan" className="fleet-btn text-left bg-obsidian text-ivory border border-obsidian rounded-xl p-4 flex items-center justify-between transition-colors">
-                <div>
-                  <p className="font-semibold text-base">Premium Sedan</p>
-                  <p className="text-xs text-ivory-muted mt-0.5">Mercedes-Benz S-Class or BMW 7 Series</p>
-                </div>
-                <span className="text-xs font-semibold tabular-nums text-champagne">3 PAX · 3 BAGS</span>
-              </button>
-
-              <button type="button" data-car="suv" className="fleet-btn text-left bg-pearl-card text-charcoal border border-pearl-border hover:border-charcoal rounded-xl p-4 flex items-center justify-between transition-colors">
-                <div>
-                  <p className="font-semibold text-base">Premium SUV</p>
-                  <p className="text-xs text-charcoal-muted mt-0.5">Up to 6 passengers · 8 bags</p>
-                </div>
-                <span className="text-xs font-semibold tabular-nums text-charcoal-muted">6 PAX · 8 BAGS</span>
-              </button>
-
-              <button type="button" data-car="sprinter" className="fleet-btn text-left bg-pearl-card text-charcoal border border-pearl-border hover:border-charcoal rounded-xl p-4 flex items-center justify-between transition-colors">
-                <div>
-                  <p className="font-semibold text-base">Executive Sprinter</p>
-                  <p className="text-xs text-charcoal-muted mt-0.5">Up to 14 passengers · 15 bags</p>
-                </div>
-                <span className="text-xs font-semibold tabular-nums text-charcoal-muted">14 PAX · 15 BAGS</span>
-              </button>
-
-              <button type="button" data-car="limo" className="fleet-btn text-left bg-pearl-card text-charcoal border border-pearl-border hover:border-charcoal rounded-xl p-4 flex items-center justify-between transition-colors">
-                <div>
-                  <p className="font-semibold text-base">Stretch Limousine</p>
-                  <p className="text-xs text-charcoal-muted mt-0.5">Formal events · up to 16 passengers</p>
-                </div>
-                <span className="text-xs font-semibold tabular-nums text-charcoal-muted">9–16 PAX</span>
-              </button>
-            </div>
-
-            {/* Right 7 Columns: Active Vehicle Showcase */}
-            <div className="lg:col-span-7 bg-pearl-card border border-pearl-border rounded-2xl overflow-hidden">
-              <Img alt={'Premium sedan, three-quarter view'} className="w-full aspect-[16/9] object-cover" ratio="" />
-              <div className="p-6 lg:p-8 flex flex-col gap-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <span id="m-fleet-models" className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">Mercedes-Benz S-Class or BMW 7 Series</span>
-                    <h3 id="m-fleet-name" className="font-display text-3xl font-semibold text-charcoal mt-0.5">Premium Sedan</h3>
-                  </div>
-                  <a href="#book" className="bg-obsidian hover:bg-obsidian-card text-ivory font-semibold text-sm px-6 py-3 rounded-xl inline-flex items-center justify-center transition-colors">
-                    Book this vehicle
-                  </a>
-                </div>
-
-                <p id="m-fleet-desc" className="text-sm text-charcoal-muted leading-relaxed">
-                  Refined comfort, spacious rear seating, and a whisper-quiet ride for airport transfers, executive travel, and evening arrivals.
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  <span className="px-3 py-1 rounded-full bg-pearl border border-pearl-border text-xs font-medium text-charcoal">Up to 3 passengers</span>
-                  <span className="px-3 py-1 rounded-full bg-pearl border border-pearl-border text-xs font-medium text-charcoal">3 large bags</span>
-                  <span className="px-3 py-1 rounded-full bg-pearl border border-pearl-border text-xs font-medium text-charcoal">Flat rate</span>
-                  <span className="px-3 py-1 rounded-full bg-pearl border border-pearl-border text-xs font-medium text-charcoal">Flight Tracking</span>
-                </div>
-
-                <div className="grid grid-cols-3 gap-4 pt-4 border-t border-pearl-border">
-                  <div>
-                    <span className="text-xs text-charcoal-muted">Passengers</span>
-                    <p id="m-fleet-pax" className="text-lg font-bold tabular-nums text-charcoal">3</p>
-                  </div>
-                  <div>
-                    <span className="text-xs text-charcoal-muted">Luggage</span>
-                    <p id="m-fleet-bags" className="text-lg font-bold tabular-nums text-charcoal">3</p>
-                  </div>
-                  <div>
-                    <span className="text-xs text-charcoal-muted">Vehicle length</span>
-                    <p id="m-fleet-len" className="text-lg font-bold tabular-nums text-charcoal">~17 ft</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <FleetExplorer />
         </div>
       </section>
 

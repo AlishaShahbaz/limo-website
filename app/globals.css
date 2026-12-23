@@ -13,7 +13,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-pearl text-charcoal font-sans antialiased;
+    @apply bg-obsidian text-ivory font-sans antialiased;
   }
   h1, h2, h3, h4 {
     @apply font-display;

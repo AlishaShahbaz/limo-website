@@ -6,6 +6,7 @@ import Img from '@/components/Img';
 import { cities } from '@/lib/cities';
 import Schema from '@/components/Schema';
 import { graph, faqSchema } from '@/lib/schema';
+import Icon from '@/components/Icon';
 
 export const metadata = {
   title: 'Aurelia Chauffeur — Premier Black Car & Limo Service',
@@ -208,7 +209,7 @@ export default function HomePage() {
             <details className="border-b border-pearl-border py-5 group" open="">
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
                 <span className="text-base font-semibold text-charcoal"><span className="text-charcoal-muted tabular-nums mr-3">01</span>How does all-inclusive pricing work?</span>
-                <span className="material-symbols-outlined text-charcoal-muted transition-transform group-open:rotate-45" aria-hidden="true">add</span>
+                <Icon name="add" className="text-charcoal-muted transition-transform group-open:rotate-45" />
               </summary>
               <p className="text-sm text-charcoal-muted mt-3 pr-8 leading-relaxed">
                 Your quote shows one total price for your selected trip, including tolls, standard waiting time, and chauffeur gratuity.
@@ -218,7 +219,7 @@ export default function HomePage() {
             <details className="border-b border-pearl-border py-5 group">
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
                 <span className="text-base font-semibold text-charcoal"><span className="text-charcoal-muted tabular-nums mr-3">02</span>Do you track my flight?</span>
-                <span className="material-symbols-outlined text-charcoal-muted transition-transform group-open:rotate-45" aria-hidden="true">add</span>
+                <Icon name="add" className="text-charcoal-muted transition-transform group-open:rotate-45" />
               </summary>
               <p className="text-sm text-charcoal-muted mt-3 pr-8 leading-relaxed text-balance">
                 Yes. We monitor commercial and private flight arrivals in real time so your chauffeur is staged precisely when you land.
@@ -228,7 +229,7 @@ export default function HomePage() {
             <details className="border-b border-pearl-border py-5 group">
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
                 <span className="text-base font-semibold text-charcoal"><span className="text-charcoal-muted tabular-nums mr-3">03</span>Are your chauffeurs licensed professionals?</span>
-                <span className="material-symbols-outlined text-charcoal-muted transition-transform group-open:rotate-45" aria-hidden="true">add</span>
+                <Icon name="add" className="text-charcoal-muted transition-transform group-open:rotate-45" />
               </summary>
               <p className="text-sm text-charcoal-muted mt-3 pr-8 leading-relaxed">
                 Every ride is handled by a licensed, insured, and background-checked professional chauffeur—never a rideshare driver.
@@ -238,7 +239,7 @@ export default function HomePage() {
             <details className="border-b border-pearl-border py-5 group">
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
                 <span className="text-base font-semibold text-charcoal"><span className="text-charcoal-muted tabular-nums mr-3">04</span>What if my plans change?</span>
-                <span className="material-symbols-outlined text-charcoal-muted transition-transform group-open:rotate-45" aria-hidden="true">add</span>
+                <Icon name="add" className="text-charcoal-muted transition-transform group-open:rotate-45" />
               </summary>
               <p className="text-sm text-charcoal-muted mt-3 pr-8 leading-relaxed">
                 Contact our 24/7 reservations desk anytime to update pickup windows, add stops, or adjust your vehicle class.

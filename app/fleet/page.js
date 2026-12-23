@@ -178,7 +178,7 @@ export default function FleetPage() {
                   <ul className="flex flex-col gap-2 text-sm text-ivory-muted">
                     {c.good.map((g) => (
                       <li key={g} className="flex gap-2.5">
-                        <span className="text-champagne shrink-0">&bull;</span>
+                        <span className="text-champagne shrink-0" aria-hidden="true">&bull;</span>
                         <span>{g}</span>
                       </li>
                     ))}

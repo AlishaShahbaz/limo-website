@@ -1,3 +1,4 @@
+import Icon from '@/components/Icon';
 /* ============================================================================
    IMAGE SLOT
 
@@ -61,13 +62,8 @@ export default function Img({
         }}
       />
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 px-6 text-center">
-        <span
-          className="material-symbols-outlined text-2xl text-champagne/60"
-          aria-hidden="true"
-        >
-          photo_camera
-        </span>
-        <span className="text-[11px] uppercase tracking-widest text-ivory-muted/70 leading-relaxed max-w-[22rem]">
+        <Icon name="photo_camera" className="text-2xl text-champagne/80" />
+        <span className="text-[11px] uppercase tracking-widest text-ivory-muted leading-relaxed max-w-[22rem]">
           {label ?? alt}
         </span>
       </div>

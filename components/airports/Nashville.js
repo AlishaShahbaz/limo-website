@@ -101,7 +101,7 @@ export default function NashvilleAirport({ trail }) {
                     'Off-airport shuttles and buses',
                   ].map((x) => (
                     <li key={x} className="flex gap-2.5">
-                      <span className="text-champagne shrink-0">&bull;</span>
+                      <span className="text-champagne-ink shrink-0" aria-hidden="true">&bull;</span>
                       <span>{x}</span>
                     </li>
                   ))}

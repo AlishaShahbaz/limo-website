@@ -24,11 +24,11 @@ export default function ServicesCorporateCarServicePage() {
       <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Corporate Car Service', description: 'Executive car service for client meetings, roadshows and airport runs. Vetted chauffeurs, central billing, duty-of-care reporting and 24/7 global dispatch.', url: '/services/corporate-car-service' }))} />
 <Breadcrumb trail={trail} />
 
-      {/* Section 1: Corporate & Diplomatic Roadshows */}
+      {/* Section 1: Corporate roadshows */}
       <section id="corporate" className="bg-obsidian py-14 lg:py-20 border-b border-obsidian-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 flex flex-col gap-5">
-            <span className="text-xs font-bold uppercase tracking-widest text-champagne">Corporate &amp; Diplomatic</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-champagne">Corporate &amp; Executive</span>
             <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">
               Roadshows, Delegations &amp; Bespoke Weddings
             </h1>
@@ -46,7 +46,7 @@ export default function ServicesCorporateCarServicePage() {
               </div>
               <div className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-4">
                 <p className="font-display text-2xl font-semibold text-ivory">NDA</p>
-                <p className="text-xs text-ivory-muted mt-1">Diplomatic Discretion</p>
+                <p className="text-xs text-ivory-muted mt-1">Signed on request</p>
               </div>
             </div>
           </div>
@@ -103,7 +103,7 @@ export default function ServicesCorporateCarServicePage() {
                     ['Who do you call?', 'A dispatcher who can reach the chauffeur, not an in-app report form that answers tomorrow.'],
                   ].map(([q, a], i) => (
                     <li key={q} className="flex gap-3.5">
-                      <span className="font-display text-sm text-champagne tabular-nums shrink-0 pt-0.5">
+                      <span className="font-display text-sm text-champagne-ink tabular-nums shrink-0 pt-0.5">
                         0{i + 1}
                       </span>
                       <div>
@@ -226,7 +226,7 @@ export default function ServicesCorporateCarServicePage() {
                 <ul className="flex flex-col gap-2 text-sm text-charcoal-muted">
                   {t.items.map((x) => (
                     <li key={x} className="flex gap-2.5">
-                      <span className="text-champagne shrink-0">&bull;</span>
+                      <span className="text-champagne-ink shrink-0" aria-hidden="true">&bull;</span>
                       <span>{x}</span>
                     </li>
                   ))}
@@ -309,37 +309,24 @@ export default function ServicesCorporateCarServicePage() {
                 <select id="event-type" className="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm text-ivory focus:border-champagne focus:ring-0">
                   <option>Corporate Roadshow</option>
                   <option>Wedding &amp; Bridal Party</option>
-                  <option>Diplomatic Delegation</option>
-                  <option>Gala / Concert Group</option>
+                                    <option>Gala / Concert Group</option>
                 </select>
               </label>
               <label className="flex flex-col gap-1.5">
                 <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Estimated Guest Count</span>
-                <input id="event-guests" type="number" min="1" max="300" value="24" className="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm tabular-nums text-ivory focus:border-champagne focus:ring-0" />
+                <input id="event-guests" type="number" min="1" max="300" placeholder="How many guests" className="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm tabular-nums text-ivory focus:border-champagne focus:ring-0" />
               </label>
               <label className="flex flex-col gap-1.5">
                 <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Hours Required</span>
-                <input id="event-hours" type="number" min="3" max="24" value="6" className="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm tabular-nums text-ivory focus:border-champagne focus:ring-0" />
+                <input id="event-hours" type="number" min="3" max="24" placeholder="Hours needed" className="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm tabular-nums text-ivory focus:border-champagne focus:ring-0" />
               </label>
             </div>
             <label className="flex flex-col gap-1.5">
               <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Event Date &amp; Primary City</span>
-              <input id="event-date" type="text" value="May 16, 2027 · Nashville, TN" className="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm text-ivory focus:border-champagne focus:ring-0" />
+              <input id="event-date" type="text" placeholder="Date and primary city" className="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm text-ivory focus:border-champagne focus:ring-0" />
             </label>
 
-            {/* Live Fleet Allocation Estimator */}
-            <div className="bg-obsidian border border-obsidian-border rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-champagne">Live Recommended Allocation</span>
-                <p id="manifest-allocation" className="text-sm font-semibold text-ivory mt-0.5">2× Executive Sprinters + 1× Lead SUV</p>
-              </div>
-              <div className="sm:text-right">
-                <span className="text-xs text-ivory-muted block">Est. Manifest Total</span>
-                <span id="manifest-estimate" className="font-display text-2xl font-semibold text-champagne tabular-nums"><Rate vehicle="sedan" field="base" /></span>
-              </div>
-            </div>
-
-            <button type="button" id="event-submit-btn" className="w-full bg-champagne hover:bg-champagne-hover text-obsidian font-bold text-sm py-3.5 px-6 rounded-xl transition-colors mt-2 cursor-pointer">
+            <button type="submit" id="event-submit-btn" className="w-full bg-champagne hover:bg-champagne-hover text-obsidian font-bold text-sm py-3.5 px-6 rounded-xl transition-colors mt-2 cursor-pointer">
               Submit Event Manifest Request
             </button>
             <p id="event-sent-msg" hidden={true} className="text-xs text-emerald-status text-center font-medium animate-slide-in">

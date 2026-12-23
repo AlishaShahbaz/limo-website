@@ -213,7 +213,7 @@ export default function PhiladelphiaAirport({ trail }) {
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-ivory-muted/70">Approximate. Distances are road distances to the centre of each area; your door-to-door figure depends on the exact address. Times exclude time spent in the terminal.</p>
+      <p className="text-xs text-ivory-muted">Approximate. Distances are road distances to the centre of each area; your door-to-door figure depends on the exact address. Times exclude time spent in the terminal.</p>
     </div>
   </section>
 
@@ -386,13 +386,13 @@ export default function PhiladelphiaAirport({ trail }) {
           Airport limo and car service from PHL across the whole region, not only the city line:
         </p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-ivory-muted">
-          <li className="flex gap-2"><span className="text-champagne">&bull;</span> Philadelphia County &mdash; Center City, University City, Old City, Northern Liberties, Fishtown, Manayunk, Chestnut Hill</li>
-          <li className="flex gap-2"><span className="text-champagne">&bull;</span> Delaware County &mdash; Media, Swarthmore, Springfield, Chester</li>
-          <li className="flex gap-2"><span className="text-champagne">&bull;</span> Montgomery County &mdash; King of Prussia, Conshohocken, Norristown, Ardmore</li>
-          <li className="flex gap-2"><span className="text-champagne">&bull;</span> Chester County &mdash; West Chester, Malvern, Exton</li>
-          <li className="flex gap-2"><span className="text-champagne">&bull;</span> Bucks County &mdash; Newtown, Doylestown, Yardley</li>
-          <li className="flex gap-2"><span className="text-champagne">&bull;</span> South Jersey &mdash; Cherry Hill, Haddonfield, Moorestown, Mount Laurel</li>
-          <li className="flex gap-2"><span className="text-champagne">&bull;</span> New Castle County, DE &mdash; Wilmington, Newark</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Philadelphia County &mdash; Center City, University City, Old City, Northern Liberties, Fishtown, Manayunk, Chestnut Hill</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Delaware County &mdash; Media, Swarthmore, Springfield, Chester</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Montgomery County &mdash; King of Prussia, Conshohocken, Norristown, Ardmore</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Chester County &mdash; West Chester, Malvern, Exton</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Bucks County &mdash; Newtown, Doylestown, Yardley</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> South Jersey &mdash; Cherry Hill, Haddonfield, Moorestown, Mount Laurel</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> New Castle County, DE &mdash; Wilmington, Newark</li>
         </ul>
       </div>
     </div>

@@ -130,7 +130,7 @@ export default async function CityPage({ params }) {
                   'Weddings and events',
                 ].map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span className="text-champagne">&bull;</span>
+                    <span className="text-champagne-ink" aria-hidden="true">&bull;</span>
                     {item}
                   </li>
                 ))}
@@ -172,7 +172,7 @@ export default async function CityPage({ params }) {
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2">
                 {c.neighbourhoods.map((n) => (
                   <li key={n} className="flex gap-2 text-sm text-ivory-muted">
-                    <span className="text-champagne shrink-0">&bull;</span>
+                    <span className="text-champagne shrink-0" aria-hidden="true">&bull;</span>
                     <span>{n}</span>
                   </li>
                 ))}

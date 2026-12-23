@@ -68,7 +68,7 @@ function ArrivalsPanel() {
           <div
             key={r.f}
             className={`flex items-center justify-between px-4 py-2.5 text-sm tabular-nums ${
-              r.on ? 'text-ivory' : 'text-ivory-muted/60'
+              r.on ? 'text-ivory' : 'text-ivory-muted/85'
             }`}
           >
             <span className="uppercase tracking-wider text-xs">{r.f}</span>

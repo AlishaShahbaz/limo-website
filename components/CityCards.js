@@ -50,7 +50,7 @@ function CityMedia({ city }) {
         }}
       />
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="font-display text-5xl text-champagne/45 tracking-tight">
+        <span className="font-display text-5xl text-champagne/70 tracking-tight">
           {city.airport.code}
         </span>
       </div>

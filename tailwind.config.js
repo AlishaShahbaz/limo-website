@@ -18,6 +18,9 @@ module.exports = {
         'obsidian-border': '#1E242E',
         champagne: '#C9A657',           /* design: --gold   */
         'champagne-hover': '#D8B76A',
+        /* the same gold, darkened to stay readable on the cream sections;
+           #C9A657 on #F6F3EC is 2.1:1, which fails WCAG AA */
+        'champagne-ink': '#836C39',
         ivory: '#F6F3EC',               /* design: --ivory  */
         'ivory-muted': '#9EA6AD',       /* design: --muted  */
         pearl: '#F6F3EC',
@@ -26,7 +29,7 @@ module.exports = {
         charcoal: '#1A1C21',
         'charcoal-muted': '#616366',
         'emerald-status': '#10B981',
-        accent: '#218CD4',              /* design: --blue, booking widget */
+        accent: '#1D7BBB',              /* design: --blue, booking widget */
       },
       fontFamily: {
         display: ['var(--font-display)', 'serif'],

@@ -4,10 +4,11 @@ import { cities } from '@/lib/cities';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
+import Icon from '@/components/Icon';
 
 export const metadata = {
   title: 'Airport Car Service | Flat-Rate Private Transfers 24/7',
-  description: 'Flat-rate airport car service with flight tracking, included wait time and meet-and-greet pickup. Book a private airport transfer in under two minutes.',
+  description: 'Flat-rate airport car service with flight tracking, included wait time and meet-and-greet pickup. The rate is agreed in writing before you travel.',
   alternates: { canonical: '/services/airport-transfers' },
 };
 
@@ -27,7 +28,7 @@ const faqs = [
 export default function ServicesAirportTransfersPage() {
   return (
     <>
-      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Airport Car Service', description: 'Flat-rate airport car service with flight tracking, included wait time and meet-and-greet pickup. Book a private airport transfer in under two minutes.', url: '/services/airport-transfers' }), faqSchema(faqs))} />
+      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Airport Car Service', description: 'Flat-rate airport car service with flight tracking, included wait time and meet-and-greet pickup. The rate is agreed in writing before you travel.', url: '/services/airport-transfers' }), faqSchema(faqs))} />
 <Breadcrumb trail={trail} />
 
       {/* Hero: Aviation & Airport Transfer Showcase */}
@@ -53,16 +54,16 @@ export default function ServicesAirportTransfersPage() {
                 <label className="flex flex-col gap-1.5">
                   <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Arrival Airport</span>
                   <div className="flex items-center gap-2.5 bg-obsidian-card border border-obsidian-border focus-within:border-champagne rounded-xl px-3.5 py-2.5">
-                    <span className="material-symbols-outlined text-lg text-champagne" aria-hidden="true">flight_land</span>
-                    <input type="text" defaultValue="Nashville International (BNA)" className="w-full bg-transparent border-0 p-0 text-sm text-ivory focus:ring-0" />
+                    <Icon name="flight_land" className="text-lg text-champagne" />
+                    <input type="text" placeholder="Nashville International (BNA)" className="w-full bg-transparent border-0 p-0 text-sm text-ivory focus:ring-0" />
                   </div>
                 </label>
 
                 <label className="flex flex-col gap-1.5">
                   <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Flight / Tail Number</span>
                   <div className="flex items-center gap-2.5 bg-obsidian-card border border-obsidian-border focus-within:border-champagne rounded-xl px-3.5 py-2.5">
-                    <span className="material-symbols-outlined text-lg text-champagne" aria-hidden="true">airplane_ticket</span>
-                    <input id="flight-input" type="text" defaultValue="UA 842" placeholder="e.g. UA 842 or N418QS" className="w-full bg-transparent border-0 p-0 text-sm tabular-nums text-ivory focus:ring-0" />
+                    <Icon name="airplane_ticket" className="text-lg text-champagne" />
+                    <input id="flight-input" type="text" placeholder="Flight or tail number" className="w-full bg-transparent border-0 p-0 text-sm tabular-nums text-ivory focus:ring-0" />
                   </div>
                 </label>
               </div>
@@ -70,18 +71,18 @@ export default function ServicesAirportTransfersPage() {
               <label className="flex flex-col gap-1.5">
                 <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Destination Address</span>
                 <div className="flex items-center gap-2.5 bg-obsidian-card border border-obsidian-border focus-within:border-champagne rounded-xl px-3.5 py-2.5">
-                  <span className="material-symbols-outlined text-lg text-champagne" aria-hidden="true">location_on</span>
-                  <input type="text" defaultValue="Downtown Nashville" className="w-full bg-transparent border-0 p-0 text-sm text-ivory focus:ring-0" />
+                  <Icon name="location_on" className="text-lg text-champagne" />
+                  <input type="text" placeholder="Hotel, address or venue" className="w-full bg-transparent border-0 p-0 text-sm text-ivory focus:ring-0" />
                 </div>
               </label>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                 <div className="text-xs text-ivory-muted">
-                  <span className="text-emerald-status font-semibold">60 min</span> complimentary international wait included
+                  Complimentary waiting time is agreed in writing when the booking is confirmed
                 </div>
                 <a href="#corridors" className="bg-champagne hover:bg-champagne-hover text-obsidian font-bold text-sm px-6 py-3 rounded-xl inline-flex items-center justify-center gap-2 transition-colors">
                   <span>Confirm airport pickup</span>
-                  <span className="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+                  <Icon name="arrow_forward" className="text-lg" />
                 </a>
               </div>
             </div>
@@ -117,24 +118,24 @@ export default function ServicesAirportTransfersPage() {
             <article className="bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-6 card-hover-lift">
               <div>
                 <div className="w-11 h-11 rounded-xl bg-obsidian text-champagne flex items-center justify-center mb-4">
-                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">directions_car</span>
+                  <Icon name="directions_car" className="text-2xl" />
                 </div>
                 <span className="text-xs font-bold uppercase tracking-widest text-charcoal-muted">Tier 01 · Curbside</span>
                 <h3 className="font-display text-2xl font-semibold text-charcoal mt-1">Curbside Express</h3>
                 <p className="text-sm text-charcoal-muted mt-2 leading-relaxed">
-                  Step outside arrivals and message your chauffeur—your vehicle pulls up to the designated commercial lane within two minutes.
+                  Step outside arrivals and message your chauffeur. The car is already waiting in the commercial lane and pulls up to meet you.
                 </p>
               </div>
               <div className="pt-4 border-t border-pearl-border flex items-center justify-between text-xs font-semibold tabular-nums">
                 <span className="text-charcoal-muted">Wait allowance</span>
-                <span className="text-charcoal">30 min Domestic · 60 min Intl</span>
+                <span className="text-charcoal">Confirmed at booking</span>
               </div>
             </article>
 
             <article className="bg-obsidian text-ivory border border-champagne rounded-2xl p-6 flex flex-col justify-between gap-6 card-hover-lift">
               <div>
                 <div className="w-11 h-11 rounded-xl bg-champagne text-obsidian flex items-center justify-center mb-4">
-                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">badge</span>
+                  <Icon name="badge" className="text-2xl" />
                 </div>
                 <span className="text-xs font-bold uppercase tracking-widest text-champagne">Tier 02 · Most Popular</span>
                 <h3 className="font-display text-2xl font-semibold text-ivory mt-1">Inside Meet &amp; Greet</h3>
@@ -144,14 +145,14 @@ export default function ServicesAirportTransfersPage() {
               </div>
               <div className="pt-4 border-t border-obsidian-border flex items-center justify-between text-xs font-semibold tabular-nums">
                 <span className="text-ivory-muted">Wait allowance</span>
-                <span className="text-champagne">60 min Complimentary</span>
+                <span className="text-champagne">Confirmed at booking</span>
               </div>
             </article>
 
             <article className="bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-6 card-hover-lift">
               <div>
                 <div className="w-11 h-11 rounded-xl bg-obsidian text-champagne flex items-center justify-center mb-4">
-                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">flight</span>
+                  <Icon name="flight" className="text-2xl" />
                 </div>
                 <span className="text-xs font-bold uppercase tracking-widest text-charcoal-muted">Tier 03 · Private Aviation</span>
                 <h3 className="font-display text-2xl font-semibold text-charcoal mt-1">FBO Tarmac Ramp</h3>
@@ -161,7 +162,7 @@ export default function ServicesAirportTransfersPage() {
               </div>
               <div className="pt-4 border-t border-pearl-border flex items-center justify-between text-xs font-semibold tabular-nums">
                 <span className="text-charcoal-muted">Wait allowance</span>
-                <span className="text-charcoal">90 min Tail-Number Standby</span>
+                <span className="text-charcoal">Confirmed at booking</span>
               </div>
             </article>
           </div>
@@ -224,7 +225,7 @@ export default function ServicesAirportTransfersPage() {
             <details className="border-b border-pearl-border py-5 group" open="">
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
                 <span className="text-base font-semibold text-charcoal"><span className="text-charcoal-muted tabular-nums mr-3">01</span>What happens if my flight is delayed or lands early?</span>
-                <span className="material-symbols-outlined text-charcoal-muted transition-transform group-open:rotate-45" aria-hidden="true">add</span>
+                <Icon name="add" className="text-charcoal-muted transition-transform group-open:rotate-45" />
               </summary>
               <p className="text-sm text-charcoal-muted mt-3 pr-8 leading-relaxed">
                 We adjust your chauffeur&#39;s staging time automatically using live FAA flight data—there is no extra charge for flight delays.
@@ -234,7 +235,7 @@ export default function ServicesAirportTransfersPage() {
             <details className="border-b border-pearl-border py-5 group">
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
                 <span className="text-base font-semibold text-charcoal"><span className="text-charcoal-muted tabular-nums mr-3">02</span>Where do I meet my chauffeur for Inside Meet &amp; Greet?</span>
-                <span className="material-symbols-outlined text-charcoal-muted transition-transform group-open:rotate-45" aria-hidden="true">add</span>
+                <Icon name="add" className="text-charcoal-muted transition-transform group-open:rotate-45" />
               </summary>
               <p className="text-sm text-charcoal-muted mt-3 pr-8 leading-relaxed">
                 For domestic arrivals, your chauffeur waits at your designated baggage carousel. For international flights, they meet you immediately outside the customs exit doors.
@@ -244,7 +245,7 @@ export default function ServicesAirportTransfersPage() {
             <details className="border-b border-pearl-border py-5 group">
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
                 <span className="text-base font-semibold text-charcoal"><span className="text-charcoal-muted tabular-nums mr-3">03</span>Do you coordinate with private FBO terminals?</span>
-                <span className="material-symbols-outlined text-charcoal-muted transition-transform group-open:rotate-45" aria-hidden="true">add</span>
+                <Icon name="add" className="text-charcoal-muted transition-transform group-open:rotate-45" />
               </summary>
               <p className="text-sm text-charcoal-muted mt-3 pr-8 leading-relaxed">
                 Yes. Give us the tail number and the FBO name and we arrange ramp-side access where airport security permits it. Access rules differ by airport, so confirm with us when you book.

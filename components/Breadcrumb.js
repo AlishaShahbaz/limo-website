@@ -36,7 +36,7 @@ export default function Breadcrumb({ trail }) {
                   </span>
                 )}
                 {!last && (
-                  <span className="text-obsidian-border select-none" aria-hidden="true">
+                  <span className="text-ivory-muted/50 select-none" aria-hidden="true">
                     /
                   </span>
                 )}

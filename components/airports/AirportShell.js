@@ -129,7 +129,7 @@ export default function AirportShell({ content, trail }) {
                       >
                         {s.list.items.map((x) => (
                           <li key={x} className="flex gap-2.5">
-                            <span className="text-champagne shrink-0">&bull;</span>
+                            <span className="text-champagne shrink-0" aria-hidden="true">&bull;</span>
                             <span>{x}</span>
                           </li>
                         ))}

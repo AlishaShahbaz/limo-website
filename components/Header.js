@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { site, primaryNav } from '@/lib/site';
+import Icon from '@/components/Icon';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -43,9 +44,7 @@ export default function Header() {
             href={site.phoneHref}
             className="hidden xl:flex items-center gap-2 text-sm text-ivory-muted hover:text-ivory tabular-nums transition-colors"
           >
-            <span className="material-symbols-outlined text-base text-champagne" aria-hidden="true">
-              call
-            </span>
+            <Icon name="call" className="text-base text-champagne" />
             <span>{site.phone}</span>
           </a>
           <Link
@@ -65,9 +64,7 @@ export default function Header() {
             aria-label={open ? 'Close menu' : 'Open menu'}
             className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg border border-obsidian-border text-ivory hover:border-champagne transition-colors"
           >
-            <span className="material-symbols-outlined text-xl" aria-hidden="true">
-              {open ? 'close' : 'menu'}
-            </span>
+            <Icon name={open ? 'close' : 'menu'} className="text-xl" />
           </button>
         </div>
       </div>
@@ -95,9 +92,7 @@ export default function Header() {
                 href={site.phoneHref}
                 className="flex items-center gap-2 py-3 text-base text-ivory font-semibold tabular-nums"
               >
-                <span className="material-symbols-outlined text-base text-champagne" aria-hidden="true">
-                  call
-                </span>
+                <Icon name="call" className="text-base text-champagne" />
                 {site.phone}
               </a>
             </li>

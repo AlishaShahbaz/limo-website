@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { cities } from '@/lib/cities';
+import Icon from '@/components/Icon';
 
 /* The city list and its search, driven by lib/cities.js. The old markup
    hard-coded five cards that all linked to Philadelphia, and its search box
@@ -24,12 +25,7 @@ export default function CityFinder() {
   return (
     <>
       <div className="relative max-w-md w-full">
-        <span
-          className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-ivory-muted pointer-events-none"
-          aria-hidden="true"
-        >
-          search
-        </span>
+        <Icon name="search" className="absolute left-4 top-1/2 -translate-y-1/2 text-ivory-muted pointer-events-none" />
         <label htmlFor="city-search" className="sr-only">
           Search city or airport code
         </label>
@@ -76,12 +72,7 @@ export default function CityFinder() {
                   </p>
                 )}
               </div>
-              <span
-                className="material-symbols-outlined text-ivory-muted shrink-0"
-                aria-hidden="true"
-              >
-                arrow_forward
-              </span>
+              <Icon name="arrow_forward" className="text-ivory-muted shrink-0" />
             </Link>
           ))}
         </div>

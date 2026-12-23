@@ -33,7 +33,7 @@ export default function Hero() {
   }
 
   return (
-    <section className="relative isolate overflow-hidden bg-obsidian">
+    <section id="book" className="relative isolate overflow-hidden bg-obsidian">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/images/hero-night-city.webp"

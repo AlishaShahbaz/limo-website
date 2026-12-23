@@ -91,7 +91,7 @@ export default function ServicesAirportTransfersPage() {
           {/* Right 6 Columns: Full-Color Airport Photo + Live Arrivals Telemetry */}
           <div className="lg:col-span-6 flex flex-col gap-5">
             <div className="relative rounded-2xl overflow-hidden border border-obsidian-border bg-obsidian-elevated">
-              <Img src="/images/service-airport-greet.webp" alt={'Chauffeur greeting a traveller beside an SUV at arrivals'} className="w-full aspect-[4/3] object-cover" ratio="" />
+              <Img src="/images/service-airport-greet.webp" alt={'Chauffeur waiting beside an SUV at an airport terminal'} className="w-full aspect-[4/3] object-cover" ratio="" />
               <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/15 to-transparent"></div>
 
             </div>

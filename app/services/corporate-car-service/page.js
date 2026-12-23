@@ -37,8 +37,8 @@ export default function ServicesCorporateCarServicePage() {
             </p>
             <div className="grid grid-cols-3 gap-4 pt-2">
               <div className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-4">
-                <p className="font-display text-2xl font-semibold text-champagne tabular-nums">55+</p>
-                <p className="text-xs text-ivory-muted mt-1">Motor Coach Capacity</p>
+                <p className="font-display text-2xl font-semibold text-champagne tabular-nums">16</p>
+                <p className="text-xs text-ivory-muted mt-1">Largest single vehicle</p>
               </div>
               <div className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-4">
                 <p className="font-display text-2xl font-semibold text-ivory tabular-nums">24/7</p>
@@ -52,8 +52,8 @@ export default function ServicesCorporateCarServicePage() {
           </div>
 
           <div className="lg:col-span-6 grid grid-cols-2 gap-4 items-center">
-            <Img alt={'Stretch limousine at a wedding venue entrance'} className="w-full aspect-[3/4] object-cover rounded-2xl border border-obsidian-border animate-float-slow" ratio="" />
-            <Img alt={'Executive Sprinter interior'} className="w-full aspect-[3/4] object-cover rounded-2xl border border-obsidian-border" ratio="" />
+            <Img src="/images/service-wedding.webp" alt={'Stretch limousine at a wedding venue entrance'} className="w-full aspect-[3/4] object-cover rounded-2xl border border-obsidian-border animate-float-slow" ratio="" />
+            <Img src="/images/sprinter-interior.webp" alt={'Executive Sprinter interior'} className="w-full aspect-[3/4] object-cover rounded-2xl border border-obsidian-border" ratio="" />
           </div>
         </div>
       </section>
@@ -255,7 +255,7 @@ export default function ServicesCorporateCarServicePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <article data-pkg="sprinter" className="fleet-pkg-card cursor-pointer bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <article className="fleet-pkg-card cursor-pointer bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">08–14 Guests</span>
                 <h3 className="font-display text-2xl font-semibold text-charcoal mt-1">Executive Sprinter</h3>
@@ -266,7 +266,7 @@ export default function ServicesCorporateCarServicePage() {
               <span className="text-xs font-bold text-charcoal tabular-nums pt-3 border-t border-pearl-border">From <Rate vehicle="sprinter" field="perHour" /> / hr · 3 hr min</span>
             </article>
 
-            <article data-pkg="stretch" className="fleet-pkg-card cursor-pointer bg-obsidian text-ivory border-2 border-champagne rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <article className="fleet-pkg-card cursor-pointer bg-obsidian text-ivory border-2 border-champagne rounded-2xl p-6 flex flex-col justify-between gap-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-champagne">09–16 Guests</span>
                 <h3 className="font-display text-2xl font-semibold text-ivory mt-1">Stretch Limousine</h3>
@@ -277,12 +277,12 @@ export default function ServicesCorporateCarServicePage() {
               <span className="text-xs font-bold text-champagne tabular-nums pt-3 border-t border-obsidian-border">From <Rate vehicle="limo" field="perHour" /> / hr · Wedding Packages</span>
             </article>
 
-            <article data-pkg="coach" className="fleet-pkg-card cursor-pointer bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <article className="fleet-pkg-card cursor-pointer bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-4">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">28–55 Guests</span>
-                <h3 className="font-display text-2xl font-semibold text-charcoal mt-1">Mini Coaches &amp; Motor Coaches</h3>
+                <span className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">Groups above 16</span>
+                <h3 className="font-display text-2xl font-semibold text-charcoal mt-1">Larger groups, several vehicles</h3>
                 <p className="text-sm text-charcoal-muted mt-2 leading-relaxed">
-                  Full-size luxury mini coaches and motor coaches for conferences, galas, and hotel-to-venue shuttles.
+                  Above sixteen the group moves in more than one vehicle, dispatched to arrive together rather than in a trickle. Conferences, galas and hotel-to-venue shuttles.
                 </p>
               </div>
               <span className="text-xs font-bold text-charcoal tabular-nums pt-3 border-t border-pearl-border">Custom quote</span>

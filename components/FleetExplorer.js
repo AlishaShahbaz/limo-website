@@ -14,11 +14,13 @@ import Img from '@/components/Img';
    Classes, seats and bags come from lib/rate-card.js, so this panel and the
    prices elsewhere can never drift apart.
 
-   ADDING A PHOTO: save it as public/images/fleet-<key>.webp and add the key
-   to HAS_PHOTO. Until then the class shows a designed panel rather than
-   another vehicle's picture. */
+   Every class has its own photograph, each showing that vehicle whole with
+   room around it, because the panel is a wide 16:7 band. A class without one
+   falls back to a designed panel rather than borrowing another vehicle's
+   picture: add the file as public/images/fleet-<key>.webp and list the key in
+   HAS_PHOTO. */
 
-const HAS_PHOTO = new Set(['sedan']);
+const HAS_PHOTO = new Set(['sedan', 'suv', 'sprinter', 'limo']);
 
 const BLURB = {
   sedan: 'Rear seating for three with luggage room to match, and the quietest ride of the four. The default for airport runs and evening travel.',
@@ -27,7 +29,12 @@ const BLURB = {
   limo: 'For occasions where the arrival is part of the event. Seats a wedding party or a group travelling together to one venue.',
 };
 
-const PHOTO = { sedan: '/images/fleet-premium-sedan.webp' };
+const PHOTO = {
+  sedan:    '/images/fleet-premium-sedan.webp',
+  suv:      '/images/fleet-premium-suv.webp',
+  sprinter: '/images/fleet-executive-sprinter.webp',
+  limo:     '/images/fleet-stretch-limousine.webp',
+};
 
 export default function FleetExplorer() {
   const [key, setKey] = useState('sedan');

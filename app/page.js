@@ -65,7 +65,7 @@ export default function HomePage() {
 
             {/* Corporate Travel */}
             <article className="bg-obsidian-elevated border border-obsidian-border rounded-2xl overflow-hidden flex flex-col card-hover-lift">
-              <Img alt={'Executive sedan waiting outside a hotel'} className="w-full aspect-[4/3] object-cover" ratio="" />
+              <Img src="/images/service-corporate.webp" alt={'Executive sedan waiting outside a hotel'} className="w-full aspect-[4/3] object-cover" ratio="" />
               <div className="p-6 flex flex-col gap-2">
                 <h3 className="font-display text-2xl font-semibold text-ivory">Corporate &amp; Hourly</h3>
                 <p className="text-sm text-ivory-muted leading-relaxed">
@@ -76,7 +76,7 @@ export default function HomePage() {
 
             {/* Weddings & Events */}
             <article className="bg-obsidian-elevated border border-obsidian-border rounded-2xl overflow-hidden flex flex-col card-hover-lift">
-              <Img alt={'Stretch limousine at a wedding venue entrance'} className="w-full aspect-[4/3] object-cover" ratio="" />
+              <Img src="/images/service-wedding.webp" alt={'Stretch limousine at a wedding venue entrance'} className="w-full aspect-[4/3] object-cover" ratio="" />
               <div className="p-6 flex flex-col gap-2">
                 <h3 className="font-display text-2xl font-semibold text-ivory">Weddings &amp; Galas</h3>
                 <p className="text-sm text-ivory-muted leading-relaxed">

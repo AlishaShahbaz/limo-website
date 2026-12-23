@@ -7,21 +7,26 @@ module.exports = {
   ],
   theme: {
     extend: {
+      /* Palette from the approved design (Dec 2026). The token NAMES are
+         unchanged, so every page picked up the new colours without being
+         edited — only these values moved. The design calls them ink, ink2,
+         ivory, gold and muted; the mapping is noted on each line. */
       colors: {
-        obsidian: '#0C0E12',
-        'obsidian-elevated': '#141820',
-        'obsidian-card': '#1A1F29',
-        'obsidian-border': '#272D3B',
-        champagne: '#D4AF37',
-        'champagne-hover': '#E5C358',
-        ivory: '#F5F3EE',
-        'ivory-muted': '#A8ADB8',
-        pearl: '#F8F7F4',
-        'pearl-card': '#FFFFFF',
-        'pearl-border': '#E4E1D8',
-        charcoal: '#12151C',
-        'charcoal-muted': '#525866',
+        obsidian: '#090C11',            /* design: --ink    */
+        'obsidian-elevated': '#13171E', /* design: --ink2   */
+        'obsidian-card': '#151C26',     /* design: card bg  */
+        'obsidian-border': '#1E242E',
+        champagne: '#C9A657',           /* design: --gold   */
+        'champagne-hover': '#D8B76A',
+        ivory: '#F6F3EC',               /* design: --ivory  */
+        'ivory-muted': '#9EA6AD',       /* design: --muted  */
+        pearl: '#F6F3EC',
+        'pearl-card': '#FCFBF7',
+        'pearl-border': '#E0DBD1',
+        charcoal: '#1A1C21',
+        'charcoal-muted': '#616366',
         'emerald-status': '#10B981',
+        accent: '#218CD4',              /* design: --blue, booking widget */
       },
       fontFamily: {
         display: ['var(--font-display)', 'serif'],

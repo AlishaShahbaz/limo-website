@@ -5,7 +5,7 @@ import { graph, breadcrumbSchema, serviceSchema } from '@/lib/schema';
 
 export const metadata = {
   title: 'Sprinter Van Service | Group & Executive Transport',
-  description: 'Mercedes Sprinter vans for groups of 8-14. Executive seating, luggage space and a professional chauffeur for airport runs, roadshows and events. Book online.',
+  description: 'Sprinter vans for groups of 8 to 14. Executive seating, luggage space and a professional chauffeur for airport runs, roadshows and events, at one flat rate.',
   alternates: { canonical: '/services/sprinter-van-service' },
 };
 
@@ -18,11 +18,11 @@ const trail = [
 export default function ServicesSprinterVanServicePage() {
   return (
     <>
-      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Sprinter Van Service', description: 'Mercedes Sprinter vans for groups of 8-14. Executive seating, luggage space and a professional chauffeur for airport runs, roadshows and events. Book online.', url: '/services/sprinter-van-service' }))} />
+      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Sprinter Van Service', description: 'Sprinter vans for groups of 8 to 14. Executive seating, luggage space and a professional chauffeur for airport runs, roadshows and events, at one flat rate.', url: '/services/sprinter-van-service' }))} />
 <Breadcrumb trail={trail} /><section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border"><div className="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
       <span className="text-xs font-semibold uppercase tracking-widest text-champagne">Groups of 8 to 14</span>
-      <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Mercedes Sprinter Van Service</h1>
-      <p className="text-base text-ivory-muted leading-relaxed">A Mercedes-Benz Sprinter van carries a group that will not fit an SUV without splitting it across two cars. One vehicle, one chauffeur, one arrival time, and everybody's luggage in the same boot.</p><p className="text-base text-ivory-muted leading-relaxed">It is the vehicle most people actually need for an airport run with a team, a wedding party moving between venues, or a site visit where eight people have to arrive together.</p>
+      <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Sprinter Van Service</h1>
+      <p className="text-base text-ivory-muted leading-relaxed">A Sprinter van carries a group that will not fit an SUV without splitting it across two cars. One vehicle, one chauffeur, one arrival time, and everybody's luggage in the same boot.</p><p className="text-base text-ivory-muted leading-relaxed">It is the vehicle most people actually need for an airport run with a team, a wedding party moving between venues, or a site visit where eight people have to arrive together.</p>
       <div className="flex flex-wrap gap-3 pt-1">
         <Link href="/booking" className="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-6 py-3 rounded-lg transition-colors">Get a flat rate</Link>
         <Link href="/contact" className="border border-obsidian-border hover:border-champagne text-ivory font-semibold text-sm px-6 py-3 rounded-lg transition-colors">Ask a question</Link>

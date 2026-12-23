@@ -4,14 +4,21 @@ import { cities } from '@/lib/cities';
 /* City cards from the approved design: photo on top, then state, city and a
    prompt, on a dark card.
 
-   The design shipped five city photographs, but none of them was its city —
-   two were Chicago and three were generic car shots, one of them used twice.
-   Rather than publish a Chicago skyline on the Philadelphia page, a city
-   without its own verified photograph gets a designed panel instead.
+   Each photograph was checked against a landmark that only that city has
+   before it went in: City Hall and William Penn for Philadelphia, the round
+   Rivergate tower for Tampa, the AT&T building and Lower Broadway for
+   Nashville, the Duke Energy Center crown for Charlotte, and the Frost Bank
+   Tower for Austin. One supplied image was left out because it held
+   Charlotte's Duke Energy Center and Austin's Frost Bank Tower in the same
+   frame, which no real photograph can.
 
-   TO ADD A CITY PHOTO: save it as public/images/city-<slug>.webp at 1280x1040
-   or larger, then add the slug to HAS_PHOTO below. */
-const HAS_PHOTO = new Set();
+   Each is 760px wide, which covers a card at twice its largest rendered
+   size, and lazy-loaded, since the row sits below the fold.
+
+   TO ADD OR REPLACE ONE: save it as public/images/city-<slug>.webp, around
+   1.3:1 with the landmark centred - the card crops to roughly square on a
+   desktop and wide on a phone - then list the slug in HAS_PHOTO below. */
+const HAS_PHOTO = new Set(['philadelphia', 'tampa', 'nashville', 'charlotte', 'austin']);
 
 function CityMedia({ city }) {
   const slug = city.citySlug;

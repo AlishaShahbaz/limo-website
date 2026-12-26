@@ -5,6 +5,8 @@ import Schema from '@/components/Schema';
 import { cities, getCity } from '@/lib/cities';
 import { getEvents, getVenueNotice } from '@/lib/events';
 import EventCalendar from '@/components/EventCalendar';
+import CityFares from '@/components/CityFares';
+import Updated from '@/components/Updated';
 import VenueNotice from '@/components/VenueNotice';
 import { graph, breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
 
@@ -81,6 +83,7 @@ export default async function CityPage({ params }) {
               {c.h1}
             </h1>
             <p className="text-base text-ivory-muted leading-relaxed">{c.intro}</p>
+            <Updated date={c.updated} />
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/booking"
@@ -186,6 +189,8 @@ export default async function CityPage({ params }) {
           </div>
         </div>
       </section>
+
+      {c.fares && <CityFares city={c.cityName} routes={c.fares} />}
 
       {/* Local knowledge. This is the section that earns the page: the roads,
           closures and event patterns a chauffeur working this city plans

@@ -8,7 +8,7 @@ import Icon from '@/components/Icon';
 
 export const metadata = {
   title: 'Airport Car Service | Flat-Rate Private Transfers 24/7',
-  description: 'Flat-rate airport car service with flight tracking, included wait time and meet-and-greet pickup. The rate is agreed in writing before you travel.',
+  description: 'Flat-rate airport car service with flight tracking, free waiting time and meet-and-greet at the terminal. The rate is agreed in writing before you travel.',
   alternates: { canonical: '/services/airport-transfers' },
 };
 
@@ -28,7 +28,7 @@ const faqs = [
 export default function ServicesAirportTransfersPage() {
   return (
     <>
-      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Airport Car Service', description: 'Flat-rate airport car service with flight tracking, included wait time and meet-and-greet pickup. The rate is agreed in writing before you travel.', url: '/services/airport-transfers' }), faqSchema(faqs))} />
+      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Airport Car Service', description: 'Flat-rate airport car service with flight tracking, free waiting time and meet-and-greet at the terminal. The rate is agreed in writing before you travel.', url: '/services/airport-transfers' }), faqSchema(faqs))} />
 <Breadcrumb trail={trail} />
 
       {/* Hero: Aviation & Airport Transfer Showcase */}

@@ -8,7 +8,7 @@ import { site } from '@/lib/site';
 export const metadata = {
   title: `Book a Chauffeur Car | Flat Rate First | ${site.name}`,
   description:
-    'Choose the trip and see the full price before anything is booked, with tolls, airport fees and gratuity already in it. Sedans, SUVs and Sprinter vans in five US metros.',
+    'See your full price before anything is booked, airport fee and gratuity already inside it. Sedans, SUVs and Sprinters in five US metros. Get a flat rate now.',
   alternates: { canonical: '/booking' },
 };
 

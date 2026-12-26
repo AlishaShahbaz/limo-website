@@ -51,7 +51,7 @@ const AIRPORT_PAGES = {
     stateName: 'Florida',
     code: 'TPA',
     crumb: 'TPA Airport Car Service',
-    title: 'TPA Airport Car Service | Tampa Transfers 24/7',
+    title: 'TPA Airport Car Service | Tampa Flat-Rate Transfers 24/7',
     description:
       'Tampa airport car service to and from TPA. Where a pre-booked car meets you on Level 1, how the Red and Blue sides work, and where rideshare really waits.',
     faqs: tampaContent.faqs,
@@ -64,7 +64,7 @@ const AIRPORT_PAGES = {
     stateName: 'Texas',
     code: 'AUS',
     crumb: 'AUS Airport Car Service',
-    title: 'AUS Airport Car Service | Austin Transfers 24/7',
+    title: 'AUS Airport Car Service | Austin Flat-Rate Transfers 24/7',
     description:
       'Austin airport car service to and from AUS. One terminal since the South Terminal closed, where pre-arranged cars pick up, and what the rebuild changed.',
     faqs: austinContent.faqs,
@@ -79,7 +79,7 @@ const AIRPORT_PAGES = {
     crumb: 'CLT Airport Car Service',
     title: 'CLT Airport Car Service | Charlotte Transfers 24/7',
     description:
-      'Charlotte airport car service to and from CLT. Why the rideshare pickup is on the upper level, where pre-booked cars wait, and how a hub airport changes your timings.',
+      'Charlotte airport car service to and from CLT. Why rideshare pickup is upstairs, where pre-booked cars wait, and how a hub airport changes your timing.',
     faqs: charlotteContent.faqs,
     Component: shell(charlotteContent),
   },

@@ -13,7 +13,7 @@ export const metadata = {
      so it cost keywords and showed nothing. Two pages also carried the brand
      already and ended up saying it twice. */
   title: {
-    default: `${site.name} — Premier Black Car & Limo Service`,
+    default: `${site.name} | Premier Black Car & Chauffeur Service`,
   },
   description: site.description,
   alternates: { canonical: '/' },

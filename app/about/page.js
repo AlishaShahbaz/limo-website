@@ -5,7 +5,7 @@ import { graph, breadcrumbSchema } from '@/lib/schema';
 
 export const metadata = {
   title: 'About Bellcourt Limo | How Our Chauffeur Service Works',
-  description: 'How Bellcourt Limo works: a chauffeur booking service using licensed local operators in five US metros, with flat rates agreed before booking and 24-hr dispatch.',
+  description: 'How Bellcourt Limo works: a booking service using licensed local chauffeur operators in five US metros, with flat rates agreed before you book. Call any hour.',
   alternates: { canonical: '/about' },
 };
 

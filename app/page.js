@@ -10,7 +10,7 @@ import { graph, faqSchema } from '@/lib/schema';
 import Icon from '@/components/Icon';
 
 export const metadata = {
-  title: 'Bellcourt Limo — Premier Black Car & Limo Service',
+  title: 'Bellcourt Limo | Premier Black Car & Chauffeur Service',
   description: 'Private black car and chauffeur service in Philadelphia, Tampa, Nashville, Charlotte and Austin. Flat rates agreed before you book, flight-tracked airport runs.',
   alternates: { canonical: '/' },
 };

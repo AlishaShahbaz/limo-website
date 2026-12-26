@@ -7,7 +7,7 @@ import { graph, breadcrumbSchema, faqSchema } from '@/lib/schema';
 import { rateCard } from '@/lib/rate-card';
 
 export const metadata = {
-  title: 'Our Fleet | Sedans, SUVs, Limousines and Coaches',
+  title: 'Our Fleet | Sedans, SUVs, Limousines and Coaches, by Size',
   description:
     'Seven vehicle classes, from a three-seat sedan to a 55-seat coach: what each one seats, how much luggage really fits, and which to pick for your group.',
   alternates: { canonical: '/fleet' },

@@ -31,9 +31,9 @@ const POLICY = {
 };
 
 export const metadata = {
-  title: 'Terms and Cancellation Policy',
+  title: 'Terms and Cancellation Policy | Waiting Time and Refunds',
   description:
-    'Booking terms in plain English: what the quoted price includes, how much waiting time is free, how far ahead you can cancel without a charge, and what counts as a no-show.',
+    'Booking terms in plain English: what the price includes, how much waiting time is free, how far ahead to cancel without a charge, and what a no-show costs you.',
   alternates: { canonical: '/terms' },
 };
 

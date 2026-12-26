@@ -130,9 +130,13 @@ export default function AuthorizeStep() {
             <section role="status" className="bg-obsidian-elevated border border-champagne/40 rounded-2xl p-6 lg:p-8">
               <p className="font-display text-lg text-ivory mb-2">Your mail app should be opening</p>
               <p className="text-sm text-ivory-muted leading-relaxed">
-                If it did not, call{' '}
-                <a href={site.phoneHref} className="text-champagne font-semibold tabular-nums">{site.phone}</a>{' '}
-                or email{' '}
+                If it did not, {site.phone ? 'call ' : 'email '}
+                {site.phone && (
+                  <>
+                    <a href={site.phoneHref} className="text-champagne font-semibold tabular-nums">{site.phone}</a>
+                    {' or email '}
+                  </>
+                )}
                 <a href={`mailto:${site.email}`} className="text-champagne font-semibold">{site.email}</a>.
               </p>
               <button type="button" onClick={() => { clearDraft(); router.push('/'); }} className="mt-4 text-sm text-ivory-muted hover:text-champagne underline underline-offset-4">

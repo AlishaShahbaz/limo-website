@@ -54,12 +54,21 @@ export default function CitiesPage() {
           </div>
           <div className="bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">Direct Dispatch Line</p>
-              <p className="font-display text-2xl font-semibold text-charcoal tabular-nums mt-0.5">+1 {site.phone}</p>
-              <p className="text-xs text-charcoal-muted">{site.email}</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">
+                {site.phone ? 'Direct dispatch line' : 'Reservations'}
+              </p>
+              {site.phone && (
+                <p className="font-display text-2xl font-semibold text-charcoal tabular-nums mt-0.5">+1 {site.phone}</p>
+              )}
+              <p className={site.phone ? 'text-xs text-charcoal-muted' : 'font-display text-xl font-semibold text-charcoal mt-0.5'}>
+                {site.email}
+              </p>
             </div>
-            <a href={site.phoneHref} className="bg-obsidian text-ivory font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-xl hover:bg-obsidian-card transition-colors">
-              Call Dispatch
+            <a
+              href={site.phone ? site.phoneHref : `mailto:${site.email}`}
+              className="bg-obsidian text-ivory font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-xl hover:bg-obsidian-card transition-colors whitespace-nowrap"
+            >
+              {site.phone ? 'Call dispatch' : 'Email dispatch'}
             </a>
           </div>
         </div>

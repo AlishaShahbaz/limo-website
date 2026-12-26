@@ -31,11 +31,17 @@ export default function QuoteForm({ children, className }) {
           className="mt-4 rounded-lg border border-champagne/40 bg-champagne/5 px-4 py-3.5"
         >
           <p className="text-sm text-ivory leading-relaxed">
-            Online booking isn&rsquo;t switched on yet. Call{' '}
-            <a href={site.phoneHref} className="text-champagne font-semibold tabular-nums">
-              {site.phone}
-            </a>{' '}
-            or email{' '}
+            Online booking isn&rsquo;t switched on yet.{' '}
+            {site.phone && (
+              <>
+                Call{' '}
+                <a href={site.phoneHref} className="text-champagne font-semibold tabular-nums">
+                  {site.phone}
+                </a>{' '}
+                or email{' '}
+              </>
+            )}
+            {!site.phone && 'Email '}
             <a href={`mailto:${site.email}`} className="text-champagne font-semibold">
               {site.email}
             </a>{' '}

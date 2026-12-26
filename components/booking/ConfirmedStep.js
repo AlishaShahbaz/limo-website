@@ -28,7 +28,7 @@ const STATUS = {
   },
   requires_payment_method: {
     title: 'That payment did not go through',
-    body: 'Nothing has been charged. Try again with another card, or call us and we will take it over the phone.',
+    body: 'Nothing has been charged. Try again with another card, or write to us and we will take it another way.',
     tone: 'bad',
   },
 };
@@ -63,9 +63,9 @@ export default function ConfirmedStep() {
         if (paymentIntent?.status === 'succeeded') clearDraft();
         setView(s
           ? { ...s, ref: paymentIntent.id }
-          : { title: 'We could not read that payment', body: 'Call us with the time you tried and we will find it.', tone: 'bad' });
+          : { title: 'We could not read that payment', body: 'Send us the time you tried and we will find it.', tone: 'bad' });
       } catch {
-        if (!cancelled) setView({ title: 'We could not reach the payment provider', body: 'Your payment may still have gone through. Call us before trying again, so you are not charged twice.', tone: 'bad' });
+        if (!cancelled) setView({ title: 'We could not reach the payment provider', body: 'Your payment may still have gone through. Contact us before trying again, so you are not charged twice.', tone: 'bad' });
       }
     })();
     return () => { cancelled = true; };
@@ -91,8 +91,11 @@ export default function ConfirmedStep() {
         <Link href="/" className="bg-champagne hover:bg-champagne-hover text-obsidian font-bold text-sm px-6 py-3 rounded-xl transition-colors">
           Back to the homepage
         </Link>
-        <a href={site.phoneHref} className="text-sm text-ivory-muted hover:text-champagne">
-          Call {site.phone}
+        <a
+          href={site.phone ? site.phoneHref : `mailto:${site.email}`}
+          className="text-sm text-ivory-muted hover:text-champagne"
+        >
+          {site.phone ? `Call ${site.phone}` : `Email ${site.email}`}
         </a>
       </div>
     </div>

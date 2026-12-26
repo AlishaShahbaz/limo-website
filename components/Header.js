@@ -40,13 +40,15 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-          <a
-            href={site.phoneHref}
-            className="hidden xl:flex items-center gap-2 text-sm text-ivory-muted hover:text-ivory tabular-nums transition-colors"
-          >
-            <Icon name="call" className="text-base text-champagne" />
-            <span>{site.phone}</span>
-          </a>
+          {site.phone && (
+            <a
+              href={site.phoneHref}
+              className="hidden xl:flex items-center gap-2 text-sm text-ivory-muted hover:text-ivory tabular-nums transition-colors"
+            >
+              <Icon name="call" className="text-base text-champagne" />
+              <span>{site.phone}</span>
+            </a>
+          )}
           <Link
             href="/booking"
             className="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-xs sm:text-sm px-3 sm:px-5 py-2.5 rounded-lg transition-colors whitespace-nowrap"
@@ -88,13 +90,23 @@ export default function Header() {
               </li>
             ))}
             <li className="pt-2 border-t border-obsidian-border mt-2">
-              <a
-                href={site.phoneHref}
-                className="flex items-center gap-2 py-3 text-base text-ivory font-semibold tabular-nums"
-              >
-                <Icon name="call" className="text-base text-champagne" />
-                {site.phone}
-              </a>
+              {site.phone ? (
+                <a
+                  href={site.phoneHref}
+                  className="flex items-center gap-2 py-3 text-base text-ivory font-semibold tabular-nums"
+                >
+                  <Icon name="call" className="text-base text-champagne" />
+                  {site.phone}
+                </a>
+              ) : (
+                <a
+                  href={`mailto:${site.email}`}
+                  className="flex items-center gap-2 py-3 text-base text-ivory font-semibold"
+                >
+                  <Icon name="mail" className="text-base text-champagne" />
+                  {site.email}
+                </a>
+              )}
             </li>
           </ul>
         </nav>

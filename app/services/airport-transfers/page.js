@@ -217,8 +217,11 @@ export default function ServicesAirportTransfersPage() {
             <p className="text-sm text-charcoal-muted leading-relaxed">
               Our aviation dispatch desk monitors delays, gate changes, and customs queues 24/7.
             </p>
-            <a href={site.phoneHref} className="bg-obsidian text-ivory text-center font-semibold text-sm py-3 px-5 rounded-xl tabular-nums hover:bg-obsidian-card transition-colors self-start">
-              Call Aviation Desk · {site.phone}
+            <a
+              href={site.phone ? site.phoneHref : `mailto:${site.email}`}
+              className="bg-obsidian text-ivory text-center font-semibold text-sm py-3 px-5 rounded-xl hover:bg-obsidian-card transition-colors self-start"
+            >
+              {site.phone ? `Call the aviation desk · ${site.phone}` : 'Email the aviation desk'}
             </a>
           </div>
 

@@ -179,9 +179,13 @@ export default function PaymentStep() {
             <section role="status" className="bg-obsidian-elevated border border-champagne/40 rounded-2xl p-6 lg:p-8">
               <p className="font-display text-lg text-ivory mb-2">Your mail app should be opening</p>
               <p className="text-sm text-ivory-muted leading-relaxed">
-                If it did not, call{' '}
-                <a href={site.phoneHref} className="text-champagne font-semibold tabular-nums">{site.phone}</a>{' '}
-                or email{' '}
+                If it did not, {site.phone ? 'call ' : 'email '}
+                {site.phone && (
+                  <>
+                    <a href={site.phoneHref} className="text-champagne font-semibold tabular-nums">{site.phone}</a>
+                    {' or email '}
+                  </>
+                )}
                 <a href={`mailto:${site.email}`} className="text-champagne font-semibold">{site.email}</a>.
                 We confirm the rate in writing before anything is charged.
               </p>
@@ -195,15 +199,20 @@ export default function PaymentStep() {
               <p className="text-sm text-ivory-muted leading-relaxed">
                 We are not taking card details on this site until the payment account is connected, and
                 we would rather say so than show you a card box that goes nowhere. Send the booking and
-                we confirm the rate in writing, then take payment over a secure link or by phone.
+                we confirm the rate in writing, then send a secure payment link.
               </p>
               <button type="button" onClick={sendRequest} className="mt-5 w-full sm:w-auto bg-champagne hover:bg-champagne-hover text-obsidian font-bold text-sm px-8 py-4 rounded-xl inline-flex items-center justify-center gap-2 transition-colors">
                 Send this booking
                 <Icon name="arrow_forward" />
               </button>
               <p className="text-xs text-ivory-muted mt-4">
-                Prefer to talk? Call{' '}
-                <a href={site.phoneHref} className="text-champagne tabular-nums">{site.phone}</a>.
+                {site.phone ? 'Prefer to talk? Call ' : 'Questions first? Email '}
+                <a
+                  href={site.phone ? site.phoneHref : `mailto:${site.email}`}
+                  className="text-champagne tabular-nums"
+                >
+                  {site.phone ?? site.email}
+                </a>.
               </p>
             </section>
           )

@@ -67,8 +67,8 @@ export default function TermsPage() {
             </h1>
             <p className="text-base text-ivory-muted leading-relaxed">
               The whole of it, in plain English, on one page. If anything here is unclear, ask before
-              you book rather than after &mdash; call{' '}
-              <a href={site.phoneHref} className="text-champagne tabular-nums">{site.phone}</a>.
+              you book rather than after &mdash; email{' '}
+              <a href={`mailto:${site.email}`} className="text-champagne">{site.email}</a>.
             </p>
           </div>
         </div>
@@ -135,9 +135,11 @@ export default function TermsPage() {
             <Section id="no-show" title="No-shows">
               <P>
                 If nobody appears and we cannot reach you on the number you gave, after the free
-                waiting time above the chauffeur is released and the booking is charged in full. Call
-                us from the kerb instead &mdash; a chauffeur who knows you are ten minutes away will
-                wait, and a booking we can rescue is cheaper for everyone than one we cannot.
+                waiting time above the chauffeur is released and the booking is charged in full.
+                Your chauffeur&rsquo;s direct number is on your booking confirmation: message them
+                as soon as you know you are running late. A chauffeur who knows you are ten minutes
+                away will wait, and a booking we can rescue is cheaper for everyone than one we
+                cannot.
               </P>
             </Section>
 

@@ -124,8 +124,11 @@ export default function HomePage() {
             </p>
             <div className="bg-pearl-card border border-pearl-border rounded-xl p-5 mt-2 flex flex-col gap-3">
               <p className="text-sm font-semibold text-charcoal">Still have a question?</p>
-              <a href={site.phoneHref} className="bg-obsidian text-ivory text-center font-semibold text-sm py-2.5 px-4 rounded-lg tabular-nums hover:bg-obsidian-card transition-colors">
-                Call {site.phone}
+              <a
+                href={site.phone ? site.phoneHref : `mailto:${site.email}`}
+                className="bg-obsidian text-ivory text-center font-semibold text-sm py-2.5 px-4 rounded-lg hover:bg-obsidian-card transition-colors"
+              >
+                {site.phone ? `Call ${site.phone}` : 'Email us'}
               </a>
             </div>
           </div>

@@ -36,12 +36,14 @@ export default function Footer() {
 
           <div className="flex flex-col gap-2 text-xs text-ivory-muted">
             <span className="font-bold uppercase tracking-wider text-ivory mb-1">Reservations</span>
-            <a
-              href={site.phoneHref}
-              className="text-ivory font-semibold tabular-nums hover:text-champagne"
-            >
-              {site.phone}
-            </a>
+            {site.phone && (
+              <a
+                href={site.phoneHref}
+                className="text-ivory font-semibold tabular-nums hover:text-champagne"
+              >
+                {site.phone}
+              </a>
+            )}
             <a href={`mailto:${site.email}`} className="hover:text-ivory">
               {site.email}
             </a>

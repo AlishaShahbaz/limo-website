@@ -3,9 +3,10 @@ import Schema from '@/components/Schema';
 import BookingSteps from '@/components/BookingSteps';
 import TripStep from '@/components/booking/TripStep';
 import { graph, breadcrumbSchema } from '@/lib/schema';
+import { site } from '@/lib/site';
 
 export const metadata = {
-  title: 'Book a Chauffeur Car | Flat Rate First | Aurelia Limo',
+  title: `Book a Chauffeur Car | Flat Rate First | ${site.name}`,
   description:
     'Choose the trip and see the full price before anything is booked, with tolls, airport fees and gratuity already in it. Sedans, SUVs and Sprinter vans in five US metros.',
   alternates: { canonical: '/booking' },

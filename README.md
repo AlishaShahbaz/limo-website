@@ -1,8 +1,12 @@
 # Limo website
 
-Black car and chauffeur booking site. Built from a Google Stitch design draft
-("Aurelia Chauffeur"), rebuilt on Next.js with the fabricated content stripped
-out.
+Black car and chauffeur booking site, trading as **Bellcourt Limo**. Built
+from a Google Stitch design draft (which carried the placeholder name "Aurelia
+Chauffeur"), rebuilt on Next.js with the fabricated content stripped out.
+
+The trading name lives in one place, `lib/site.js`. Change it there and the
+header mark, every page title, the footer, the schema and the booking funnel
+all follow.
 
 **Status:** pre-launch. Not ready to publish — see *Before launch* below.
 
@@ -124,28 +128,36 @@ same as markup that works.
 
 ## Before launch
 
-The first four are blockers.
+Blockers first.
 
-1. **Replace every rate.** Open `lib/rate-card.js`, get real costs from the
-   operator partner, add the margin, then set `ready: true`. Nothing else needs
-   editing — every price reads from that file, and no price renders while
-   `ready` is false.
+1. **Buy the domain and set the real contact details.** `lib/site.js` still
+   holds `https://example.com`, `(615) 555-0100` (the reserved-for-fiction
+   `555-01xx` range) and `booking@bellcourtlimo.com`, which is a guess at the
+   domain rather than a mailbox that exists. The sitemap, robots.txt and every
+   schema block read the URL from that file.
 
-2. **Replace the images.** Photography still points at
-   `lh3.googleusercontent.com/aida/…`, which are Stitch's generated images on
-   Google's CDN. Those URLs will stop working and their commercial licensing is
-   not established. Shoot or license your own, put them in `public/img/`, and
-   repoint every `<img src>`.
+2. **Give each city page its own content.** The five city pages still share one
+   template with the city name swapped. Google treats swap-the-name pages as
+   scaled content. Each needs its own routes, drive times, events and local
+   detail before the site is pushed in search. Philadelphia and Nashville have
+   researched material to work from; Austin, Tampa and Charlotte do not.
 
-3. **Replace the brand and contact details.** All four live in `lib/site.js`:
-   `name`, `url`, `phone`, `email`. `(615) 555-0100` is in the
-   reserved-for-fiction `555-01xx` range. `https://example.com` must become the
-   real domain — the sitemap, robots.txt and all schema read from it.
+3. **Check the figures on `/terms`.** Waiting times, the three cancellation
+   windows and the no-show rule are in one `POLICY` object at the top of
+   `app/terms/page.js`. They are the common US ground-transport terms and sit
+   close to what competitors publish, but a term the operator has not agreed to
+   is a term that cannot be enforced. The authorization step asks people to
+   accept this page, so it has to be true.
 
-4. **Give each city page its own content.** The five city pages currently share
-   one template with the city name swapped. Google treats swap-the-name pages
-   as scaled content. Each needs its own routes, drive times, events and local
-   detail before the site is pushed in search.
+4. **Connect Stripe when ready.** Two environment variables in Vercel, no code
+   change: `STRIPE_SECRET_KEY` and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`. Until
+   both are set, `/booking/payment` says card payment is not switched on and
+   sends the booking as a request. See `app/api/payment-intent/route.js`.
+
+Done already, for the record: the rate card carries real prices benchmarked
+against three competitors (`lib/rate-card.js`, `ready: true`), and the Stitch
+images on Google's CDN have all been replaced with supplied photography in
+`public/images/`.
 
 5. Confirm the commercial insurance figure in `lib/rate-card.js` against the
    operator's certificate of insurance.

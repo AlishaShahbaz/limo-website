@@ -4,8 +4,8 @@ import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema } from '@/lib/schema';
 
 export const metadata = {
-  title: 'About Aurelia Limo | How Our Chauffeur Service Works',
-  description: 'How Aurelia Limo works: a chauffeur booking service using licensed local operators in five US metros, with flat rates agreed before booking and 24-hr dispatch.',
+  title: 'About Bellcourt Limo | How Our Chauffeur Service Works',
+  description: 'How Bellcourt Limo works: a chauffeur booking service using licensed local operators in five US metros, with flat rates agreed before booking and 24-hr dispatch.',
   alternates: { canonical: '/about' },
 };
 
@@ -20,8 +20,8 @@ export default function AboutPage() {
       <Schema data={graph(breadcrumbSchema(trail))} />
 <Breadcrumb trail={trail} /><section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border"><div className="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
       <span className="text-xs font-semibold uppercase tracking-widest text-champagne">About</span>
-      <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">How Aurelia Limo Works</h1>
-      <p className="text-base text-ivory-muted leading-relaxed">Aurelia Limo is a chauffeur booking service. You book with us; the car and the chauffeur come from a licensed, insured ground transport operator in the city you are travelling in.</p><p className="text-base text-ivory-muted leading-relaxed">That model is worth stating plainly, because a lot of this industry does not. It is how most national chauffeur brands operate, and it is what lets one company quote a flat rate in five metros without pretending to garage vehicles in all of them.</p>
+      <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">How Bellcourt Limo Works</h1>
+      <p className="text-base text-ivory-muted leading-relaxed">Bellcourt Limo is a chauffeur booking service. You book with us; the car and the chauffeur come from a licensed, insured ground transport operator in the city you are travelling in.</p><p className="text-base text-ivory-muted leading-relaxed">That model is worth stating plainly, because a lot of this industry does not. It is how most national chauffeur brands operate, and it is what lets one company quote a flat rate in five metros without pretending to garage vehicles in all of them.</p>
       <div className="flex flex-wrap gap-3 pt-1">
         <Link href="/booking" className="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-6 py-3 rounded-lg transition-colors">Get a flat rate</Link>
         <Link href="/contact" className="border border-obsidian-border hover:border-champagne text-ivory font-semibold text-sm px-6 py-3 rounded-lg transition-colors">Ask a question</Link>

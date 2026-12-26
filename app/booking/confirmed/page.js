@@ -1,7 +1,8 @@
 import ConfirmedStep from '@/components/booking/ConfirmedStep';
+import { site } from '@/lib/site';
 
 export const metadata = {
-  title: 'Booking confirmation | Aurelia Limo',
+  title: `Booking confirmation | ${site.name}`,
   robots: { index: false, follow: false },
 };
 

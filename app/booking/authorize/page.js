@@ -1,10 +1,11 @@
 import BookingSteps from '@/components/BookingSteps';
 import AuthorizeStep from '@/components/booking/AuthorizeStep';
+import { site } from '@/lib/site';
 
 /* A step inside the booking funnel. It is kept out of the index: on its own
    it has nothing to rank for, and an empty draft just bounces back a step. */
 export const metadata = {
-  title: 'Authorize your booking | Aurelia Limo',
+  title: `Authorize your booking | ${site.name}`,
   robots: { index: false, follow: false },
 };
 

@@ -4,8 +4,8 @@ import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema } from '@/lib/schema';
 
 export const metadata = {
-  title: 'Contact Aurelia Limo | 24-Hour Reservations & Dispatch',
-  description: 'Reach Aurelia Limo reservations and dispatch 24 hours a day, by phone or email. What to include so that a chauffeur quote comes back in a single reply.',
+  title: 'Contact Bellcourt Limo | 24-Hour Reservations & Dispatch',
+  description: 'Reach Bellcourt Limo reservations and dispatch 24 hours a day, by phone or email. What to include so that a chauffeur quote comes back in a single reply.',
   alternates: { canonical: '/contact' },
 };
 
@@ -32,7 +32,7 @@ export default function ContactPage() {
       <a href="tel:+16155550100" className="font-display text-3xl font-semibold tabular-nums hover:text-champagne">(615) 555-0100</a>
       <p className="text-xs text-charcoal-muted mt-1">24 hours, every day</p></div>
     <div><p className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">Email</p>
-      <a href="mailto:booking@aurelialimo.com" className="text-base font-medium hover:text-champagne">booking@aurelialimo.com</a>
+      <a href="mailto:booking@bellcourtlimo.com" className="text-base font-medium hover:text-champagne">booking@bellcourtlimo.com</a>
       <p className="text-xs text-charcoal-muted mt-1">Quotes answered within the hour during US business hours</p></div>
     <div><p className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">Service area</p>
       <p className="text-sm text-charcoal-muted leading-relaxed">Philadelphia, Tampa, Nashville, Charlotte and Austin, and the regions around them.</p></div>

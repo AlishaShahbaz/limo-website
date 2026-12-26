@@ -55,7 +55,7 @@ export default function CitiesPage() {
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">Direct Dispatch Line</p>
               <p className="font-display text-2xl font-semibold text-charcoal tabular-nums mt-0.5">+1 (615) 555-0100</p>
-              <p className="text-xs text-charcoal-muted">booking@aurelialimo.com</p>
+              <p className="text-xs text-charcoal-muted">booking@bellcourtlimo.com</p>
             </div>
             <a href="tel:+16155550100" className="bg-obsidian text-ivory font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-xl hover:bg-obsidian-card transition-colors">
               Call Dispatch

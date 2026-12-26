@@ -20,20 +20,28 @@ import Img from '@/components/Img';
    picture: add the file as public/images/fleet-<key>.webp and list the key in
    HAS_PHOTO. */
 
-const HAS_PHOTO = new Set(['sedan', 'suv', 'sprinter', 'limo']);
+const HAS_PHOTO = new Set([
+  'sedan', 'suv', 'sprinter', 'stretch9', 'stretch16', 'minicoach', 'motorcoach',
+]);
 
 const BLURB = {
-  sedan: 'Rear seating for three with luggage room to match, and the quietest ride of the four. The default for airport runs and evening travel.',
+  sedan: 'Rear seating for three with luggage room to match, and the quietest ride in the fleet. The default for airport runs and evening travel.',
   suv: 'Higher seating and a larger boot. Suits families, winter weather and anyone travelling with more than cabin bags.',
   sprinter: 'A cabin you can hold a conversation in, with standing room and space for a group and its luggage in one vehicle rather than three.',
-  limo: 'For occasions where the arrival is part of the event. Seats a wedding party or a group travelling together to one venue.',
+  stretch9: 'The classic stretch, for occasions where the arrival is part of the event. Hourly booking, five hours minimum.',
+  stretch16: 'The same idea with room for a whole wedding party or a full table of guests. Hourly booking, five hours minimum.',
+  minicoach: 'Coach seating with a luggage bay, for a conference shuttle or a wedding bringing guests in from one hotel.',
+  motorcoach: 'Long-distance seating with a luggage hold and an onboard washroom, for a group moving between cities in one go.',
 };
 
 const PHOTO = {
-  sedan:    '/images/fleet-premium-sedan.webp',
-  suv:      '/images/fleet-premium-suv.webp',
-  sprinter: '/images/fleet-executive-sprinter.webp',
-  limo:     '/images/fleet-stretch-limousine.webp',
+  sedan:      '/images/fleet-premium-sedan.webp',
+  suv:        '/images/fleet-premium-suv.webp',
+  sprinter:   '/images/fleet-executive-sprinter.webp',
+  stretch9:   '/images/fleet-stretch-limo-9.webp',
+  stretch16:  '/images/fleet-stretch-limo-16.webp',
+  minicoach:  '/images/fleet-mini-coach.webp',
+  motorcoach: '/images/fleet-motor-coach.webp',
 };
 
 export default function FleetExplorer() {
@@ -104,7 +112,13 @@ export default function FleetExplorer() {
           <div className="flex flex-wrap gap-x-6 gap-y-2 mt-5 pt-5 border-t border-pearl-border text-xs text-charcoal-muted">
             <span>Up to {v.pax} passengers</span>
             <span>{v.bags} bags</span>
-            <span>One flat rate, agreed first</span>
+            <span>
+              {v.quoteOnly
+                ? 'Quoted by hand, usually the same day'
+                : v.minHours && !v.minimum
+                  ? `Hourly booking, ${v.minHours} hours minimum`
+                  : 'One flat rate, agreed first'}
+            </span>
           </div>
         </div>
       </div>

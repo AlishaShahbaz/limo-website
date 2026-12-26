@@ -34,7 +34,7 @@ export default function DetailsStep() {
     if (!draft.name.trim()) return setErr('Please give the passenger’s name.');
     if (!draft.contact.trim()) return setErr('Please give a phone number or email so we can send the rate.');
     setErr('');
-    router.push('/booking/review');
+    router.push('/booking/authorize');
   }
 
   const field = 'w-full bg-obsidian-card border border-obsidian-border focus:border-champagne focus:outline-none rounded-lg px-4 py-3 text-sm text-ivory placeholder:text-ivory-muted/60 transition-colors';

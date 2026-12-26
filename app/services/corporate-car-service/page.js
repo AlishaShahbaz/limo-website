@@ -274,7 +274,7 @@ export default function ServicesCorporateCarServicePage() {
                   The formal option for weddings and milestone events, where the car is part of the occasion.
                 </p>
               </div>
-              <span className="text-xs font-bold text-champagne tabular-nums pt-3 border-t border-obsidian-border">From <Rate vehicle="limo" field="perHour" /> / hr · Wedding Packages</span>
+              <span className="text-xs font-bold text-champagne tabular-nums pt-3 border-t border-obsidian-border">From <Rate vehicle="stretch9" field="perHour" /> / hr · Wedding Packages</span>
             </article>
 
             <article className="fleet-pkg-card cursor-pointer bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col justify-between gap-4">

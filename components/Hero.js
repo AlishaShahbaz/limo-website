@@ -24,7 +24,7 @@ const inputCls =
 
 function Cell({ id, label, children }) {
   return (
-    <div className="min-h-[62px] bg-[#171b23] px-3.5 py-3 focus-within:outline focus-within:outline-1 focus-within:outline-accent/70">
+    <div className="min-h-[62px] bg-[#171b23] px-3.5 py-3 focus-within:outline focus-within:outline-1 focus-within:outline-champagne/70">
       <label htmlFor={id} className="block mb-1.5 text-[8px] font-bold uppercase tracking-[0.14em] text-[#7f868f]">
         {label}
       </label>
@@ -116,7 +116,7 @@ export default function Hero() {
                 aria-selected={tab === t}
                 onClick={() => setTab(t)}
                 className={`h-7 px-4 text-[9px] font-bold uppercase tracking-[0.12em] transition-colors ${
-                  tab === t ? 'bg-accent text-white' : 'bg-[#171b23] text-ivory-muted hover:text-ivory'
+                  tab === t ? 'bg-champagne text-obsidian font-bold' : 'bg-[#171b23] text-ivory-muted hover:text-ivory'
                 }`}
               >
                 {t}
@@ -154,7 +154,7 @@ export default function Hero() {
 
             <button
               type="submit"
-              className="flex items-center justify-center gap-1.5 min-h-[52px] lg:min-h-0 bg-accent text-white text-[9px] font-bold uppercase tracking-[0.12em] hover:brightness-110 transition sm:col-span-2 lg:col-span-1"
+              className="flex items-center justify-center gap-1.5 min-h-[52px] lg:min-h-0 bg-champagne hover:bg-champagne-hover text-obsidian text-[9px] font-bold uppercase tracking-[0.12em] transition-colors sm:col-span-2 lg:col-span-1"
             >
               See prices <span aria-hidden="true">&rarr;</span>
             </button>

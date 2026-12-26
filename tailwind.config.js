@@ -29,7 +29,11 @@ module.exports = {
         charcoal: '#1A1C21',
         'charcoal-muted': '#616366',
         'emerald-status': '#10B981',
-        accent: '#1D7BBB',              /* design: --blue, booking widget */
+        /* The supplied design used a blue here for the booking dock. It was
+           the only blue on the site and it fought the champagne everywhere
+           else, so the dock now uses champagne like every other call to
+           action. The token stays for anything that needs a cool accent. */
+        accent: '#1D7BBB',
       },
       fontFamily: {
         display: ['var(--font-display)', 'serif'],

@@ -2,13 +2,14 @@ import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import Rate from '@/components/Rate';
+import Img from '@/components/Img';
 import { graph, breadcrumbSchema, faqSchema } from '@/lib/schema';
 import { rateCard } from '@/lib/rate-card';
 
 export const metadata = {
-  title: 'Our Fleet | Sedans, SUVs and Sprinter Vans',
+  title: 'Our Fleet | Sedans, SUVs, Limousines and Coaches',
   description:
-    'Vehicle classes, how many passengers each seats and how much luggage actually fits. Choose by group size and checked bags, not by the badge on the bonnet.',
+    'Seven vehicle classes, from a three-seat sedan to a 55-seat coach: what each one seats, how much luggage really fits, and which to pick for your group.',
   alternates: { canonical: '/fleet' },
 };
 
@@ -44,13 +45,45 @@ const CLASSES = [
     watch: 'Height clearance matters. Some city-centre hotel entrances and car parks will not take a Sprinter — tell us the address and we will check.',
   },
   {
-    key: 'limo',
+    key: 'stretch9',
     blurb:
       'The formal choice, for occasions where the vehicle is part of the event rather than a way of getting to it.',
     good: ['Weddings and formal events', 'Milestone celebrations', 'Groups who want to travel together in one car'],
     watch: 'Seating is high but luggage space is not. A stretch seats more people than an SUV and carries less baggage than one.',
   },
+  {
+    key: 'stretch16',
+    blurb:
+      'The same car built longer, on an SUV chassis. It takes a full wedding party or a table of guests in one vehicle instead of two.',
+    good: ['Wedding parties travelling together', 'Birthdays and anniversaries', 'Nights out for a large group'],
+    watch: 'Length is the catch, not seats. Narrow streets, multi-storey car parks and some hotel forecourts cannot take one — give us the address and we will check it before you book.',
+  },
+  {
+    key: 'minicoach',
+    blurb:
+      'Coach seating with a proper luggage bay underneath. The sensible answer once a group outgrows a Sprinter but does not need a full coach.',
+    good: ['Conference and hotel shuttles', 'Wedding guest transport', 'Corporate groups of twenty to forty'],
+    watch: 'Priced by hand rather than from a rate card, because the day, the hours and the depot distance move the number more than the mileage does.',
+  },
+  {
+    key: 'motorcoach',
+    blurb:
+      'Full-size coach with a luggage hold and an onboard washroom, for a group covering real distance in one run.',
+    good: ['City-to-city group travel', 'Multi-day tours and events', 'Large conference movements'],
+    watch: 'Also quoted by hand. Long days may need a second driver by law, which changes the price, so tell us the full schedule rather than just the pickup.',
+  },
 ];
+
+/* One photograph per class, shown on the detail cards below. */
+const PHOTO = {
+  sedan:      '/images/fleet-premium-sedan.webp',
+  suv:        '/images/fleet-premium-suv.webp',
+  sprinter:   '/images/fleet-executive-sprinter.webp',
+  stretch9:   '/images/fleet-stretch-limo-9.webp',
+  stretch16:  '/images/fleet-stretch-limo-16.webp',
+  minicoach:  '/images/fleet-mini-coach.webp',
+  motorcoach: '/images/fleet-motor-coach.webp',
+};
 
 const faqs = [
   {
@@ -166,8 +199,10 @@ export default function FleetPage() {
               return (
                 <div
                   key={c.key}
-                  className="bg-obsidian-elevated border border-obsidian-border rounded-2xl p-7 flex flex-col gap-4"
+                  className="bg-obsidian-elevated border border-obsidian-border rounded-2xl overflow-hidden flex flex-col"
                 >
+                  <Img src={PHOTO[c.key]} alt={`${v.name}, exterior`} ratio="aspect-[16/7]" />
+                  <div className="p-7 flex flex-col gap-4">
                   <div className="flex items-baseline justify-between gap-4">
                     <h3 className="font-display text-2xl font-semibold text-ivory">{v.name}</h3>
                     <span className="text-xs text-ivory-muted tabular-nums shrink-0">
@@ -187,6 +222,7 @@ export default function FleetPage() {
                     <strong className="text-ivory font-semibold">Worth knowing:</strong>{' '}
                     {c.watch}
                   </p>
+                  </div>
                 </div>
               );
             })}

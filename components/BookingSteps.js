@@ -2,15 +2,18 @@ import Link from 'next/link';
 
 /* The step rail across the top of every booking page.
 
-   There are four steps and the fourth is "Confirm", not "Payment". No card
-   is taken anywhere on this site, so a step called Payment would promise
-   something that does not exist. */
+   Five steps. Step 5 is called Payment because a payment page now exists:
+   it mounts Stripe's own card field the moment a Stripe key is set, and
+   until then it says plainly that card payment is not switched on and
+   sends the booking as a request instead. What it never does is show a
+   card form that does nothing. */
 
 const STEPS = [
-  { n: 1, label: 'Trip',    href: '/booking' },
-  { n: 2, label: 'Vehicle', href: '/booking/vehicles' },
-  { n: 3, label: 'Details', href: '/booking/details' },
-  { n: 4, label: 'Confirm', href: '/booking/review' },
+  { n: 1, label: 'Trip',          href: '/booking' },
+  { n: 2, label: 'Vehicle',       href: '/booking/vehicles' },
+  { n: 3, label: 'Details',       href: '/booking/details' },
+  { n: 4, label: 'Authorization', href: '/booking/authorize' },
+  { n: 5, label: 'Payment',       href: '/booking/payment' },
 ];
 
 export default function BookingSteps({ current }) {
@@ -48,7 +51,7 @@ export default function BookingSteps({ current }) {
               ) : (
                 <span aria-current={here ? 'step' : undefined}>{inner}</span>
               )}
-              {s.n < 4 && <span aria-hidden="true" className="mx-0.5 sm:mx-1 text-ivory-muted/50">·</span>}
+              {s.n < STEPS.length && <span aria-hidden="true" className="mx-0.5 sm:mx-1 text-ivory-muted/50">·</span>}
             </li>
           );
         })}

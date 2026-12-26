@@ -21,6 +21,7 @@ export default function sitemap() {
     { path: '/contact', priority: 0.6, changeFrequency: 'yearly' },
     { path: '/blog', priority: 0.6, changeFrequency: 'weekly' },
     { path: '/blog/what-is-black-car-service', priority: 0.6, changeFrequency: 'yearly' },
+    { path: '/terms', priority: 0.3, changeFrequency: 'yearly' },
   ];
 
   const cityRoutes = cities.flatMap((c) => {

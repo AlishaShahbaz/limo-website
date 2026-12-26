@@ -11,10 +11,13 @@ import Img from '@/components/Img';
 import Icon from '@/components/Icon';
 
 const PHOTO = {
-  sedan: '/images/fleet-premium-sedan.webp',
-  suv: '/images/fleet-premium-suv.webp',
-  sprinter: '/images/fleet-executive-sprinter.webp',
-  limo: '/images/fleet-stretch-limousine.webp',
+  sedan:      '/images/fleet-premium-sedan.webp',
+  suv:        '/images/fleet-premium-suv.webp',
+  sprinter:   '/images/fleet-executive-sprinter.webp',
+  stretch9:   '/images/fleet-stretch-limo-9.webp',
+  stretch16:  '/images/fleet-stretch-limo-16.webp',
+  minicoach:  '/images/fleet-mini-coach.webp',
+  motorcoach: '/images/fleet-motor-coach.webp',
 };
 
 /* Step 2: the vehicle, and what the trip costs in each one.
@@ -60,7 +63,8 @@ export default function VehicleStep() {
       <div className="lg:col-span-7 space-y-4">
         {quotes.map((q) => {
           const chosen = draft.vehicle === q.vehicle;
-          const off = q.unavailable;
+          const off = Boolean(q.unavailable);
+          const onRequest = Boolean(q.quoteOnly);
           return (
             <button
               key={q.vehicle}
@@ -89,10 +93,23 @@ export default function VehicleStep() {
                         Hourly booking only, {q.minHours} hours minimum. Switch to “By the hour” on the trip step.
                       </p>
                     )}
+                    {onRequest && (
+                      <p className="text-xs text-champagne mt-2">
+                        Coach hire is quoted by hand. Choose it and send your trip over; we come back with a
+                        firm price, usually the same day.
+                      </p>
+                    )}
                   </div>
                   <div className="text-right shrink-0">
                     {off ? (
                       <span className="text-sm text-ivory-muted">—</span>
+                    ) : onRequest ? (
+                      <>
+                        <span className="font-display text-xl text-champagne block">On request</span>
+                        <span className="text-[11px] uppercase tracking-widest text-ivory-muted">
+                          {chosen ? 'Selected' : 'No card taken'}
+                        </span>
+                      </>
                     ) : (
                       <>
                         <span className="font-display text-2xl text-champagne tabular-nums block">

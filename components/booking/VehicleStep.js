@@ -81,7 +81,18 @@ export default function VehicleStep() {
               }`}
             >
               <div className="flex flex-col sm:flex-row">
-                <Img src={PHOTO[q.vehicle]} alt={`${q.name}, exterior`} ratio="aspect-[16/7] sm:aspect-auto" className="sm:w-56 sm:shrink-0" />
+                {/* The box is 16:7 at every width, which is exactly the
+                    shape of the photographs, so nothing is ever cropped.
+                    It used to go aspect-auto and 14rem wide from sm up,
+                    which let the flex row stretch it to the card's height
+                    and object-cover then sliced the sides off - a coach or
+                    a stretch limousine lost most of its length. */}
+                <Img
+                  src={PHOTO[q.vehicle]}
+                  alt={`${q.name}, exterior`}
+                  ratio="aspect-[16/7]"
+                  className="sm:w-[19rem] sm:shrink-0 sm:self-center"
+                />
                 <div className="p-5 flex-1 flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <h2 className="font-display text-xl text-ivory">{q.name ?? rateCard.vehicles[q.vehicle].name}</h2>

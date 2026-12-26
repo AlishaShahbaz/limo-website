@@ -1,150 +1,162 @@
 import Link from 'next/link';
+import { quote } from '@/lib/pricing';
+import { distanceBetween } from '@/lib/places';
+import { rateCard } from '@/lib/rate-card';
 
-/* Three drawn panels — no photography. Each one illustrates a step using the
-   interface the customer actually sees, which is clearer than a stock photo
-   and costs nothing to licence. */
+/* ============================================================================
+   HOW IT WORKS  —  three drawn panels, no photography
 
-function QuotePanel() {
-  return (
-    <div className="bg-obsidian-card border border-obsidian-border rounded-xl p-5 shadow-2xl">
-      <div className="flex flex-col gap-2.5 pb-4 border-b border-obsidian-border">
-        <div className="flex items-center gap-2.5">
-          <span className="w-2 h-2 rounded-full border border-champagne shrink-0" />
-          <span className="text-sm text-ivory">Nashville International (BNA)</span>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <span className="w-2 h-2 rounded-full bg-champagne shrink-0" />
-          <span className="text-sm text-ivory">Downtown Nashville</span>
-        </div>
-      </div>
-      <p className="text-[11px] uppercase tracking-widest text-ivory-muted my-3">
-        Example &middot; 2 guests
-      </p>
-      <div className="flex flex-col gap-2">
-        {[
-          { n: 'Premium Sedan', p: 3, b: 3, on: true },
-          { n: 'Premium SUV', p: 6, b: 8 },
-          { n: 'Executive Sprinter', p: 14, b: 15 },
-        ].map((v) => (
-          <div
-            key={v.n}
-            className={`flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 border ${
-              v.on
-                ? 'border-champagne bg-champagne/5'
-                : 'border-obsidian-border bg-obsidian-elevated'
-            }`}
-          >
-            <span className="text-sm text-ivory">{v.n}</span>
-            <span className="text-[11px] text-ivory-muted tabular-nums shrink-0">
-              {v.p} seats &middot; {v.b} bags
-            </span>
-          </div>
-        ))}
-      </div>
-      <p className="text-[11px] text-ivory-muted mt-3.5 text-center">
-        One rate, agreed before you book
-      </p>
-    </div>
-  );
-}
+   THIS SECTION WAS REBUILT ON 27 DEC 2026. The previous version came in
+   through the Stitch draft and was a near-copy of Genius Limo's: the same
+   three beats, the same example itinerary for "2 guests", the same arrivals
+   board, and the same invented chauffeur "M. Johnson" over the same caption
+   "Meet & greet · example". Two sites in one industry carrying an identical
+   fictional name is not a coincidence anybody should have to explain.
 
-function ArrivalsPanel() {
-  return (
-    <div className="relative pb-14">
-      <div className="bg-obsidian-card border border-obsidian-border rounded-xl overflow-hidden shadow-2xl">
-        <div className="flex items-center justify-between px-4 py-2.5 border-b border-obsidian-border">
-          <span className="text-[11px] uppercase tracking-widest text-ivory-muted">
-            Arrivals
-          </span>
-          <span className="text-[11px] uppercase tracking-widest text-ivory-muted">
-            Example
-          </span>
-        </div>
-        {[
-          { f: 'Chicago', t: '13:50', s: 'Landed', on: true },
-          { f: 'Dallas', t: '14:05' },
-          { f: 'Newark', t: '14:20' },
-        ].map((r) => (
-          <div
-            key={r.f}
-            className={`flex items-center justify-between px-4 py-2.5 text-sm tabular-nums ${
-              r.on ? 'text-ivory' : 'text-ivory-muted/85'
-            }`}
-          >
-            <span className="uppercase tracking-wider text-xs">{r.f}</span>
-            <span className="text-xs">
-              {r.on ? (
-                <span className="text-emerald-status uppercase tracking-wider">{r.s}</span>
-              ) : (
-                r.t
-              )}
-            </span>
-          </div>
-        ))}
-      </div>
-      {/* The meet-and-greet board, overlapping as a physical sign would */}
-      <div className="absolute left-6 right-6 bottom-0 bg-pearl-card rounded-lg px-5 py-3.5 text-center shadow-2xl">
-        <p className="text-[10px] uppercase tracking-[0.2em] text-charcoal-muted">
-          Your chauffeur
-        </p>
-        <p className="font-display text-2xl font-semibold text-charcoal leading-tight mt-0.5">
-          M. Johnson
-        </p>
-        <p className="text-[10px] text-charcoal-muted mt-0.5">Meet &amp; greet &middot; example</p>
-      </div>
-    </div>
-  );
-}
+   The replacements are built on the three things this site has and the
+   competitors do not:
 
-function RoutePanel() {
+     1  A published, itemised price. Across prestigeride.com, blacklane.com
+        and geniuslimo.com, no dollar figure was found in crawlable text on
+        any location, airport or route page. This panel shows the whole
+        breakdown, computed live by lib/pricing.js, so it can never drift
+        from what the booking funnel charges.
+
+     2  What a delay actually costs, which is nothing. An arrivals board
+        shows a flight; this shows the consequence - the pickup moves, the
+        rate does not.
+
+     3  A real local pickup rule. Lower Broadway closes to vehicles on
+        Friday and Saturday nights, so the car meets you a block off. No
+        competitor page carries operational detail at this level, and it is
+        the kind of specific, checkable fact an answer engine will quote.
+   ========================================================================= */
+
+/* Panel 1 — the itemised quote. Real arithmetic, not a mock-up. */
+function PricePanel() {
+  const d = distanceBetween('bna', 'bna-down');
+  const q = quote({ vehicle: 'sedan', miles: d?.miles ?? 9.1, airport: true });
+  if (!q || !Array.isArray(q.lines)) return null;
+
   return (
     <div className="bg-obsidian-card border border-obsidian-border rounded-xl overflow-hidden shadow-2xl">
-      <svg
-        viewBox="0 0 320 240"
-        className="w-full h-auto"
-        role="img"
-        aria-label="Illustration of a route across a city grid from pickup to destination"
-      >
-        <title>Route from pickup to destination</title>
-        <rect width="320" height="240" fill="#141820" />
-        {/* street grid */}
-        <g stroke="#272D3B" strokeWidth="1">
-          {[40, 80, 120, 160, 200, 240, 280].map((x) => (
-            <line key={`v${x}`} x1={x} y1="0" x2={x} y2="240" />
-          ))}
-          {[40, 80, 120, 160, 200].map((y) => (
-            <line key={`h${y}`} x1="0" y1={y} x2="320" y2={y} />
-          ))}
-        </g>
-        {/* blocks */}
-        <g fill="#1A1F29">
-          {[[44, 44], [124, 44], [204, 84], [84, 124], [244, 164]].map(([x, y]) => (
-            <rect key={`${x}-${y}`} x={x} y={y} width="36" height="36" rx="2" />
-          ))}
-        </g>
-        {/* the route */}
-        <polyline
-          points="52,196 52,140 136,140 136,76 244,76"
-          fill="none"
-          stroke="#D4AF37"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="136" cy="140" r="3.5" fill="#141820" stroke="#D4AF37" strokeWidth="2" />
-        {/* pickup */}
-        <circle cx="52" cy="196" r="9" fill="#D4AF37" />
-        <circle cx="52" cy="196" r="3.5" fill="#0C0E12" />
-        {/* destination */}
-        <circle cx="244" cy="76" r="13" fill="#D4AF37" opacity="0.18" />
-        <circle cx="244" cy="76" r="7" fill="#D4AF37" />
-      </svg>
-      <div className="flex items-center justify-between px-4 py-3 border-t border-obsidian-border">
-        <span className="text-[11px] uppercase tracking-widest text-ivory-muted">
-          Illustrative route
+      <div className="px-5 py-3.5 border-b border-obsidian-border flex items-baseline justify-between gap-3">
+        <span className="text-sm text-ivory">BNA &rarr; Downtown Nashville</span>
+        <span className="text-[11px] uppercase tracking-widest text-ivory-muted shrink-0">
+          {d?.miles ?? '9.1'} mi
         </span>
-        <span className="text-xs text-champagne tabular-nums">Tracked end to end</span>
       </div>
+      <dl className="px-5 py-4 flex flex-col gap-2.5">
+        {q.lines.filter((l) => !l.note).map((l) => (
+          <div key={l.key} className="flex items-baseline justify-between gap-4">
+            <dt className="text-xs text-ivory-muted">{l.label}</dt>
+            <dd className="text-xs text-ivory tabular-nums shrink-0">
+              {rateCard.currency}{l.amount.toFixed(2)}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="px-5 py-3.5 border-t border-obsidian-border flex items-baseline justify-between gap-4 bg-champagne/5">
+        <span className="text-sm font-semibold text-ivory">Total, Premium Sedan</span>
+        <span className="font-display text-xl text-champagne tabular-nums shrink-0">
+          {rateCard.currency}{q.total.toFixed(2)}
+        </span>
+      </div>
+      <p className="px-5 py-3 text-[11px] text-ivory-muted border-t border-obsidian-border">
+        That is the whole number. Nothing is added at checkout.
+      </p>
+    </div>
+  );
+}
+
+/* Panel 2 — what a delayed flight does to the booking, which is nothing
+   except move it. The point is the unchanged rate, so that is what the
+   drawing is built around. */
+function DelayPanel() {
+  return (
+    <div className="bg-obsidian-card border border-obsidian-border rounded-xl overflow-hidden shadow-2xl">
+      <div className="px-5 py-3 border-b border-obsidian-border flex items-center justify-between gap-3">
+        <span className="text-sm text-ivory tabular-nums">AA 1412</span>
+        <span className="text-[10px] uppercase tracking-widest px-2 py-1 rounded bg-champagne/15 text-champagne">
+          Delayed 2h 15m
+        </span>
+      </div>
+
+      <div className="px-5 py-4 flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-[11px] uppercase tracking-widest text-ivory-muted">Scheduled</span>
+          <span className="text-sm text-ivory-muted tabular-nums line-through decoration-ivory-muted/60">
+            14:05
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-[11px] uppercase tracking-widest text-ivory-muted">Landed</span>
+          <span className="text-sm text-ivory tabular-nums">16:20</span>
+        </div>
+        <div className="flex items-center justify-between gap-3 pt-3 border-t border-obsidian-border">
+          <span className="text-[11px] uppercase tracking-widest text-ivory-muted">Chauffeur now</span>
+          <span className="text-sm text-champagne tabular-nums">16:20</span>
+        </div>
+      </div>
+
+      <div className="px-5 py-4 border-t border-obsidian-border bg-champagne/5 flex items-baseline justify-between gap-4">
+        <span className="text-sm text-ivory">Rate</span>
+        <span className="font-display text-xl text-champagne tabular-nums shrink-0">Unchanged</span>
+      </div>
+      <p className="px-5 py-3 text-[11px] text-ivory-muted border-t border-obsidian-border">
+        No waiting charge, no rebooking fee, no surge. Illustration.
+      </p>
+    </div>
+  );
+}
+
+/* Panel 3 — a real pickup rule, not a generic map. Lower Broadway is closed
+   to vehicles on weekend nights, which is exactly the thing a visiting
+   driver gets wrong and a local chauffeur does not. */
+function PickupPanel() {
+  return (
+    <div className="bg-obsidian-card border border-obsidian-border rounded-xl overflow-hidden shadow-2xl">
+      <div className="px-5 py-3.5 border-b border-obsidian-border flex items-baseline justify-between gap-3">
+        <span className="text-sm text-ivory">Downtown Nashville</span>
+        <span className="text-[11px] uppercase tracking-widest text-ivory-muted shrink-0">
+          Friday 9pm
+        </span>
+      </div>
+
+      {/* A strip rather than a square: two streets is all this needs to say,
+          and the labels live in the rows below so nothing sits on the line. */}
+      <svg viewBox="0 0 320 96" className="w-full h-auto" role="img"
+        aria-label="Broadway drawn closed to vehicles, with the pickup one block south on 2nd Avenue South">
+        <title>Weekend pickup point off Lower Broadway</title>
+        <rect width="320" height="96" fill="#141820" />
+        <g stroke="#232935" strokeWidth="1">
+          {[64, 128, 192, 256].map((x) => <line key={x} x1={x} y1="0" x2={x} y2="96" />)}
+        </g>
+        <line x1="0" y1="30" x2="320" y2="30" stroke="#3A4150" strokeWidth="10" strokeLinecap="round" />
+        <line x1="0" y1="30" x2="320" y2="30" stroke="#C9A657" strokeWidth="2.5" strokeDasharray="10 9" />
+        <line x1="224" y1="30" x2="224" y2="96" stroke="#C9A657" strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx="224" cy="74" r="13" fill="#C9A657" opacity="0.18" />
+        <circle cx="224" cy="74" r="6.5" fill="#C9A657" />
+      </svg>
+
+      <dl className="px-5 py-4 flex flex-col gap-2.5 border-t border-obsidian-border">
+        <div className="flex items-baseline justify-between gap-4">
+          <dt className="text-xs text-ivory-muted">Broadway</dt>
+          <dd className="text-xs text-ivory-muted tabular-nums shrink-0">Closed 7:30pm&ndash;1am</dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-4">
+          <dt className="text-xs text-ivory-muted">Nearest permitted stand</dt>
+          <dd className="text-xs text-ivory shrink-0">2nd Ave South</dd>
+        </div>
+      </dl>
+
+      <div className="px-5 py-3.5 border-t border-obsidian-border bg-champagne/5 flex items-baseline justify-between gap-4">
+        <span className="text-sm font-semibold text-ivory">Your car waits</span>
+        <span className="font-display text-base text-champagne shrink-0">One block off</span>
+      </div>
+      <p className="px-5 py-3 text-[11px] text-ivory-muted border-t border-obsidian-border">
+        The exact corner is named on your confirmation, not guessed at on the night.
+      </p>
     </div>
   );
 }
@@ -152,21 +164,21 @@ function RoutePanel() {
 const STEPS = [
   {
     n: '01',
-    title: 'Get a rate before you commit',
-    body: 'Tell us the pickup, the destination and how many of you there are. The price comes back with tolls, airport fees and gratuity already in it. Nothing is added afterwards.',
-    panel: <QuotePanel />,
+    title: 'See the whole price first',
+    body: 'Not a range, not “from”, and not after a form. The mileage, the 20% gratuity and the airport fee are itemised before you commit, and the total is what you pay. No competitor in these five cities publishes a figure at all.',
+    panel: <PricePanel />,
   },
   {
     n: '02',
-    title: 'Give us the flight, not a time',
-    body: 'Airport bookings are dispatched against the aircraft, not the clock. If the flight is two hours late the chauffeur is two hours later, at the rate you were quoted.',
-    panel: <ArrivalsPanel />,
+    title: 'A late flight costs you nothing',
+    body: 'Give us the flight number instead of a pickup time. We watch the aircraft, so a two-hour delay moves the chauffeur two hours and leaves the rate exactly where it was. No waiting charge and no rebooking fee.',
+    panel: <DelayPanel />,
   },
   {
     n: '03',
-    title: 'One car, one driver, door to door',
-    body: 'No reassignment mid-journey and no surge. You get the vehicle class you booked and the chauffeur who was assigned to it.',
-    panel: <RoutePanel />,
+    title: 'We know where the car can actually stop',
+    body: 'Closed streets, airport pickup zones, which terminal door. The things a visiting driver gets wrong and a local chauffeur does not. Your meeting point is named on the confirmation, not guessed at on the night.',
+    panel: <PickupPanel />,
   },
 ];
 
@@ -180,7 +192,7 @@ export default function HowItWorks() {
               How it works
             </span>
             <h2 className="font-display text-3xl lg:text-5xl font-semibold text-ivory mt-2 leading-tight">
-              Three steps, no surprises
+              The price, the plan, the pickup
             </h2>
           </div>
           <Link

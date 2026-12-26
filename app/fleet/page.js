@@ -121,7 +121,7 @@ export default function FleetPage() {
               The fleet
             </span>
             <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">
-              Four classes, chosen by luggage
+              Seven classes, chosen by luggage
             </h1>
             <p className="text-base text-ivory-muted leading-relaxed">
               We book by vehicle class rather than by model. The cars come from licensed,

@@ -16,7 +16,7 @@ export const faqs = [
     a: 'Give us the flight number rather than a pickup time when you book. The chauffeur is then dispatched against the aircraft, so a delay moves the pickup with it. Confirm the wait-time terms when you book, as these differ between operators.',
   },
   {
-    q: 'Can the chauffeur meet me inside at baggage claim?',
+    q: 'Can the chauffeur meet me inside BNA at baggage claim?',
     a: 'Yes, that is the meet-and-greet option, and it is worth asking for at BNA because the pickup point is in a different building from baggage claim. The chauffeur parks, meets you at the carousel with a name board and walks you across to the car.',
   },
   {

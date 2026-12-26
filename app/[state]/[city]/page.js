@@ -119,11 +119,7 @@ export default async function CityPage({ params }) {
               <h2 className="font-display text-3xl lg:text-4xl font-semibold">
                 {c.airport.name} ({c.airport.code})
               </h2>
-              <p className="text-base text-charcoal-muted leading-relaxed">
-                Most {c.cityName} bookings start or end at {c.airport.code}. Give us the flight
-                number rather than a pickup time and the chauffeur is dispatched against the
-                aircraft, so a delay costs you nothing and changes no rate.
-              </p>
+              <p className="text-base text-charcoal-muted leading-relaxed">{c.airportLead}</p>
               <p className="text-base text-charcoal-muted leading-relaxed">
                 <strong className="text-charcoal font-semibold">Where to meet the car:</strong>{' '}
                 {c.airport.pickup}
@@ -141,13 +137,7 @@ export default async function CityPage({ params }) {
             <div className="bg-pearl-card border border-pearl-border rounded-2xl p-7 flex flex-col gap-4">
               <h3 className="font-display text-2xl font-semibold">Booked most often here</h3>
               <ul className="flex flex-col gap-2 text-sm text-charcoal-muted">
-                {[
-                  'Airport transfers, flight-tracked',
-                  'Corporate travel and client collection',
-                  'Hourly charter for multi-stop days',
-                  'Sprinter vans for groups of 8 to 14',
-                  'Weddings and events',
-                ].map((item) => (
+                {c.bookedMost.map((item) => (
                   <li key={item} className="flex gap-2">
                     <span className="text-champagne-ink" aria-hidden="true">&bull;</span>
                     {item}
@@ -167,11 +157,7 @@ export default async function CityPage({ params }) {
               <h2 className="font-display text-3xl lg:text-4xl font-semibold text-ivory">
                 Where we pick up in and around {c.cityName}
               </h2>
-              <p className="text-base text-ivory-muted leading-relaxed">
-                Door to door anywhere in the metro, not only the city line. If your address is
-                outside this list, ask &mdash; the answer is usually yes, with the rate quoted
-                before you book.
-              </p>
+              <p className="text-base text-ivory-muted leading-relaxed">{c.pickupLead}</p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href="/booking"
@@ -197,6 +183,22 @@ export default async function CityPage({ params }) {
                 ))}
               </ul>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Local knowledge. This is the section that earns the page: the roads,
+          closures and event patterns a chauffeur working this city plans
+          around, written per city from researched sources. */}
+      <section className="bg-pearl text-charcoal py-14 lg:py-20 border-b border-pearl-border">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="max-w-3xl flex flex-col gap-5">
+            <h2 className="font-display text-3xl lg:text-4xl font-semibold">{c.localTitle}</h2>
+            {c.local.map((para) => (
+              <p key={para.slice(0, 40)} className="text-base text-charcoal-muted leading-relaxed">
+                {para}
+              </p>
+            ))}
           </div>
         </div>
       </section>

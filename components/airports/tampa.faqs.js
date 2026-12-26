@@ -16,7 +16,7 @@ export const faqs = [
     a: 'TPA has one Main Terminal and four airsides — A, C, E and F — each reached by its own automated people mover from Level 3. You ride back to the Main Terminal before you reach baggage claim, so allow a few minutes more than the aircraft door time when you estimate your own arrival.',
   },
   {
-    q: 'Can the chauffeur meet me inside at baggage claim?',
+    q: 'Can the chauffeur meet me at TPA baggage claim?',
     a: 'Yes. The chauffeur parks, meets you at your carousel with a name board and walks you out. Ask for it at booking so the parking is in the quote.',
   },
   {

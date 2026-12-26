@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { places } from '@/lib/places';
+import { rateCard } from '@/lib/rate-card';
 import { writeDraft } from '@/lib/booking-state';
 import Link from 'next/link';
 
@@ -134,7 +135,7 @@ export default function Hero() {
 
             {hourly ? (
               <Cell id="f-hours" label="Duration">
-                <span className="block text-xs text-ivory">4 hours minimum</span>
+                <span className="block text-xs text-ivory">{rateCard.vehicles.sedan.minHours} hours minimum</span>
               </Cell>
             ) : (
               <Cell id="f-to" label="Drop-off location">

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
-import { graph, breadcrumbSchema, serviceSchema } from '@/lib/schema';
+import { graph, breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
 
 export const metadata = {
   title: 'Wedding Limo Service | Chauffeured Cars for Weddings',
@@ -15,10 +15,37 @@ const trail = [
   { name: 'Wedding Limo Service' },
 ];
 
+const faqs = [
+  {
+    q: 'How far in advance should we book a wedding car?',
+    a: 'Six to nine months for a Saturday in peak season. Wedding vehicles are booked earlier than any other kind of chauffeur work, and the good dates go first.',
+  },
+  {
+    q: 'Can one car do the ceremony and the send-off?',
+    a: 'Often yes, as an hourly booking that covers the whole day. Where the gap is long, two separate bookings usually cost less. We quote both.',
+  },
+  {
+    q: 'What vehicle is easiest to get into in a wedding dress?',
+    a: 'Usually an SUV or a Sprinter rather than a low saloon, because the seat is at hip height and the door opening is taller. Tell us about the dress and we will advise.',
+  },
+  {
+    q: 'Can you move the whole wedding party, not just the couple?',
+    a: 'Yes. Parents, bridesmaids and older guests usually travel in a van or a second vehicle on a slightly earlier schedule.',
+  },
+  {
+    q: 'What if the ceremony runs late?',
+    a: 'The plan carries slack, and the chauffeur holds. On an hourly booking a delay costs nothing beyond the block; on a point-to-point booking we will tell you the wait terms up front.',
+  },
+  {
+    q: 'Do you decorate the car?',
+    a: 'Ribbons and simple dressing, yes, if arranged at booking. Anything attached to the paintwork or the bonnet has to be agreed with the operator first.',
+  },
+];
+
 export default function ServicesWeddingLimoServicePage() {
   return (
     <>
-      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Wedding Limo Service', description: 'Chauffeured wedding cars and limos for the ceremony, photos and send-off. A timed plan built around your schedule, with the rate agreed before you book.', url: '/services/wedding-limo-service' }))} />
+      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Wedding Limo Service', description: 'Chauffeured wedding cars and limos for the ceremony, photos and send-off. A timed plan built around your schedule, with the rate agreed before you book.', url: '/services/wedding-limo-service' }), faqSchema(faqs))} />
 <Breadcrumb trail={trail} /><section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border"><div className="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
       <span className="text-xs font-semibold uppercase tracking-widest text-champagne">Weddings</span>
       <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Wedding Limo & Chauffeur Service</h1>

@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
-import { graph, breadcrumbSchema } from '@/lib/schema';
+import { graph, breadcrumbSchema, faqSchema, blogPostingSchema } from '@/lib/schema';
+import { site } from '@/lib/site';
+import Updated from '@/components/Updated';
 
 export const metadata = {
   title: 'What Is Black Car Service? Plain-English Rider Guide',
@@ -9,19 +11,57 @@ export const metadata = {
   alternates: { canonical: '/blog/what-is-black-car-service' },
 };
 
+/* Written on this date and not edited since. Both are passed to the schema
+   and shown on the page, so the markup and the byline cannot disagree, and
+   neither can drift from the truth by being generated at build time. */
+const PUBLISHED = '2026-12-20';
+const MODIFIED = '2026-12-27';
+
 const trail = [
   { name: 'Home', href: '/' },
   { name: 'Blog', href: '/blog' },
   { name: 'What Is Black Car Service?' },
 ];
 
+const faqs = [
+  {
+    q: 'Is black car service the same as a limo?',
+    a: 'In most US cities, yes. Both describe a pre-booked chauffeured vehicle. Only a stretch limousine means something materially different.',
+  },
+  {
+    q: 'Is it more expensive than Uber Black?',
+    a: 'Sometimes at a quiet hour, rarely at a busy one. Black car pricing is fixed at booking, so the comparison depends entirely on whether you are travelling when demand pricing is running.',
+  },
+  {
+    q: 'Do I tip the chauffeur?',
+    a: 'In the US, gratuity is often already included in a pre-arranged fare. Check your confirmation before adding more, and ask at booking if it does not say.',
+  },
+  {
+    q: 'Can I book one for right now?',
+    a: 'Usually not. The model depends on a vehicle and chauffeur being assigned in advance. Same-day is often possible; same-minute is what ride apps are for.',
+  },
+];
+
 export default function BlogWhatIsBlackCarServicePage() {
   return (
     <>
-      <Schema data={graph(breadcrumbSchema(trail))} />
+      <Schema data={graph(breadcrumbSchema(trail), faqSchema(faqs), blogPostingSchema({
+        headline: metadata.title,
+        description: metadata.description,
+        url: '/blog/what-is-black-car-service',
+        datePublished: PUBLISHED,
+        dateModified: MODIFIED,
+      }))} />
 <Breadcrumb trail={trail} /><section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border"><div className="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
       <span className="text-xs font-semibold uppercase tracking-widest text-champagne">Guide</span>
       <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">What Is Black Car Service?</h1>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ivory-muted">
+        <span>By the {site.name} team</span>
+        <span aria-hidden="true">·</span>
+        <span>Published <time dateTime={PUBLISHED}>20 December 2026</time></span>
+        <span aria-hidden="true">·</span>
+        <Updated date={MODIFIED} />
+      </div>
       <p className="text-base text-ivory-muted leading-relaxed">Black car service is a pre-booked ride in a professionally driven sedan, SUV or van, arranged in advance at an agreed price. The car is reserved for you, the chauffeur is assigned before you travel, and nothing about the fare changes with demand.</p>
       <div className="flex flex-wrap gap-3 pt-1">
         <Link href="/booking" className="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-6 py-3 rounded-lg transition-colors">Get a flat rate</Link>

@@ -5,6 +5,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
 import Icon from '@/components/Icon';
+import { site } from '@/lib/site';
 
 export const metadata = {
   title: 'Airport Car Service | Flat-Rate Private Transfers 24/7',
@@ -216,8 +217,8 @@ export default function ServicesAirportTransfersPage() {
             <p className="text-sm text-charcoal-muted leading-relaxed">
               Our aviation dispatch desk monitors delays, gate changes, and customs queues 24/7.
             </p>
-            <a href="tel:+16155550100" className="bg-obsidian text-ivory text-center font-semibold text-sm py-3 px-5 rounded-xl tabular-nums hover:bg-obsidian-card transition-colors self-start">
-              Call Aviation Desk · (615) 555-0100
+            <a href={site.phoneHref} className="bg-obsidian text-ivory text-center font-semibold text-sm py-3 px-5 rounded-xl tabular-nums hover:bg-obsidian-card transition-colors self-start">
+              Call Aviation Desk · {site.phone}
             </a>
           </div>
 

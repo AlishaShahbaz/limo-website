@@ -8,12 +8,19 @@ import { rateCard, price } from '@/lib/rate-card';
      <Rate vehicle="suv" field="perHour" />   a vehicle rate
      <Rate extra="meetAndGreet" />            an add-on
      <Rate total={['sedan', 'meetAndGreet']} /> a vehicle base plus add-ons
+     <Rate vehicle="suv" field="minHours" plain />  a count, not money
+
+   `plain` matters: minHours is a number of hours, not a price, and without
+   it the formatter would render a four-hour minimum as "$4". A page that
+   hard-codes the number instead is how the site came to publish a two-hour
+   minimum while the engine billed four.
 */
 export default function Rate({
   vehicle = 'sedan',
   field = 'base',
   extra,
   total,
+  plain = false,
   fallback = 'On quote',
 }) {
   let amount = null;
@@ -31,6 +38,9 @@ export default function Rate({
     amount = v ? v[field] : null;
   }
 
+  if (plain) {
+    return <span className="tabular-nums">{amount ?? fallback}</span>;
+  }
   const shown = price(amount);
   return <span className="tabular-nums">{shown ?? fallback}</span>;
 }

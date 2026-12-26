@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
-import { graph, breadcrumbSchema, serviceSchema } from '@/lib/schema';
+import { graph, breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
 
 export const metadata = {
   title: 'Hourly Car Service | As-Directed Chauffeur Charter',
-  description: 'Keep a car and chauffeur as directed, by the hour. Ideal for multi-stop days, client visits and events. Transparent hourly rates with a 2-hour minimum.',
+  description: 'Keep a car and chauffeur as directed, by the hour. For multi-stop days, client visits and events. Published hourly rates, four-hour minimum, agreed up front.',
   alternates: { canonical: '/services/hourly-charter' },
 };
 
@@ -15,10 +15,37 @@ const trail = [
   { name: 'Hourly Charter' },
 ];
 
+const faqs = [
+  {
+    q: 'What is the minimum booking for hourly car service?',
+    a: 'Four hours for a sedan, SUV or Sprinter; five for either stretch limousine. The minimum covers the chauffeur travelling to the pickup and back afterwards, which is time the car cannot be used for anything else.',
+  },
+  {
+    q: 'Can the chauffeur wait while I am inside?',
+    a: 'Yes. That is the point of hourly hire. The car stays with you, and the chauffeur waits nearby for the whole block.',
+  },
+  {
+    q: 'What happens if I need longer than I booked?',
+    a: 'Tell dispatch as early as you can and the block is extended at the same rate. The only risk in leaving it late is that the chauffeur has another booking behind yours.',
+  },
+  {
+    q: 'Is hourly cheaper than booking several separate trips?',
+    a: 'Usually, once you have three or more stops. Below that, point-to-point is normally cheaper. Ask for both quotes and compare.',
+  },
+  {
+    q: 'Can I change the route during the day?',
+    a: 'Yes. Hourly hire is as-directed, so the itinerary is yours to change while the block runs.',
+  },
+  {
+    q: 'Are tolls and parking extra?',
+    a: 'No, not inside the service area. They are in the quote you agree before booking.',
+  },
+];
+
 export default function ServicesHourlyCharterPage() {
   return (
     <>
-      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Hourly Car Service', description: 'Keep a car and chauffeur as directed, by the hour. Ideal for multi-stop days, client visits and events. Transparent hourly rates with a 2-hour minimum.', url: '/services/hourly-charter' }))} />
+      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Hourly Car Service', description: 'Keep a car and chauffeur as directed, by the hour. For multi-stop days, client visits and events. Published hourly rates, four-hour minimum, agreed up front.', url: '/services/hourly-charter' }), faqSchema(faqs))} />
 <Breadcrumb trail={trail} /><section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border"><div className="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
       <span className="text-xs font-semibold uppercase tracking-widest text-champagne">By the hour</span>
       <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Hourly Car Service & As-Directed Charter</h1>
@@ -43,11 +70,11 @@ export default function ServicesHourlyCharterPage() {
         <h3 className="font-display text-xl font-semibold ">Waiting on a flight</h3>
         <p className="text-sm text-charcoal-muted leading-relaxed">When someone is landing at an uncertain time and you would rather hold the car than rebook.</p></div></div></div></section><section className="bg-obsidian border-b border-obsidian-border py-14 lg:py-20 "><div className="max-w-7xl mx-auto px-6 lg:px-12"><div className="max-w-3xl flex flex-col gap-4">
   <h2 className="font-display text-3xl lg:text-4xl font-semibold text-ivory">How the hours are counted</h2>
-  <p className="text-base text-ivory-muted leading-relaxed">The clock starts at your scheduled pickup time, not when you get in, and runs until the final drop-off. A two-hour minimum applies on most bookings, which is standard across the industry; it covers the chauffeur getting to you and back.</p>
+  <p className="text-base text-ivory-muted leading-relaxed">The clock starts at your scheduled pickup time, not when you get in, and runs until the final drop-off. A four-hour minimum applies to a sedan, SUV or Sprinter, and five hours to either stretch limousine. It covers the chauffeur travelling to you and back, which is time the car cannot be sold to anybody else.</p>
   <p className="text-base text-ivory-muted leading-relaxed">If the day runs long, the extra time is charged in the same increment as the block rather than a penalty rate. Tell dispatch when you know, so the chauffeur is not double-booked behind you.</p>
   <p className="text-base text-ivory-muted leading-relaxed">Fuel, tolls and parking inside the service area are included in the quote. Anything outside it is agreed before the booking is confirmed, never added afterwards.</p></div></div></section><section className="bg-pearl text-charcoal py-14 lg:py-20 "><div className="max-w-7xl mx-auto px-6 lg:px-12"><h2 className="font-display text-3xl lg:text-4xl font-semibold  mb-8" id="faq">Common questions</h2><div className="grid grid-cols-1 lg:grid-cols-2 gap-5"><div className="bg-pearl-card border-pearl-border border rounded-2xl p-6 flex flex-col gap-2">
       <h3 className="font-display text-xl font-semibold ">What is the minimum booking for hourly car service?</h3>
-      <p className="text-sm text-charcoal-muted leading-relaxed">Most bookings carry a two-hour minimum. It covers the chauffeur travelling to the pickup and back afterwards, which is time the car cannot be used for anything else.</p></div><div className="bg-pearl-card border-pearl-border border rounded-2xl p-6 flex flex-col gap-2">
+      <p className="text-sm text-charcoal-muted leading-relaxed">Four hours for a sedan, SUV or Sprinter; five for either stretch limousine. The minimum covers the chauffeur travelling to the pickup and back afterwards, which is time the car cannot be used for anything else.</p></div><div className="bg-pearl-card border-pearl-border border rounded-2xl p-6 flex flex-col gap-2">
       <h3 className="font-display text-xl font-semibold ">Can the chauffeur wait while I am inside?</h3>
       <p className="text-sm text-charcoal-muted leading-relaxed">Yes. That is the point of hourly hire. The car stays with you, and the chauffeur waits nearby for the whole block.</p></div><div className="bg-pearl-card border-pearl-border border rounded-2xl p-6 flex flex-col gap-2">
       <h3 className="font-display text-xl font-semibold ">What happens if I need longer than I booked?</h3>

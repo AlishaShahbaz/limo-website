@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
-import { graph, breadcrumbSchema, serviceSchema } from '@/lib/schema';
+import { graph, breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
 
 export const metadata = {
   title: 'Sprinter Van Service | Group & Executive Transport',
@@ -15,10 +15,37 @@ const trail = [
   { name: 'Sprinter Van Service' },
 ];
 
+const faqs = [
+  {
+    q: 'How many people fit in a Sprinter van?',
+    a: 'Executive configurations usually seat 11 to 14. The exact number depends on the interior, and on how much luggage is travelling with the group.',
+  },
+  {
+    q: "Will fourteen passengers' suitcases fit?",
+    a: 'Not usually. Fourteen seats assumes hand luggage. Give dispatch the number of checked bags as well as the number of passengers and the right vehicle gets assigned.',
+  },
+  {
+    q: 'Is one Sprinter cheaper than two SUVs?',
+    a: 'Usually yes, because you are paying for one chauffeur rather than two. Ask for both quotes and compare them for your route.',
+  },
+  {
+    q: 'Can a Sprinter collect from the airport kerb?',
+    a: 'Yes. Vans use the same commercial pickup zone as sedans and limousines at most US airports.',
+  },
+  {
+    q: 'Do you carry oversized items?',
+    a: 'Tell us what they are when you book. Golf bags, skis and instrument cases all fit, but they change how many passengers the van can take.',
+  },
+  {
+    q: 'Can we make stops along the way?',
+    a: 'Yes, either as a point-to-point booking with named stops or as an hourly charter if the schedule is loose.',
+  },
+];
+
 export default function ServicesSprinterVanServicePage() {
   return (
     <>
-      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Sprinter Van Service', description: 'Sprinter vans for groups of 8 to 14. Executive seating, luggage space and a professional chauffeur for airport runs, roadshows and events, at one flat rate.', url: '/services/sprinter-van-service' }))} />
+      <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Sprinter Van Service', description: 'Sprinter vans for groups of 8 to 14. Executive seating, luggage space and a professional chauffeur for airport runs, roadshows and events, at one flat rate.', url: '/services/sprinter-van-service' }), faqSchema(faqs))} />
 <Breadcrumb trail={trail} /><section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border"><div className="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
       <span className="text-xs font-semibold uppercase tracking-widest text-champagne">Groups of 8 to 14</span>
       <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Sprinter Van Service</h1>

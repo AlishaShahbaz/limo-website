@@ -8,6 +8,7 @@ import { cities } from '@/lib/cities';
 import Schema from '@/components/Schema';
 import { graph, faqSchema } from '@/lib/schema';
 import Icon from '@/components/Icon';
+import { site } from '@/lib/site';
 
 export const metadata = {
   title: 'Bellcourt Limo | Premier Black Car & Chauffeur Service',
@@ -123,8 +124,8 @@ export default function HomePage() {
             </p>
             <div className="bg-pearl-card border border-pearl-border rounded-xl p-5 mt-2 flex flex-col gap-3">
               <p className="text-sm font-semibold text-charcoal">Still have a question?</p>
-              <a href="tel:+16155550100" className="bg-obsidian text-ivory text-center font-semibold text-sm py-2.5 px-4 rounded-lg tabular-nums hover:bg-obsidian-card transition-colors">
-                Call (615) 555-0100
+              <a href={site.phoneHref} className="bg-obsidian text-ivory text-center font-semibold text-sm py-2.5 px-4 rounded-lg tabular-nums hover:bg-obsidian-card transition-colors">
+                Call {site.phone}
               </a>
             </div>
           </div>

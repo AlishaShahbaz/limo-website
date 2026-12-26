@@ -263,7 +263,7 @@ export default function ServicesCorporateCarServicePage() {
                   Room for eight to fourteen people and their luggage in one vehicle, so a group arrives together rather than in three cars.
                 </p>
               </div>
-              <span className="text-xs font-bold text-charcoal tabular-nums pt-3 border-t border-pearl-border">From <Rate vehicle="sprinter" field="perHour" /> / hr · 3 hr min</span>
+              <span className="text-xs font-bold text-charcoal tabular-nums pt-3 border-t border-pearl-border">From <Rate vehicle="sprinter" field="perHour" /> / hr · <Rate vehicle="sprinter" field="minHours" plain /> hr min</span>
             </article>
 
             <article className="fleet-pkg-card cursor-pointer bg-obsidian text-ivory border-2 border-champagne rounded-2xl p-6 flex flex-col justify-between gap-4">
@@ -329,9 +329,6 @@ export default function ServicesCorporateCarServicePage() {
             <button type="submit" id="event-submit-btn" className="w-full bg-champagne hover:bg-champagne-hover text-obsidian font-bold text-sm py-3.5 px-6 rounded-xl transition-colors mt-2 cursor-pointer">
               Submit Event Manifest Request
             </button>
-            <p id="event-sent-msg" hidden={true} className="text-xs text-emerald-status text-center font-medium animate-slide-in">
-              Manifest #EVT-7410 received! Our Events Desk will send a tailored vehicle schedule within 2 hours.
-            </p>
           </QuoteForm>
         </div>
       </section>

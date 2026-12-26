@@ -3,6 +3,7 @@ import CityFinder from '@/components/CityFinder';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema } from '@/lib/schema';
+import { site } from '@/lib/site';
 
 export const metadata = {
   title: 'Cities We Cover | Chauffeur Car Service in 5 US Metros',
@@ -54,10 +55,10 @@ export default function CitiesPage() {
           <div className="bg-pearl-card border border-pearl-border rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">Direct Dispatch Line</p>
-              <p className="font-display text-2xl font-semibold text-charcoal tabular-nums mt-0.5">+1 (615) 555-0100</p>
-              <p className="text-xs text-charcoal-muted">booking@bellcourtlimo.com</p>
+              <p className="font-display text-2xl font-semibold text-charcoal tabular-nums mt-0.5">+1 {site.phone}</p>
+              <p className="text-xs text-charcoal-muted">{site.email}</p>
             </div>
-            <a href="tel:+16155550100" className="bg-obsidian text-ivory font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-xl hover:bg-obsidian-card transition-colors">
+            <a href={site.phoneHref} className="bg-obsidian text-ivory font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-xl hover:bg-obsidian-card transition-colors">
               Call Dispatch
             </a>
           </div>

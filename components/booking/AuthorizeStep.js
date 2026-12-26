@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getPlace } from '@/lib/places';
 import { rateCard } from '@/lib/rate-card';
-import { readDraft, writeDraft, clearDraft } from '@/lib/booking-state';
+import { readDraft, writeDraft, clearDraft, isPriceable } from '@/lib/booking-state';
 import { quoteFor, mailtoFor } from '@/lib/booking-request';
 import { site } from '@/lib/site';
 import TripSummary from '@/components/TripSummary';
@@ -46,6 +46,14 @@ export default function AuthorizeStep() {
   useEffect(() => {
     const d = readDraft();
     if (!d.name || !d.contact) { router.replace('/booking/details'); return; }
+    /* No vehicle, or one that cannot be priced point to point: send them
+       back to choose rather than rendering a total that does not exist.
+       readDraft already blanks a vehicle the rate card has dropped, so
+       this mostly catches a coach, which has no figure by design. */
+    if (!d.vehicle || (!isPriceable(d) && !rateCard.vehicles[d.vehicle]?.quoteOnly)) {
+      router.replace('/booking/vehicles');
+      return;
+    }
     setDraft(d);
   }, [router]);
 
@@ -68,7 +76,7 @@ export default function AuthorizeStep() {
     if (!draft.authSignature) return setErr('Add your signature in the box.');
     if (draft.authLegalName.trim().length < 2) return setErr('Type your full legal name.');
     setErr('');
-    set({ authAt: new Date().toISOString(), authTotal: q.total });
+    set({ authAt: new Date().toISOString(), authTotal: q?.total ?? null });
     router.push('/booking/payment');
   }
 

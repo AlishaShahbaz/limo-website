@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { rateCard } from '@/lib/rate-card';
-import { readDraft, clearDraft, isAuthorized } from '@/lib/booking-state';
+import { readDraft, clearDraft, isAuthorized, isPriceable } from '@/lib/booking-state';
 import { quoteFor, mailtoFor } from '@/lib/booking-request';
 import { site } from '@/lib/site';
 import TripSummary from '@/components/TripSummary';
@@ -65,6 +65,8 @@ export default function PaymentStep() {
   useEffect(() => {
     const d = readDraft();
     if (!d.name || !d.contact) { router.replace('/booking/details'); return; }
+    // Nothing payable here: a coach, or a vehicle that cannot run this trip.
+    if (!isPriceable(d)) { router.replace('/booking/vehicles'); return; }
     if (!isAuthorized(d)) { router.replace('/booking/authorize'); return; }
     setDraft(d);
 

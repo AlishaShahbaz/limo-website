@@ -64,7 +64,23 @@ export default function TripSummary({ draft }) {
         )}
       </dl>
 
-      {q && !q.unavailable && !q.needsDistance && (
+      {/* A coach comes back as { quoteOnly: true } with no lines and no
+          total, so the test is for the lines themselves rather than for
+          the absence of the other two flags. */}
+      {q?.quoteOnly && (
+        <div className="mt-5 pt-5 border-t border-obsidian-border">
+          <div className="flex items-baseline justify-between gap-4">
+            <span className="text-ivory">Price</span>
+            <span className="font-display text-xl text-champagne">On request</span>
+          </div>
+          <p className="text-xs text-ivory-muted leading-relaxed mt-3">
+            Coach hire is quoted by hand. Send the trip over and we come back with a firm
+            price, usually the same day. No card is taken before you have it.
+          </p>
+        </div>
+      )}
+
+      {q && !q.quoteOnly && !q.unavailable && !q.needsDistance && Array.isArray(q.lines) && (
         <div className="mt-5 pt-5 border-t border-obsidian-border">
           <ul className="space-y-2 text-sm">
             {q.lines.filter((l) => !l.note).map((l) => (

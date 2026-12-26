@@ -2,6 +2,7 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Schema from '@/components/Schema';
+import Analytics from '@/components/Analytics';
 import { site } from '@/lib/site';
 import { graph, organizationSchema, webSiteSchema } from '@/lib/schema';
 
@@ -43,6 +44,7 @@ export default function RootLayout({ children }) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

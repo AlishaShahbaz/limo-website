@@ -1,4 +1,5 @@
 import Schema from '@/components/Schema';
+import { notFound } from 'next/navigation';
 import { graph, breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
 import PhiladelphiaAirport from '@/components/airports/Philadelphia';
 import NashvilleAirport from '@/components/airports/Nashville';
@@ -91,6 +92,9 @@ const AIRPORT_PAGES = {
   },
 };
 
+/* Same reason as the city page one level up. */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return Object.values(AIRPORT_PAGES).map(({ state, city }) => ({ state, city }));
 }
@@ -109,7 +113,7 @@ export async function generateMetadata({ params }) {
 export default async function AirportCarServicePage({ params }) {
   const { state, city } = await params;
   const page = AIRPORT_PAGES[`${state}/${city}`];
-  if (!page) return null;
+  if (!page) notFound();
 
   const { Component } = page;
   const trail = [

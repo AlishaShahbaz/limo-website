@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import Breadcrumb from '@/components/Breadcrumb';
 import Faq from '@/components/Faq';
 import Schema from '@/components/Schema';
@@ -12,6 +13,14 @@ import { graph, breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema'
 
 /* One page file for every city. Next builds a static HTML page per entry in
    lib/cities.js at build time, so Google still receives finished HTML. */
+/* Only the cities in lib/cities.js exist. Without this, Next accepts ANY
+   value for [state]/[city] at request time, so /foo/bar and even
+   /images/anything.png were answered with HTTP 200 and a page - a soft 404.
+   Google treats a 200 as "this page exists", so it could have indexed an
+   unlimited number of junk URLs. false makes anything outside
+   generateStaticParams return a real 404. */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return cities.map((c) => ({ state: c.stateSlug, city: c.citySlug }));
 }
@@ -43,7 +52,7 @@ const RELATED = [
 export default async function CityPage({ params }) {
   const { state, city } = await params;
   const c = getCity(state, city);
-  if (!c) return null;
+  if (!c) notFound();
   const calendar = getEvents(state, city);
   const notice = getVenueNotice(state, city);
 

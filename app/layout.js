@@ -17,7 +17,17 @@ export const metadata = {
     default: `${site.name} | Premier Black Car & Chauffeur Service`,
   },
   description: site.description,
-  alternates: { canonical: '/' },
+  /* NO alternates.canonical HERE.
+
+     A canonical set on the layout is inherited by every page that does not
+     set its own - so the five booking funnel steps and the 404, none of
+     which declare one, were all telling Google their canonical was the
+     homepage while ALSO carrying noindex. Google warns against exactly that
+     pairing: a noindex page that canonicalises to another URL can push the
+     noindex onto the target, and the target here was the homepage.
+
+     The homepage sets its own canonical in app/page.js, so nothing is lost.
+     A page with no canonical is safe; a page with the wrong one is not. */
   openGraph: {
     type: 'website',
     siteName: site.name,

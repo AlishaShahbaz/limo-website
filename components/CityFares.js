@@ -1,6 +1,8 @@
 import { distanceBetween, getPlace } from '@/lib/places';
 import { quote } from '@/lib/pricing';
 import { rateCard } from '@/lib/rate-card';
+import Link from 'next/link';
+import { routesForCity } from '@/lib/routes';
 
 /* A real price table for one city: the airport to four places people
    actually go, in the three classes that can be booked point to point.
@@ -20,7 +22,7 @@ import { rateCard } from '@/lib/rate-card';
 
 const CLASSES = ['sedan', 'suv', 'sprinter'];
 
-export default function CityFares({ city, routes, heading }) {
+export default function CityFares({ city, routes, heading, stateSlug, citySlug }) {
   const airport = getPlace(routes.airportId);
   if (!airport) return null;
 
@@ -44,6 +46,8 @@ export default function CityFares({ city, routes, heading }) {
     .filter(Boolean);
 
   if (rows.length === 0) return null;
+
+  const cityRoutes = stateSlug && citySlug ? routesForCity(stateSlug, citySlug) : [];
 
   return (
     <section className="bg-obsidian border-b border-obsidian-border py-14 lg:py-20">
@@ -118,6 +122,27 @@ export default function CityFares({ city, routes, heading }) {
               ))}
           </ul>
         </div>
+
+        {cityRoutes.length > 0 && (
+          <div className="mt-8 pt-8 border-t border-obsidian-border max-w-3xl">
+            <h3 className="font-display text-xl font-semibold text-ivory mb-2">
+              Each of these has its own page
+            </h3>
+            <p className="text-sm text-ivory-muted leading-relaxed mb-4">
+              The road it runs on, how long it really takes, where the car waits at the
+              terminal, and the same fare in every class.
+            </p>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {cityRoutes.map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/routes/${r.slug}`} className="text-sm text-champagne hover:underline">
+                    {r.code} to {r.destination}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <p className="text-xs text-ivory-muted leading-relaxed mt-5 max-w-3xl">
           One-way, up to the seat and luggage limit of each class. A meet-and-greet inside the

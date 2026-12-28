@@ -3,13 +3,14 @@ import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
+import { POLICY } from '@/lib/policy';
 
 /* ============================================================================
    TERMS AND CANCELLATION POLICY
 
    The authorization step asks the visitor to agree to this page, so it has
    to exist and it has to say something real. Everything a customer could
-   argue about later is a number, and every number lives in POLICY below, so
+   argue about later is a number, and every number lives in lib/policy.js, so
    there is one place to change them and no figure is buried in a sentence.
 
    TAMOOR: CHECK THESE FIGURES AGAINST WHAT YOUR OPERATORS WILL ACTUALLY
@@ -19,16 +20,7 @@ import { site } from '@/lib/site';
    have not agreed with the operator is a term you cannot enforce.
    ========================================================================= */
 
-const POLICY = {
-  waitCurb: 15,            // free minutes at a kerbside or address pickup
-  waitAirport: 60,         // free minutes at an airport, from landing
-  waitFeeFrom: 'the hourly rate for that vehicle, billed in 15-minute blocks',
-  cancelCar: 24,           // hours' notice, sedan / SUV / Sprinter
-  cancelLimo: 7,           // days' notice, stretch limousine
-  cancelCoach: 14,         // days' notice, mini and motor coach
-  gratuity: 20,            // percent, already inside every quoted total
-  airportFee: 20,          // dollars
-};
+/* Moved to lib/policy.js so the route pages state the same numbers. */
 
 export const metadata = {
   title: 'Terms and Cancellation Policy | Waiting Time and Refunds',

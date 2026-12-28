@@ -1,5 +1,6 @@
 import { site } from '@/lib/site';
 import { cities } from '@/lib/cities';
+import { routes } from '@/lib/routes';
 
 /* Generated from the routes that actually exist. Adding a city to
    lib/cities.js adds it here with nothing else to edit. */
@@ -15,6 +16,7 @@ export default function sitemap() {
     { path: '/services/sprinter-van-service', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/services/wedding-limo-service', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/cities', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/routes', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/fleet', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/booking', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/about', priority: 0.6, changeFrequency: 'yearly' },
@@ -37,7 +39,15 @@ export default function sitemap() {
     return rows;
   });
 
-  return [...staticRoutes, ...cityRoutes].map((r) => ({
+  /* One entry per measured route. Adding a route to lib/routes.js adds it
+     here with nothing else to edit. */
+  const routePages = routes.map((r) => ({
+    path: `/routes/${r.slug}`,
+    priority: 0.8,
+    changeFrequency: 'monthly',
+  }));
+
+  return [...staticRoutes, ...cityRoutes, ...routePages].map((r) => ({
     url: `${site.url}${r.path}`,
     lastModified: now,
     changeFrequency: r.changeFrequency,

@@ -199,7 +199,14 @@ export default async function CityPage({ params }) {
         </div>
       </section>
 
-      {c.fares && <CityFares city={c.cityName} routes={c.fares} />}
+      {c.fares && (
+        <CityFares
+          city={c.cityName}
+          routes={c.fares}
+          stateSlug={c.stateSlug}
+          citySlug={c.citySlug}
+        />
+      )}
 
       {/* Local knowledge. This is the section that earns the page: the roads,
           closures and event patterns a chauffeur working this city plans

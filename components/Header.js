@@ -12,11 +12,20 @@ export default function Header() {
     <header className="w-full bg-obsidian border-b border-obsidian-border sticky top-0 z-40">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
         <Link href="/" className="flex items-center gap-3 min-w-0">
-          <div className="w-9 h-9 rounded-md border border-champagne flex items-center justify-center">
-            <span className="font-display text-xl font-semibold text-champagne">
-              {site.name.charAt(0)}
-            </span>
-          </div>
+          {/* The real BC monogram, taken from the supplied logo. The ivory on
+              it is the theme ivory rather than the logo's black: the header
+              sits on #090C11, where the black version measures 1.07:1 and is
+              invisible. The gold is the logo's own #9F7321, which measures
+              4.61:1 there and needs no change. public/images/monogram-dark.png
+              is the untouched black version for light backgrounds. */}
+          <img
+            src="/images/monogram-light.png"
+            alt=""
+            aria-hidden="true"
+            width={166}
+            height={200}
+            className="h-10 w-auto shrink-0"
+          />
           <div className="flex flex-col">
             <span className="text-sm font-bold tracking-widest uppercase text-ivory truncate">
               {site.name}

@@ -21,6 +21,16 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 pb-10 border-b border-obsidian-border">
           <div className="col-span-2 md:col-span-1 flex flex-col gap-3">
+            {/* Same ivory-on-dark monogram as the header - the footer sits on
+                the same #090C11. See the note in components/Header.js. */}
+            <img
+              src="/images/monogram-light.png"
+              alt=""
+              aria-hidden="true"
+              width={166}
+              height={200}
+              className="h-12 w-auto"
+            />
             <span className="text-sm font-bold tracking-widest uppercase text-ivory">
               {site.name}
             </span>

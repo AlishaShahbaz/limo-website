@@ -21,19 +21,17 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 pb-10 border-b border-obsidian-border">
           <div className="col-span-2 md:col-span-1 flex flex-col gap-3">
-            {/* Same ivory-on-dark monogram as the header - the footer sits on
-                the same #090C11. See the note in components/Header.js. */}
+            {/* Same logo as the header - the footer sits on the same
+                #090C11. self-start matters: the parent is a flex column,
+                which defaults to align-items:stretch and would otherwise
+                pull the image to the full column width and squash it. */}
             <img
-              src="/images/monogram-light.png"
-              alt=""
-              aria-hidden="true"
-              width={166}
-              height={200}
-              className="h-12 w-auto"
+              src="/images/logo.png"
+              alt={site.name}
+              width={727}
+              height={220}
+              className="h-11 w-auto self-start"
             />
-            <span className="text-sm font-bold tracking-widest uppercase text-ivory">
-              {site.name}
-            </span>
             <p className="text-xs text-ivory-muted leading-relaxed">
               Reservations and dispatch, 24 hours.
             </p>

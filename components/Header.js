@@ -11,29 +11,26 @@ export default function Header() {
   return (
     <header className="w-full bg-obsidian border-b border-obsidian-border sticky top-0 z-40">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-3 min-w-0">
-          {/* The real BC monogram, taken from the supplied logo. The ivory on
-              it is the theme ivory rather than the logo's black: the header
-              sits on #090C11, where the black version measures 1.07:1 and is
-              invisible. The gold is the logo's own #9F7321, which measures
-              4.61:1 there and needs no change. public/images/monogram-dark.png
-              is the untouched black version for light backgrounds. */}
+        <Link href="/" className="flex items-center min-w-0">
+          {/* The supplied logo, already drawn in ivory and gold for a dark
+              background - the header sits on #090C11, where the letters
+              measure 19.08:1 and the gold #C8961A measures 7.31:1. Nothing
+              about the artwork is altered.
+
+              Of the three versions supplied, this one has the largest
+              wordmark relative to its height, which is what decides whether
+              BELLCOURT is still readable at 32-40px, and its gold is the
+              closest of the three to the site's own #C9A657.
+
+              The image carries the brand name as its alt text because it has
+              replaced the text that used to sit beside it. */}
           <img
-            src="/images/monogram-light.png"
-            alt=""
-            aria-hidden="true"
-            width={166}
-            height={200}
-            className="h-10 w-auto shrink-0"
+            src="/images/logo.png"
+            alt={site.name}
+            width={727}
+            height={220}
+            className="h-8 sm:h-10 w-auto shrink-0"
           />
-          <div className="flex flex-col">
-            <span className="text-sm font-bold tracking-widest uppercase text-ivory truncate">
-              {site.name}
-            </span>
-            <span className="hidden sm:block text-xs text-ivory-muted tracking-wider uppercase">
-              {site.tagline}
-            </span>
-          </div>
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-7 text-sm font-medium">

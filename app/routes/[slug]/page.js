@@ -122,7 +122,7 @@ export default function RoutePage({ params }) {
       <RouteFare route={r} />
 
       {/* ------------------------------------------------------- the road */}
-      <section className="py-14 lg:py-20">
+      <section className="bg-pearl text-charcoal border-y border-pearl-border py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="max-w-3xl flex flex-col gap-5">
             <h2 className="font-display text-3xl lg:text-4xl font-semibold text-charcoal">
@@ -136,14 +136,14 @@ export default function RoutePage({ params }) {
       </section>
 
       {/* -------------------------------------------- where the car waits */}
-      <section className="bg-pearl border-y border-pearl-border py-14 lg:py-20">
+      <section className="bg-obsidian border-y border-obsidian-border py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="max-w-3xl flex flex-col gap-5">
-            <h2 className="font-display text-3xl lg:text-4xl font-semibold text-charcoal">
+            <h2 className="font-display text-3xl lg:text-4xl font-semibold text-ivory">
               Where the car waits at {r.code}
             </h2>
-            <p className="text-base text-charcoal-muted leading-relaxed">{r.pickup}</p>
-            <p className="text-base text-charcoal-muted leading-relaxed">
+            <p className="text-base text-ivory-muted leading-relaxed">{r.pickup}</p>
+            <p className="text-base text-ivory-muted leading-relaxed">
               Book with the flight number rather than a pickup time. The chauffeur is dispatched
               against the aircraft, so a delayed landing moves the pickup and changes nothing
               about the fare. Airport arrivals carry {POLICY.waitAirport} minutes of
@@ -154,7 +154,7 @@ export default function RoutePage({ params }) {
       </section>
 
       {/* ---------------------------------------------------- who takes it */}
-      <section className="py-14 lg:py-20">
+      <section className="bg-pearl text-charcoal border-y border-pearl-border py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="max-w-3xl flex flex-col gap-5">
             <h2 className="font-display text-3xl lg:text-4xl font-semibold text-charcoal">
@@ -166,16 +166,16 @@ export default function RoutePage({ params }) {
       </section>
 
       {/* ----------------------------------------------------------- FAQs */}
-      <section className="bg-pearl border-y border-pearl-border py-14 lg:py-20">
+      <section className="bg-obsidian border-y border-obsidian-border py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <h2 className="font-display text-3xl lg:text-4xl font-semibold text-charcoal mb-8">
+          <h2 className="font-display text-3xl lg:text-4xl font-semibold text-ivory mb-8">
             {r.code} to {r.destination}: common questions
           </h2>
           <dl className="max-w-3xl flex flex-col gap-7">
             {r.faqs.map((f) => (
               <div key={f.q} className="flex flex-col gap-2">
-                <dt className="font-display text-xl font-semibold text-charcoal">{f.q}</dt>
-                <dd className="text-base text-charcoal-muted leading-relaxed">{f.a}</dd>
+                <dt className="font-display text-xl font-semibold text-ivory">{f.q}</dt>
+                <dd className="text-base text-ivory-muted leading-relaxed">{f.a}</dd>
               </div>
             ))}
           </dl>
@@ -183,30 +183,30 @@ export default function RoutePage({ params }) {
       </section>
 
       {/* ------------------------------------------------ links and sources */}
-      <section className="py-14 lg:py-20">
+      <section className="bg-obsidian border-t border-obsidian-border py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 grid gap-10 md:grid-cols-2">
           <div className="flex flex-col gap-3">
-            <h2 className="font-display text-2xl font-semibold text-charcoal">Related</h2>
+            <h2 className="font-display text-2xl font-semibold text-ivory">Related</h2>
             <ul className="flex flex-col gap-2">
               <li>
-                <Link href={cityHref} className="text-base text-charcoal-muted hover:text-charcoal">
+                <Link href={cityHref} className="text-base text-ivory-muted hover:text-ivory">
                   {r.cityName} car service
                 </Link>
               </li>
               <li>
-                <Link href={airportHref} className="text-base text-charcoal-muted hover:text-charcoal">
+                <Link href={airportHref} className="text-base text-ivory-muted hover:text-ivory">
                   {r.code} airport car service
                 </Link>
               </li>
               {sibling && (
                 <li>
-                  <Link href={`/routes/${sibling.slug}`} className="text-base text-charcoal-muted hover:text-charcoal">
+                  <Link href={`/routes/${sibling.slug}`} className="text-base text-ivory-muted hover:text-ivory">
                     {sibling.code} to {sibling.destination}
                   </Link>
                 </li>
               )}
               <li>
-                <Link href="/routes" className="text-base text-charcoal-muted hover:text-charcoal">
+                <Link href="/routes" className="text-base text-ivory-muted hover:text-ivory">
                   All routes
                 </Link>
               </li>
@@ -214,17 +214,17 @@ export default function RoutePage({ params }) {
           </div>
 
           <div className="flex flex-col gap-3">
-            <h2 className="font-display text-2xl font-semibold text-charcoal">
+            <h2 className="font-display text-2xl font-semibold text-ivory">
               Where these facts come from
             </h2>
             <ul className="flex flex-col gap-2">
               {r.sources.map((s) => (
-                <li key={s.label} className="text-sm text-charcoal-muted leading-relaxed">
-                  <span className="font-semibold text-charcoal">{s.label}</span> &mdash; {s.note}
+                <li key={s.label} className="text-sm text-ivory-muted leading-relaxed">
+                  <span className="font-semibold text-ivory">{s.label}</span> &mdash; {s.note}
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-charcoal-muted mt-2">
+            <p className="text-xs text-ivory-muted mt-2">
               Distance measured on a real route, not estimated. Page checked {r.updated}.
             </p>
           </div>

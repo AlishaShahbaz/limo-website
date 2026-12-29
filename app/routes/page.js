@@ -65,13 +65,13 @@ export default function RoutesPage() {
       </section>
 
       {groups.map((g) => (
-        <section key={g.cityName} className="py-12 lg:py-16 border-b border-pearl-border last:border-0">
+        <section key={g.cityName} className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border">
           <div className="max-w-7xl mx-auto px-6 lg:px-12">
             <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
-              <h2 className="font-display text-3xl font-semibold text-charcoal">{g.cityName}</h2>
+              <h2 className="font-display text-3xl font-semibold text-ivory">{g.cityName}</h2>
               <Link
                 href={`/${g.stateSlug}/${g.citySlug}`}
-                className="text-sm text-charcoal-muted hover:text-charcoal"
+                className="text-sm text-ivory-muted hover:text-ivory"
               >
                 {g.cityName} car service &rarr;
               </Link>
@@ -82,20 +82,20 @@ export default function RoutesPage() {
                 <li key={route.slug}>
                   <Link
                     href={`/routes/${route.slug}`}
-                    className="group block h-full border border-pearl-border hover:border-champagne rounded-xl p-5 transition-colors"
+                    className="group block h-full border border-obsidian-border hover:border-champagne rounded-xl p-5 transition-colors"
                   >
-                    <span className="block font-display text-xl font-semibold text-charcoal group-hover:text-champagne-dark transition-colors">
+                    <span className="block font-display text-xl font-semibold text-ivory group-hover:text-champagne transition-colors">
                       {route.code} to {route.destination}
                     </span>
-                    <span className="block text-sm text-charcoal-muted mt-1">
+                    <span className="block text-sm text-ivory-muted mt-1">
                       {miles} measured miles &middot; {route.typicalMinutes} minutes
                     </span>
                     <span className="block text-sm mt-3">
-                      <span className="text-charcoal-muted">From </span>
-                      <span className="font-semibold text-charcoal tabular-nums">
+                      <span className="text-ivory-muted">From </span>
+                      <span className="font-semibold text-champagne tabular-nums">
                         {rateCard.currency}{sedan.total.toFixed(2)}
                       </span>
-                      <span className="text-charcoal-muted"> in a sedan, all in</span>
+                      <span className="text-ivory-muted"> in a sedan, all in</span>
                     </span>
                   </Link>
                 </li>
@@ -106,7 +106,7 @@ export default function RoutesPage() {
       ))}
 
       <section className="bg-pearl border-y border-pearl-border py-12 lg:py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl">
+        <div className="max-w-3xl mx-auto px-6 lg:px-12">
           <h2 className="font-display text-2xl font-semibold text-charcoal mb-3">
             Somewhere else?
           </h2>

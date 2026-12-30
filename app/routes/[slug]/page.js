@@ -8,6 +8,7 @@ import { quote } from '@/lib/pricing';
 import { rateCard } from '@/lib/rate-card';
 import { site } from '@/lib/site';
 import { POLICY } from '@/lib/policy';
+import { imageSrc } from '@/lib/images';
 import { graph, breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
 
 /* Only the ten routes in lib/routes.js exist. Without this, Next would
@@ -122,6 +123,23 @@ export default function RoutePage({ params }) {
       <RouteFare route={r} />
 
       {/* ------------------------------------------------------- the road */}
+      {/* A photograph of the destination, when one has been supplied. */}
+      {imageSrc('route', r.slug) && (
+        <div className="bg-obsidian">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12 pb-14 lg:pb-20">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={imageSrc('route', r.slug)}
+              alt=""
+              aria-hidden="true"
+              width={1600}
+              height={700}
+              className="w-full aspect-[16/7] object-cover rounded-2xl border border-obsidian-border"
+            />
+          </div>
+        </div>
+      )}
+
       <section className="bg-pearl text-charcoal border-y border-pearl-border py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="max-w-3xl flex flex-col gap-5">

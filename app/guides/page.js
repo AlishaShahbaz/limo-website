@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { guides } from '@/lib/guides';
+import { imageSrc } from '@/lib/images';
 import { graph, breadcrumbSchema } from '@/lib/schema';
 
 export const metadata = {
@@ -49,12 +50,27 @@ export default function GuidesPage() {
               <li key={g.slug}>
                 <Link
                   href={`/guides/${g.slug}`}
-                  className="group flex h-full flex-col gap-2 border border-obsidian-border hover:border-champagne rounded-xl p-6 transition-colors"
+                  className="group flex h-full flex-col border border-obsidian-border hover:border-champagne rounded-xl overflow-hidden transition-colors"
                 >
-                  <span className="font-display text-xl font-semibold text-ivory group-hover:text-champagne transition-colors">
-                    {g.h1}
+                  {/* Rendered only when the photograph exists, so the card is
+                      never an empty frame waiting for one. */}
+                  {imageSrc('guide', g.slug) && (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={imageSrc('guide', g.slug)}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-44 object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+                    />
+                  )}
+                  <span className="flex flex-col gap-2 p-6">
+                    <span className="font-display text-xl font-semibold text-ivory group-hover:text-champagne transition-colors">
+                      {g.h1}
+                    </span>
+                    <span className="text-sm text-ivory-muted leading-relaxed">{g.blurb}</span>
                   </span>
-                  <span className="text-sm text-ivory-muted leading-relaxed">{g.blurb}</span>
                 </Link>
               </li>
             ))}

@@ -57,9 +57,20 @@ export default function CityFinder() {
             <Link
               key={`${c.stateSlug}/${c.citySlug}`}
               href={`/${c.stateSlug}/${c.citySlug}`}
-              className="bg-obsidian-elevated border border-obsidian-border hover:border-champagne rounded-xl p-5 flex items-start justify-between gap-4 transition-colors"
+              className="group bg-obsidian-elevated border border-obsidian-border hover:border-champagne rounded-xl p-5 flex items-start justify-between gap-4 transition-colors"
             >
-              <div className="min-w-0">
+              {/* The photograph is the same file the homepage cards use, at a
+                  size chosen so the card keeps the height it had before. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/images/city-${c.citySlug}.webp`}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="w-20 h-20 shrink-0 rounded-lg object-cover"
+              />
+              <div className="min-w-0 flex-1">
                 <h3 className="font-display text-xl font-semibold text-ivory">
                   {c.cityName}, {c.stateAbbr}
                 </h3>

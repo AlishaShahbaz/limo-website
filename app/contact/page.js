@@ -93,8 +93,13 @@ export default function ContactPage() {
                     className="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm text-ivory placeholder:text-ivory-muted/60 focus:border-champagne focus:outline-none" />
                 </label>
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Email or phone</span>
-                  <input id="c-contact" name="contact" type="text" autoComplete="email" required
+                  <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Email</span>
+                  <input id="c-email" name="email" type="email" autoComplete="email" required
+                    className="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm text-ivory placeholder:text-ivory-muted/60 focus:border-champagne focus:outline-none" />
+                </label>
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-ivory-muted">Phone number</span>
+                  <input id="c-phone" name="phone" type="tel" autoComplete="tel"
                     className="bg-obsidian-card border border-obsidian-border rounded-xl px-4 py-3 text-sm text-ivory placeholder:text-ivory-muted/60 focus:border-champagne focus:outline-none" />
                 </label>
                 <label className="flex flex-col gap-1.5">

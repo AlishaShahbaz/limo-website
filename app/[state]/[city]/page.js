@@ -87,10 +87,33 @@ export default async function CityPage({ params }) {
       <Breadcrumb trail={trail} />
 
       {/* Hero */}
-      <section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-          <div className="flex flex-col gap-5">
+      {/* The city photograph fills the whole hero rather than sitting in a
+          panel on the right. It is decorative here - the h1 already names the
+          city - so it carries an empty alt, and two scrims sit over it so the
+          ivory text keeps its contrast whatever the photograph is doing
+          behind it. */}
+      <section className="relative overflow-hidden bg-obsidian py-20 lg:py-28 border-b border-obsidian-border">
+        {HAS_HERO.has(c.citySlug) && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/images/city-${c.citySlug}-hero.webp`}
+              alt=""
+              aria-hidden="true"
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-obsidian/85" />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/70"
+            />
+          </>
+        )}
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="max-w-2xl flex flex-col gap-5">
             <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">
               {c.h1}
             </h1>
@@ -110,18 +133,6 @@ export default async function CityPage({ params }) {
                 Ask a question
               </Link>
             </div>
-          </div>
-          {HAS_HERO.has(c.citySlug) ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={`/images/city-${c.citySlug}-hero.webp`}
-              alt={`${c.cityName}, ${c.stateName}`}
-              width={1200}
-              height={750}
-              fetchPriority="high"
-              className="w-full aspect-[16/10] object-cover rounded-2xl border border-obsidian-border"
-            />
-          ) : null}
           </div>
         </div>
       </section>

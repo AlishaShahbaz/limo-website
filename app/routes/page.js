@@ -5,6 +5,7 @@ import { getPlace, distanceBetween } from '@/lib/places';
 import { quote } from '@/lib/pricing';
 import { rateCard } from '@/lib/rate-card';
 import { site } from '@/lib/site';
+import { imageSrc } from '@/lib/images';
 import { graph, breadcrumbSchema } from '@/lib/schema';
 
 export const metadata = {
@@ -82,8 +83,20 @@ export default function RoutesPage() {
                 <li key={route.slug}>
                   <Link
                     href={`/routes/${route.slug}`}
-                    className="group block h-full border border-obsidian-border hover:border-champagne rounded-xl p-5 transition-colors"
+                    className="group flex h-full items-start gap-4 border border-obsidian-border hover:border-champagne rounded-xl p-5 transition-colors"
                   >
+                    {imageSrc('route', route.slug) && (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={imageSrc('route', route.slug)}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-20 h-20 shrink-0 rounded-lg object-cover"
+                      />
+                    )}
+                    <span className="block flex-1 min-w-0">
                     <span className="block font-display text-xl font-semibold text-ivory group-hover:text-champagne transition-colors">
                       {route.code} to {route.destination}
                     </span>
@@ -96,6 +109,7 @@ export default function RoutesPage() {
                         {rateCard.currency}{sedan.total.toFixed(2)}
                       </span>
                       <span className="text-ivory-muted"> in a sedan, all in</span>
+                    </span>
                     </span>
                   </Link>
                 </li>

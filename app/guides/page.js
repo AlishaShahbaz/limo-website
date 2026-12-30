@@ -23,8 +23,6 @@ export default function GuidesPage() {
 
       <Breadcrumb trail={trail} />
 
-      <Breadcrumb trail={trail} />
-
       <section className="bg-obsidian border-b border-obsidian-border py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="max-w-3xl flex flex-col gap-5">

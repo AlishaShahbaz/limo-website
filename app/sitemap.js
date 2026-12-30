@@ -22,6 +22,7 @@ export default function sitemap() {
     { path: '/services/wedding-limo-service', priority: 0.8, changeFrequency: 'monthly' , updated: '2026-12-27' },
     { path: '/cities', priority: 0.8, changeFrequency: 'monthly' , updated: '2026-12-26' },
     { path: '/routes', priority: 0.8, changeFrequency: 'monthly' , updated: '2026-12-30' },
+    { path: '/all-airports', priority: 0.8, changeFrequency: 'monthly' , updated: '2026-12-31' },
     { path: '/guides', priority: 0.8, changeFrequency: 'monthly', updated: '2026-12-30' },
     { path: '/fleet', priority: 0.7, changeFrequency: 'monthly' , updated: '2026-12-27' },
     { path: '/booking', priority: 0.7, changeFrequency: 'monthly' , updated: '2026-12-27' },

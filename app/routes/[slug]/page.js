@@ -175,6 +175,13 @@ export default function RoutePage({ params }) {
             {r.vsRideshare.map((p, i) => (
               <p key={i} className="text-base text-ivory-muted leading-relaxed">{p}</p>
             ))}
+            <p className="text-sm text-ivory-muted leading-relaxed">
+              The two are compared in full, using Uber&rsquo;s own published terms, in{' '}
+              <Link href="/guides/black-car-service-vs-uber-black" className="text-champagne hover:underline">
+                black car service vs Uber Black
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>

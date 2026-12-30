@@ -100,7 +100,13 @@ export default function TermsPage() {
             <Section id="cancellation" title="Cancellation and refunds">
               <P>
                 Cancel with at least the notice below and there is no charge; you are refunded in full
-                to the card you paid with, usually within five working days.
+                to the card you paid with, usually within five working days. For what these windows
+                mean in practice, and the dates across our metros that need far more notice than
+                they suggest, see{' '}
+                <Link href="/guides/how-far-in-advance-to-book" className="text-champagne-ink underline hover:no-underline">
+                  how far in advance to book a car service
+                </Link>
+                .
               </P>
               <ul className="flex flex-col gap-2.5 text-base text-charcoal-muted">
                 <li className="flex gap-3">

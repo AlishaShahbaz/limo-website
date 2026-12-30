@@ -187,6 +187,14 @@ export default function FleetPage() {
             at its luggage limit at the same time &mdash; if you are close to both, tell us
             and we will say which class actually works.
           </p>
+          <p className="text-sm text-charcoal-muted mt-4 max-w-3xl leading-relaxed">
+            For what each hourly rate means in practice, including the minimum hours and how
+            these figures sit against published 2026 market rates, see{' '}
+            <Link href="/guides/limo-cost-per-hour" className="text-champagne-ink underline hover:no-underline">
+              how much a limo costs per hour
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

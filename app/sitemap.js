@@ -1,6 +1,7 @@
 import { site } from '@/lib/site';
 import { cities } from '@/lib/cities';
 import { routes } from '@/lib/routes';
+import { guides } from '@/lib/guides';
 
 /* Generated from the routes that actually exist. Adding a city to
    lib/cities.js adds it here with nothing else to edit. */
@@ -21,6 +22,7 @@ export default function sitemap() {
     { path: '/services/wedding-limo-service', priority: 0.8, changeFrequency: 'monthly' , updated: '2026-12-27' },
     { path: '/cities', priority: 0.8, changeFrequency: 'monthly' , updated: '2026-12-26' },
     { path: '/routes', priority: 0.8, changeFrequency: 'monthly' , updated: '2026-12-30' },
+    { path: '/guides', priority: 0.8, changeFrequency: 'monthly', updated: '2026-12-30' },
     { path: '/fleet', priority: 0.7, changeFrequency: 'monthly' , updated: '2026-12-27' },
     { path: '/booking', priority: 0.7, changeFrequency: 'monthly' , updated: '2026-12-27' },
     { path: '/about', priority: 0.6, changeFrequency: 'yearly' , updated: '2026-12-27' },
@@ -53,7 +55,15 @@ export default function sitemap() {
     updated: r.updated,
   }));
 
-  return [...staticRoutes, ...cityRoutes, ...routePages].map((r) => ({
+  /* One entry per guide. Adding a guide to lib/guides.js adds it here. */
+  const guidePages = guides.map((g) => ({
+    path: `/guides/${g.slug}`,
+    priority: 0.8,
+    changeFrequency: 'monthly',
+    updated: g.updated,
+  }));
+
+  return [...staticRoutes, ...cityRoutes, ...routePages, ...guidePages].map((r) => ({
     url: `${site.url}${r.path}`,
     lastModified: new Date(`${r.updated}T12:00:00Z`),
     changeFrequency: r.changeFrequency,

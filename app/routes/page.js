@@ -115,6 +115,17 @@ export default function RoutesPage() {
             rate agreed before the car moves. The routes on this page are the ones we have
             measured and can publish a figure for without qualifying it.
           </p>
+          <p className="text-sm text-charcoal-muted leading-relaxed mt-4">
+            For what decides the figure in the first place, see{' '}
+            <Link href="/guides/airport-car-service-cost" className="text-champagne-ink underline hover:no-underline">
+              what an airport car service costs
+            </Link>{' '}
+            and the rest of the{' '}
+            <Link href="/guides" className="text-champagne-ink underline hover:no-underline">
+              guides
+            </Link>
+            .
+          </p>
           <Link
             href="/booking"
             className="inline-block mt-5 bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-5 py-3 rounded-lg transition-colors"

@@ -68,7 +68,7 @@ export default function CityFinder() {
                 aria-hidden="true"
                 loading="lazy"
                 decoding="async"
-                className="w-20 h-20 shrink-0 rounded-lg object-cover"
+                className="w-20 h-20 shrink-0 rounded-lg object-cover object-[center_32%]"
               />
               <div className="min-w-0 flex-1">
                 <h3 className="font-display text-xl font-semibold text-ivory">

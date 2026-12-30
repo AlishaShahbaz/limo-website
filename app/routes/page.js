@@ -93,7 +93,7 @@ export default function RoutesPage() {
                         aria-hidden="true"
                         loading="lazy"
                         decoding="async"
-                        className="w-20 h-20 shrink-0 rounded-lg object-cover"
+                        className="w-20 h-20 shrink-0 rounded-lg object-cover object-[center_32%]"
                       />
                     )}
                     <span className="block flex-1 min-w-0">

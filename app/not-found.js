@@ -57,14 +57,14 @@ export default function NotFound() {
         </div>
       </section>
 
-      <section className="py-14 lg:py-20">
+      <section className="bg-obsidian border-t border-obsidian-border py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 grid gap-10 md:grid-cols-2">
           <div className="flex flex-col gap-3">
-            <h2 className="font-display text-2xl font-semibold text-charcoal">Cities we cover</h2>
+            <h2 className="font-display text-2xl font-semibold text-ivory">Cities we cover</h2>
             <ul className="flex flex-col gap-2">
               {cityLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-base text-charcoal-muted hover:text-charcoal">
+                  <Link href={l.href} className="text-base text-ivory-muted hover:text-ivory">
                     {l.label}
                   </Link>
                 </li>
@@ -73,11 +73,11 @@ export default function NotFound() {
           </div>
 
           <div className="flex flex-col gap-3">
-            <h2 className="font-display text-2xl font-semibold text-charcoal">Services</h2>
+            <h2 className="font-display text-2xl font-semibold text-ivory">Services</h2>
             <ul className="flex flex-col gap-2">
               {serviceLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-base text-charcoal-muted hover:text-charcoal">
+                  <Link href={l.href} className="text-base text-ivory-muted hover:text-ivory">
                     {l.label}
                   </Link>
                 </li>

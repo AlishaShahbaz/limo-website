@@ -19,14 +19,14 @@ export default function ServicesPage() {
   return (
     <>
       <Schema data={graph(breadcrumbSchema(trail))} />
-<Breadcrumb trail={trail} /><section className="relative overflow-hidden bg-obsidian py-20 lg:py-24 border-b border-obsidian-border"><HeroBackdrop kind="service" slug="overview" /><div className="relative max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
+<Breadcrumb trail={trail} /><section className="relative overflow-hidden bg-obsidian py-20 lg:py-24 border-b border-obsidian-border"><HeroBackdrop kind="service" slug="overview" /><div className="relative max-w-7xl mx-auto px-6 lg:px-12"><div className="max-w-2xl flex flex-col gap-5">
       <span className="text-xs font-semibold uppercase tracking-widest text-champagne">Services</span>
       <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Chauffeur Services</h1>
       <p className="text-base text-ivory-muted leading-relaxed">Five ways people book a chauffeur, and they are not interchangeable. The right one depends on how many stops the day has, how certain the schedule is, and how many people are travelling.</p><p className="text-base text-ivory-muted leading-relaxed">Every booking is quoted as a flat rate or an agreed hourly block before you confirm. Nothing is metered and nothing changes afterwards.</p>
       <div className="flex flex-wrap gap-3 pt-1">
         <Link href="/booking" className="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-6 py-3 rounded-lg transition-colors">Get a flat rate</Link>
         <Link href="/contact" className="border border-obsidian-border hover:border-champagne text-ivory font-semibold text-sm px-6 py-3 rounded-lg transition-colors">Ask a question</Link>
-      </div></div></section><section className="bg-pearl text-charcoal py-14 lg:py-20 "><div className="max-w-7xl mx-auto px-6 lg:px-12"><div className="grid grid-cols-1 md:grid-cols-2 gap-5"><Link href="/services/airport-transfers" className="bg-pearl-card border border-pearl-border rounded-2xl p-7 card-hover-lift flex flex-col gap-2">
+      </div></div></div></section><section className="bg-pearl text-charcoal py-14 lg:py-20 "><div className="max-w-7xl mx-auto px-6 lg:px-12"><div className="grid grid-cols-1 md:grid-cols-2 gap-5"><Link href="/services/airport-transfers" className="bg-pearl-card border border-pearl-border rounded-2xl p-7 card-hover-lift flex flex-col gap-2">
    <h2 className="font-display text-2xl font-semibold">Airport Transfers</h2>
    <p className="text-sm text-charcoal-muted leading-relaxed">Flat-rate runs to and from the airport, booked against your flight number so a delay costs you nothing.</p>
    <span className="text-xs font-semibold uppercase tracking-wider text-charcoal-muted mt-2">Read more &rarr;</span></Link><Link href="/services/corporate-car-service" className="bg-pearl-card border border-pearl-border rounded-2xl p-7 card-hover-lift flex flex-col gap-2">

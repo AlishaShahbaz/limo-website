@@ -26,10 +26,10 @@ export default function HeroBackdrop({ kind, slug, priority = true }) {
         fetchPriority={priority ? 'high' : 'auto'}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 bg-obsidian/45" />
+      <div aria-hidden="true" className="absolute inset-0 bg-obsidian/55" />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/80 to-transparent"
+        className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/35"
       />
     </>
   );

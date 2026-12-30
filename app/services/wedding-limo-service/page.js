@@ -47,14 +47,14 @@ export default function ServicesWeddingLimoServicePage() {
   return (
     <>
       <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Wedding Limo Service', description: 'Chauffeured wedding cars and limos for the ceremony, photos and send-off. A timed plan built around your schedule, with the rate agreed before you book.', url: '/services/wedding-limo-service' }), faqSchema(faqs))} />
-<Breadcrumb trail={trail} /><section className="relative overflow-hidden bg-obsidian py-20 lg:py-24 border-b border-obsidian-border"><HeroBackdrop kind="service" slug="wedding-limo-service" /><div className="relative max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
+<Breadcrumb trail={trail} /><section className="relative overflow-hidden bg-obsidian py-20 lg:py-24 border-b border-obsidian-border"><HeroBackdrop kind="service" slug="wedding-limo-service" /><div className="relative max-w-7xl mx-auto px-6 lg:px-12"><div className="max-w-2xl flex flex-col gap-5">
       <span className="text-xs font-semibold uppercase tracking-widest text-champagne">Weddings</span>
       <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Wedding Limo & Chauffeur Service</h1>
       <p className="text-base text-ivory-muted leading-relaxed">A wedding car booking is a timing job before it is a car job. The dress, the photographs, the ceremony, the party and the send-off all have to line up, and the vehicle is what holds them together.</p><p className="text-base text-ivory-muted leading-relaxed">We build the plan backwards from the ceremony time, then confirm it with whoever is running the day, so nobody is waiting on a car and no photograph is missed.</p>
       <div className="flex flex-wrap gap-3 pt-1">
         <Link href="/booking" className="bg-champagne hover:bg-champagne-hover text-obsidian font-semibold text-sm px-6 py-3 rounded-lg transition-colors">Get a flat rate</Link>
         <Link href="/contact" className="border border-obsidian-border hover:border-champagne text-ivory font-semibold text-sm px-6 py-3 rounded-lg transition-colors">Ask a question</Link>
-      </div></div></section><section className="bg-pearl text-charcoal py-14 lg:py-20 "><div className="max-w-7xl mx-auto px-6 lg:px-12"><div className="max-w-3xl flex flex-col gap-3 mb-10">
+      </div></div></div></section><section className="bg-pearl text-charcoal py-14 lg:py-20 "><div className="max-w-7xl mx-auto px-6 lg:px-12"><div className="max-w-3xl flex flex-col gap-3 mb-10">
       <h2 className="font-display text-3xl lg:text-4xl font-semibold ">What a wedding booking actually involves</h2>
       <p className="text-base text-charcoal-muted leading-relaxed">The car is the easy part. These are the things that go wrong when they are not agreed in advance.</p></div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"><div className="bg-pearl-card border-pearl-border border rounded-2xl p-6 card-hover-lift flex flex-col gap-2">

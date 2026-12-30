@@ -56,10 +56,13 @@ export default async function CityPage({ params }) {
   const calendar = getEvents(state, city);
   const notice = getVenueNotice(state, city);
 
+  /* No state crumb. There are no state pages on this site by design, so
+     "Pennsylvania" sat in the middle of the trail with nothing to link to,
+     and Google rejected the whole BreadcrumbList with "Missing field item".
+     Google allows only the last crumb to be unlinked. */
   const trail = [
     { name: 'Home', href: '/' },
     { name: 'Cities', href: '/cities' },
-    { name: c.stateName },
     { name: c.cityName },
   ];
 

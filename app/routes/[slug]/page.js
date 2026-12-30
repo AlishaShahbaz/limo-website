@@ -48,8 +48,8 @@ export default function RoutePage({ params }) {
   const airportHref = `${cityHref}/airport-car-service`;
 
   const trail = [
-    { name: 'Home', url: '/' },
-    { name: 'Routes', url: '/routes' },
+    { name: 'Home', href: '/' },
+    { name: 'Routes', href: '/routes' },
     { name: `${r.code} to ${r.destination}`, url: `/routes/${r.slug}` },
   ];
 

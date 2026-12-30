@@ -15,8 +15,8 @@ export const metadata = {
 };
 
 const trail = [
-  { name: 'Home', url: '/' },
-  { name: 'Routes', url: '/routes' },
+  { name: 'Home', href: '/' },
+  { name: 'Routes', href: '/routes' },
 ];
 
 /* Grouped by city so the list reads as five metros rather than ten rows. */

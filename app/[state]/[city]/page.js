@@ -105,10 +105,12 @@ export default async function CityPage({ params }) {
               fetchPriority="high"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div aria-hidden="true" className="absolute inset-0 bg-obsidian/85" />
+            {/* Light enough to see the city, dark enough on the left that the
+                ivory text keeps well past the 4.5:1 it needs. */}
+            <div aria-hidden="true" className="absolute inset-0 bg-obsidian/45" />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/70"
+              className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/80 to-transparent"
             />
           </>
         )}

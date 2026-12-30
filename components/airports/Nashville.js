@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import HeroBackdrop from '@/components/HeroBackdrop';
 import Breadcrumb from '@/components/Breadcrumb';
 import { faqs } from '@/components/airports/nashville.faqs';
 
@@ -18,8 +19,9 @@ export default function NashvilleAirport({ trail }) {
       <Breadcrumb trail={trail} />
 
       {/* Hero */}
-      <section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+      <section className="relative overflow-hidden bg-obsidian py-20 lg:py-24 border-b border-obsidian-border">
+        <HeroBackdrop kind="airport" slug="bna" />
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
           <div className="max-w-3xl flex flex-col gap-5">
             <span className="text-xs font-bold uppercase tracking-widest text-champagne">
               Nashville International &middot; BNA

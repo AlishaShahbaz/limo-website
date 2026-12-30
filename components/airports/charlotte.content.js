@@ -3,6 +3,7 @@ import { faqs } from '@/components/airports/charlotte.faqs';
 export const charlotteContent = {
   faqs,
   faqHeading: 'Charlotte airport car service FAQ',
+  code: 'clt',
   hero: {
     eyebrow: 'Charlotte Douglas · CLT',
     h1: 'CLT airport car service',

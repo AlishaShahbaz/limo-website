@@ -3,6 +3,7 @@ import { faqs } from '@/components/airports/austin.faqs';
 export const austinContent = {
   faqs,
   faqHeading: 'Austin airport car service FAQ',
+  code: 'aus',
   hero: {
     eyebrow: 'Austin-Bergstrom · AUS',
     h1: 'AUS airport car service',

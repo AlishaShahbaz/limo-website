@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema } from '@/lib/schema';
+import HeroBackdrop from '@/components/HeroBackdrop';
 
 export const metadata = {
   title: 'Chauffeur Services | Airport, Corporate and Weddings',
@@ -18,7 +19,7 @@ export default function ServicesPage() {
   return (
     <>
       <Schema data={graph(breadcrumbSchema(trail))} />
-<Breadcrumb trail={trail} /><section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border"><div className="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
+<Breadcrumb trail={trail} /><section className="relative overflow-hidden bg-obsidian py-20 lg:py-24 border-b border-obsidian-border"><HeroBackdrop kind="service" slug="overview" /><div className="relative max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
       <span className="text-xs font-semibold uppercase tracking-widest text-champagne">Services</span>
       <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Chauffeur Services</h1>
       <p className="text-base text-ivory-muted leading-relaxed">Five ways people book a chauffeur, and they are not interchangeable. The right one depends on how many stops the day has, how certain the schedule is, and how many people are travelling.</p><p className="text-base text-ivory-muted leading-relaxed">Every booking is quoted as a flat rate or an agreed hourly block before you confirm. Nothing is metered and nothing changes afterwards.</p>

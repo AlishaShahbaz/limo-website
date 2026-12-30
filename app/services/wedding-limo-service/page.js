@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
+import HeroBackdrop from '@/components/HeroBackdrop';
 
 export const metadata = {
   title: 'Wedding Limo Service | Chauffeured Cars for Weddings',
@@ -46,7 +47,7 @@ export default function ServicesWeddingLimoServicePage() {
   return (
     <>
       <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Wedding Limo Service', description: 'Chauffeured wedding cars and limos for the ceremony, photos and send-off. A timed plan built around your schedule, with the rate agreed before you book.', url: '/services/wedding-limo-service' }), faqSchema(faqs))} />
-<Breadcrumb trail={trail} /><section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border"><div className="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
+<Breadcrumb trail={trail} /><section className="relative overflow-hidden bg-obsidian py-20 lg:py-24 border-b border-obsidian-border"><HeroBackdrop kind="service" slug="wedding-limo-service" /><div className="relative max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
       <span className="text-xs font-semibold uppercase tracking-widest text-champagne">Weddings</span>
       <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Wedding Limo & Chauffeur Service</h1>
       <p className="text-base text-ivory-muted leading-relaxed">A wedding car booking is a timing job before it is a car job. The dress, the photographs, the ceremony, the party and the send-off all have to line up, and the vehicle is what holds them together.</p><p className="text-base text-ivory-muted leading-relaxed">We build the plan backwards from the ceremony time, then confirm it with whoever is running the day, so nobody is waiting on a car and no photograph is missed.</p>

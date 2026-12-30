@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { graph, breadcrumbSchema, serviceSchema, faqSchema } from '@/lib/schema';
+import HeroBackdrop from '@/components/HeroBackdrop';
 
 export const metadata = {
   title: 'Hourly Car Service | As-Directed Chauffeur Charter',
@@ -46,7 +47,7 @@ export default function ServicesHourlyCharterPage() {
   return (
     <>
       <Schema data={graph(breadcrumbSchema(trail), serviceSchema({ name: 'Hourly Car Service', description: 'Keep a car and chauffeur as directed, by the hour. For multi-stop days, client visits and events. Published hourly rates, four-hour minimum, agreed up front.', url: '/services/hourly-charter' }), faqSchema(faqs))} />
-<Breadcrumb trail={trail} /><section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border"><div className="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
+<Breadcrumb trail={trail} /><section className="relative overflow-hidden bg-obsidian py-20 lg:py-24 border-b border-obsidian-border"><HeroBackdrop kind="service" slug="hourly-charter" /><div className="relative max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-5">
       <span className="text-xs font-semibold uppercase tracking-widest text-champagne">By the hour</span>
       <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Hourly Car Service & As-Directed Charter</h1>
       <p className="text-base text-ivory-muted leading-relaxed">Hourly car service means the car and the chauffeur stay with you. You are not buying a journey from A to B; you are buying a block of time in which the car waits wherever you need it, for as long as the block runs.</p><p className="text-base text-ivory-muted leading-relaxed">It suits days with more than two stops, days where the schedule is likely to slip, and days where walking out of a building to a car that is already there is worth more than the difference in price.</p>

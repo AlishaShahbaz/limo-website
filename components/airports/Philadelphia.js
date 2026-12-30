@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
+import HeroBackdrop from '@/components/HeroBackdrop';
 
 export default function PhiladelphiaAirport({ trail }) {
   return (
@@ -9,8 +10,9 @@ export default function PhiladelphiaAirport({ trail }) {
   <Breadcrumb trail={trail} />
 
   {/* HERO */}
-  <section className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border">
-    <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+  <section className="relative overflow-hidden bg-obsidian py-16 lg:py-20 border-b border-obsidian-border">
+    <HeroBackdrop kind="airport" slug="phl" />
+    <div className="relative max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       <div className="lg:col-span-7 flex flex-col gap-6">
         <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-obsidian-card border border-obsidian-border">
           <span className="w-2 h-2 rounded-full bg-emerald-status"></span>

@@ -9,6 +9,7 @@ const TPA_SOURCE = {
 export const tampaContent = {
   faqs,
   faqHeading: 'Tampa airport car service FAQ',
+  code: 'tpa',
   hero: {
     eyebrow: 'Tampa International · TPA',
     h1: 'TPA airport car service',

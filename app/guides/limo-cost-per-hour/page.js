@@ -5,6 +5,7 @@ import GuideTable from '@/components/GuideTable';
 import Faq from '@/components/Faq';
 import Updated from '@/components/Updated';
 import { getGuide } from '@/lib/guides';
+import { imageSrc } from '@/lib/images';
 import { rateCard } from '@/lib/rate-card';
 import { graph, breadcrumbSchema, faqSchema } from '@/lib/schema';
 
@@ -89,6 +90,23 @@ export default function HourlyCostGuide() {
           </div>
         </div>
       </section>
+      {imageSrc('guide', g.slug) && (
+        <div className="bg-obsidian">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12 pb-14 lg:pb-20">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={imageSrc('guide', g.slug)}
+              alt=""
+              aria-hidden="true"
+              width={1200}
+              height={700}
+              fetchPriority="high"
+              className="w-full aspect-[12/7] object-cover rounded-2xl border border-obsidian-border"
+            />
+          </div>
+        </div>
+      )}
+
 
       <section className="bg-pearl text-charcoal border-y border-pearl-border py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">

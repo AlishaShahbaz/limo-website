@@ -143,12 +143,38 @@ export default function RoutePage({ params }) {
               Where the car waits at {r.code}
             </h2>
             <p className="text-base text-ivory-muted leading-relaxed">{r.pickup}</p>
-            <p className="text-base text-ivory-muted leading-relaxed">
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------ late and delayed */}
+      <section className="bg-pearl text-charcoal border-y border-pearl-border py-14 lg:py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="max-w-3xl flex flex-col gap-5">
+            <h2 className="font-display text-3xl lg:text-4xl font-semibold text-charcoal">
+              If the flight is late
+            </h2>
+            <p className="text-base text-charcoal-muted leading-relaxed">
               Book with the flight number rather than a pickup time. The chauffeur is dispatched
               against the aircraft, so a delayed landing moves the pickup and changes nothing
               about the fare. Airport arrivals carry {POLICY.waitAirport} minutes of
-              complimentary waiting time.
+              complimentary waiting from the moment you land.
             </p>
+            <p className="text-base text-charcoal-muted leading-relaxed">{r.delayNote}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------- against an app or a cab */}
+      <section className="bg-obsidian border-y border-obsidian-border py-14 lg:py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="max-w-3xl flex flex-col gap-5">
+            <h2 className="font-display text-3xl lg:text-4xl font-semibold text-ivory">
+              Against a ride app or a taxi
+            </h2>
+            {r.vsRideshare.map((p, i) => (
+              <p key={i} className="text-base text-ivory-muted leading-relaxed">{p}</p>
+            ))}
           </div>
         </div>
       </section>
@@ -161,21 +187,41 @@ export default function RoutePage({ params }) {
               Who travels this way
             </h2>
             <p className="text-base text-charcoal-muted leading-relaxed">{r.whoTakesIt}</p>
+            <h3 className="font-display text-xl font-semibold text-charcoal mt-3">
+              Luggage, and how many people fit
+            </h3>
+            <p className="text-base text-charcoal-muted leading-relaxed">{r.luggageNote}</p>
+            <p className="text-sm text-charcoal-muted leading-relaxed">
+              The seats and large bags for each class are in the fare table above, and the fare
+              is the same figure whichever of them you pick it from.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------- the way back */}
+      <section className="bg-obsidian border-y border-obsidian-border py-14 lg:py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="max-w-3xl flex flex-col gap-5">
+            <h2 className="font-display text-3xl lg:text-4xl font-semibold text-ivory">
+              The journey back
+            </h2>
+            <p className="text-base text-ivory-muted leading-relaxed">{r.returnLeg}</p>
           </div>
         </div>
       </section>
 
       {/* ----------------------------------------------------------- FAQs */}
-      <section className="bg-obsidian border-y border-obsidian-border py-14 lg:py-20">
+      <section className="bg-pearl text-charcoal border-y border-pearl-border py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <h2 className="font-display text-3xl lg:text-4xl font-semibold text-ivory mb-8">
+          <h2 className="font-display text-3xl lg:text-4xl font-semibold text-charcoal mb-8">
             {r.code} to {r.destination}: common questions
           </h2>
           <dl className="max-w-3xl flex flex-col gap-7">
             {r.faqs.map((f) => (
               <div key={f.q} className="flex flex-col gap-2">
-                <dt className="font-display text-xl font-semibold text-ivory">{f.q}</dt>
-                <dd className="text-base text-ivory-muted leading-relaxed">{f.a}</dd>
+                <dt className="font-display text-xl font-semibold text-charcoal">{f.q}</dt>
+                <dd className="text-base text-charcoal-muted leading-relaxed">{f.a}</dd>
               </div>
             ))}
           </dl>

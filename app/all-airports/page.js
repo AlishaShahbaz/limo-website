@@ -56,6 +56,14 @@ function byState() {
 export default function AllAirportsPage() {
   const groups = byState();
   const total = groups.reduce((n, g) => n + g.items.length, 0);
+  /* Grouping by state only earns its keep once a state holds more than one
+     airport. With one each it would be five headings above five half-empty
+     rows, so the whole set goes in a single grid and the state is named on
+     the card instead. */
+  const groupByState = groups.some((g) => g.items.length > 1);
+  const sections = groupByState
+    ? groups
+    : [{ stateName: null, items: groups.flatMap((g) => g.items) }];
 
   return (
     <>
@@ -80,14 +88,16 @@ export default function AllAirportsPage() {
         </div>
       </section>
 
-      {groups.map((g) => (
+      {sections.map((g) => (
         <section
-          key={g.stateName}
+          key={g.stateName || 'all'}
           className="bg-obsidian py-12 lg:py-16 border-b border-obsidian-border"
         >
           <div className="max-w-7xl mx-auto px-6 lg:px-12">
             <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
-              <h2 className="font-display text-3xl font-semibold text-ivory">{g.stateName}</h2>
+              <h2 className="font-display text-3xl font-semibold text-ivory">
+                {g.stateName || 'Airports we serve'}
+              </h2>
             </div>
 
             <ul className="grid gap-5 md:grid-cols-2">

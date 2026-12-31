@@ -52,7 +52,7 @@ export default function ServicesCorporateCarServicePage() {
           </div>
 
           <div className="lg:col-span-6 grid grid-cols-2 gap-4 items-center">
-            <Img src="/images/service-wedding.webp" alt={'Stretch limousine at a wedding venue entrance'} className="w-full aspect-[3/4] object-cover rounded-2xl border border-obsidian-border animate-float-slow" ratio="" />
+            <Img src="/images/service-corporate.webp" alt={'Chauffeur holding the door of a black sedan at a hotel entrance'} className="w-full aspect-[3/4] object-cover rounded-2xl border border-obsidian-border animate-float-slow" ratio="" />
             <Img src="/images/sprinter-interior.webp" alt={'Executive Sprinter interior'} className="w-full aspect-[3/4] object-cover rounded-2xl border border-obsidian-border" ratio="" />
           </div>
         </div>

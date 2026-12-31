@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
-import { graph, breadcrumbSchema } from '@/lib/schema';
+import { graph, breadcrumbSchema, faqSchema } from '@/lib/schema';
+import { rateCard } from '@/lib/rate-card';
+import { POLICY } from '@/lib/policy';
 import HeroBackdrop from '@/components/HeroBackdrop';
 
 export const metadata = {
@@ -15,10 +17,38 @@ const trail = [
   { name: 'Services' },
 ];
 
+
+const serviceFaqs = [
+  {
+    q: 'Which service do I book for an airport run?',
+    a: 'Airport transfers. It is a flat rate from your pickup address to the terminal or back, booked against the flight number, and it already contains the airport fee and gratuity.',
+  },
+  {
+    q: 'When is hourly cheaper than point to point?',
+    a: 'Once the day has three or more stops, or the schedule might slip. Two fixed journeys are usually cheaper booked separately; a morning of meetings is cheaper as a block, because the car is not re-dispatched each time.',
+  },
+  {
+    q: 'How many people fit in one vehicle?',
+    a: 'A sedan takes 3, an SUV 6, a Sprinter 14, a stretch 9 and a stretch SUV 16. Luggage is the real limit on an airport run, so the fleet page lists cases as well as seats.',
+  },
+  {
+    q: 'Is a wedding booked differently?',
+    a: 'Yes. A wedding is a timeline rather than a journey, so it is planned backwards from the ceremony time and confirmed with whoever is running the day. Its cancellation window is longer than a car booking.',
+  },
+];
+
+const compare = [
+  ['Airport transfers', 'One known journey to or from a terminal', 'Flat rate, agreed first', 'Flight number, not a clock time'],
+  ['Corporate car service', 'Client collection, roadshows, executive travel', 'Flat rate or hourly, billed centrally', 'One account, consolidated invoice'],
+  ['Hourly charter', 'A day with several stops, or one that may slip', `Hourly block, from ${rateCard.currency}${rateCard.vehicles.sedan.perHour} an hour, ${rateCard.vehicles.sedan.minHours}-hour minimum`, 'Car and chauffeur stay with you'],
+  ['Sprinter van', 'Groups of 8 to 14 with luggage', 'Flat rate or hourly', 'Everyone and the bags in one vehicle'],
+  ['Wedding cars', 'A timed plan around a ceremony', 'Quoted on the timeline', `Longer cancellation window (${POLICY.cancelLimo} days on a stretch)`],
+];
+
 export default function ServicesPage() {
   return (
     <>
-      <Schema data={graph(breadcrumbSchema(trail))} />
+      <Schema data={graph(breadcrumbSchema(trail), faqSchema(serviceFaqs))} />
 <Breadcrumb trail={trail} /><section className="relative overflow-hidden bg-obsidian py-20 lg:py-24 border-b border-obsidian-border"><HeroBackdrop kind="service" slug="overview" /><div className="relative max-w-7xl mx-auto px-6 lg:px-12"><div className="max-w-2xl flex flex-col gap-5">
       <span className="text-xs font-semibold uppercase tracking-widest text-champagne">Services</span>
       <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ivory leading-tight">Chauffeur Services</h1>
@@ -44,7 +74,57 @@ export default function ServicesPage() {
    <span className="text-xs font-semibold uppercase tracking-wider text-charcoal-muted mt-2">Read more &rarr;</span></Link></div></div></section><section className="bg-obsidian border-b border-obsidian-border py-14 lg:py-20 "><div className="max-w-7xl mx-auto px-6 lg:px-12"><div className="max-w-3xl flex flex-col gap-4">
   <h2 className="font-display text-3xl lg:text-4xl font-semibold text-ivory">Not sure which one you need?</h2>
   <p className="text-base text-ivory-muted leading-relaxed">The short version: one trip with a known start and end is a point-to-point airport or city booking. Three or more stops, or a schedule that might slip, is hourly. More than six people is a van. A wedding is its own thing, because it is a timeline rather than a journey.</p>
-  <p className="text-base text-ivory-muted leading-relaxed">If it is still not obvious, send the day's outline and we will tell you which is cheaper for it.</p></div></div></section><section className="bg-obsidian border-b border-obsidian-border py-14 lg:py-20 "><div className="max-w-7xl mx-auto px-6 lg:px-12"><h2 className="font-display text-2xl font-semibold text-ivory mb-6">Related</h2><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"><Link href="/cities" className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 card-hover-lift">
+  <p className="text-base text-ivory-muted leading-relaxed">If it is still not obvious, send the day's outline and we will tell you which is cheaper for it.</p></div></div></section>
+      <section className="bg-pearl border-y border-pearl-border py-12 lg:py-16">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <h2 className="font-display text-3xl font-semibold text-charcoal mb-3">
+            Which one, side by side
+          </h2>
+          <p className="text-base text-charcoal-muted leading-relaxed max-w-3xl mb-7">
+            The difference that matters is how the day is shaped, not how smart the car is.
+            The same vehicles run across all five.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse min-w-[720px]">
+              <thead>
+                <tr className="border-b border-pearl-border text-left">
+                  <th className="py-3 pr-4 font-semibold text-charcoal">Service</th>
+                  <th className="py-3 pr-4 font-semibold text-charcoal">Book it when</th>
+                  <th className="py-3 pr-4 font-semibold text-charcoal">How it is priced</th>
+                  <th className="py-3 font-semibold text-charcoal">What is different</th>
+                </tr>
+              </thead>
+              <tbody>
+                {compare.map((row) => (
+                  <tr key={row[0]} className="border-b border-pearl-border align-top">
+                    <td className="py-3 pr-4 font-semibold text-charcoal">{row[0]}</td>
+                    <td className="py-3 pr-4 text-charcoal-muted">{row[1]}</td>
+                    <td className="py-3 pr-4 text-charcoal-muted">{row[2]}</td>
+                    <td className="py-3 text-charcoal-muted">{row[3]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-obsidian border-b border-obsidian-border py-12 lg:py-16">
+        <div className="max-w-3xl mx-auto px-6 lg:px-12">
+          <h2 className="font-display text-3xl font-semibold text-ivory mb-7">
+            Questions about booking a service
+          </h2>
+          <dl className="flex flex-col gap-6">
+            {serviceFaqs.map((f) => (
+              <div key={f.q} className="border-b border-obsidian-border pb-6 last:border-0">
+                <dt className="font-display text-lg font-semibold text-ivory mb-2">{f.q}</dt>
+                <dd className="text-base text-ivory-muted leading-relaxed">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+<section className="bg-obsidian border-b border-obsidian-border py-14 lg:py-20 "><div className="max-w-7xl mx-auto px-6 lg:px-12"><h2 className="font-display text-2xl font-semibold text-ivory mb-6">Related</h2><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"><Link href="/cities" className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 card-hover-lift">
       <span className="font-semibold text-ivory">Cities</span><p className="text-sm text-ivory-muted mt-1">The five metros we cover.</p></Link><Link href="/fleet" className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 card-hover-lift">
       <span className="font-semibold text-ivory">Fleet</span><p className="text-sm text-ivory-muted mt-1">Seats and luggage by vehicle.</p></Link><Link href="/contact" className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 card-hover-lift">
       <span className="font-semibold text-ivory">Contact</span><p className="text-sm text-ivory-muted mt-1">Ask dispatch a question.</p></Link><Link href="/booking" className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 card-hover-lift">

@@ -3,7 +3,9 @@ import Breadcrumb from '@/components/Breadcrumb';
 import Schema from '@/components/Schema';
 import { guides } from '@/lib/guides';
 import { imageSrc } from '@/lib/images';
-import { graph, breadcrumbSchema } from '@/lib/schema';
+import { graph, breadcrumbSchema, faqSchema } from '@/lib/schema';
+import { rateCard } from '@/lib/rate-card';
+import { POLICY } from '@/lib/policy';
 
 export const metadata = {
   title: 'Guides | What a Car Service Costs and How to Book One',
@@ -17,10 +19,26 @@ const trail = [
   { name: 'Guides' },
 ];
 
+
+const guideFaqs = [
+  {
+    q: 'Why publish prices when nobody else does?',
+    a: 'Because the question people actually ask is what it costs, and a quote form is not an answer. Every figure in these guides is generated from the same rate card the checkout uses, so none of them can drift out of date on their own.',
+  },
+  {
+    q: 'Are these guides written to sell to me?',
+    a: 'They are written to be accurate first. The airport cost guide says plainly that two of the three operators we quoted came in under us, and the Uber comparison names the two situations where Uber Black is the better choice.',
+  },
+  {
+    q: 'How current are the numbers?',
+    a: `Our own rates update the moment the rate card changes, because the page reads from it rather than repeating it. Figures quoted from other companies carry the date they were read, so you can see how old they are.`,
+  },
+];
+
 export default function GuidesPage() {
   return (
     <>
-      <Schema data={graph(breadcrumbSchema(trail))} />
+      <Schema data={graph(breadcrumbSchema(trail), faqSchema(guideFaqs))} />
 
       <Breadcrumb trail={trail} />
 
@@ -78,6 +96,67 @@ export default function GuidesPage() {
         </div>
       </section>
 
+
+      <section className="bg-pearl border-y border-pearl-border py-12 lg:py-16">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="grid gap-10 lg:grid-cols-2">
+            <div>
+              <h2 className="font-display text-3xl font-semibold text-charcoal mb-3">
+                What these four answer
+              </h2>
+              <ul className="flex flex-col gap-3">
+                {[
+                  ['What an airport car service costs', 'The published total for every route we have measured, what is already inside it, and what three other operators quoted on the same runs.'],
+                  ['What a limo costs per hour', `Five vehicle classes with their hourly rate and minimum hours, from ${rateCard.currency}${rateCard.vehicles.sedan.perHour}, set against published 2026 operator and consumer rates.`],
+                  ['Black car service against Uber Black', 'Seats, luggage, the airport grace period, how far ahead each can be booked, and the two cases where Uber is the better answer.'],
+                  ['How far ahead to book', 'What actually needs notice and what does not, with the real cancellation windows rather than a vague "as early as possible".'],
+                ].map(([t, d]) => (
+                  <li key={t} className="border-l-2 border-champagne pl-4">
+                    <span className="block font-semibold text-charcoal text-sm">{t}</span>
+                    <span className="block text-sm text-charcoal-muted leading-relaxed mt-0.5">{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="font-display text-3xl font-semibold text-charcoal mb-3">
+                The figures behind them
+              </h2>
+              <ul className="flex flex-col gap-3">
+                {[
+                  [`${rateCard.currency}${POLICY.airportFee} airport fee`, 'Added once, when either end of the journey is an airport.'],
+                  [`${POLICY.gratuity}% gratuity`, 'Calculated on the base fare only, never on the fees, and already inside every total shown.'],
+                  [`${POLICY.waitAirport} minutes free at an airport`, 'Counted from landing rather than from a booked time.'],
+                  [`${POLICY.cancelCar} hours to cancel a car`, `${POLICY.cancelLimo} days on a stretch limousine, ${POLICY.cancelCoach} days on a coach.`],
+                ].map(([t, d]) => (
+                  <li key={t} className="border-l-2 border-champagne pl-4">
+                    <span className="block font-semibold text-charcoal text-sm">{t}</span>
+                    <span className="block text-sm text-charcoal-muted leading-relaxed mt-0.5">{d}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-charcoal-muted leading-relaxed mt-5">
+                The full terms, including waiting time and cancellation, are on the{' '}
+                <Link href="/terms" className="text-champagne-ink underline hover:no-underline">terms page</Link>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-obsidian border-b border-obsidian-border py-12 lg:py-16">
+        <div className="max-w-3xl mx-auto px-6 lg:px-12">
+          <h2 className="font-display text-3xl font-semibold text-ivory mb-7">About these guides</h2>
+          <dl className="flex flex-col gap-6">
+            {guideFaqs.map((f) => (
+              <div key={f.q} className="border-b border-obsidian-border pb-6 last:border-0">
+                <dt className="font-display text-lg font-semibold text-ivory mb-2">{f.q}</dt>
+                <dd className="text-base text-ivory-muted leading-relaxed">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
       <section className="bg-pearl border-y border-pearl-border py-12 lg:py-16">
         <div className="max-w-3xl mx-auto px-6 lg:px-12">
           <h2 className="font-display text-2xl font-semibold text-charcoal mb-3">

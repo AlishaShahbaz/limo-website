@@ -34,6 +34,13 @@ export const metadata = {
     locale: 'en_US',
   },
   robots: { index: true, follow: true },
+  /* Site-verification tags. Each one proves to a platform that we control
+     this domain; they render as <meta> in the head of every page and must
+     not be removed, or the claim is revoked on the next re-check.
+       p:domain_verify — Pinterest, claimed 1 Jan 2027. */
+  other: {
+    'p:domain_verify': '5ac7b97ab25bbf5d73cff0addd7cf4ef',
+  },
 };
 
 export default function RootLayout({ children }) {

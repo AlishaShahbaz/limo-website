@@ -66,6 +66,8 @@ export default function CityFinder() {
                 src={`/images/city-${c.citySlug}.webp`}
                 alt=""
                 aria-hidden="true"
+                width={1200}
+                height={900}
                 loading="lazy"
                 decoding="async"
                 className="w-20 h-20 shrink-0 rounded-lg object-cover object-[center_32%]"

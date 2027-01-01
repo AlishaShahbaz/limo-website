@@ -4,8 +4,10 @@
 
 @layer base {
   :root {
-    /* Fonts arrive via <link> in layout.js. To self-host them later, swap in
-       next/font and point these two variables at its CSS variables. */
+    /* The families themselves are self-hosted: app/layout.js imports the
+       @fontsource woff2 files, which register these exact names through
+       @font-face. Nothing is fetched from fonts.googleapis.com. Renaming
+       either family here means changing the imports in layout.js too. */
     --font-display: 'Cormorant Garamond';
     --font-sans: 'Plus Jakarta Sans';
   }

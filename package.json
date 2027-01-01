@@ -9,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^6.0.3",
+    "@fontsource/plus-jakarta-sans": "^6.0.2",
     "next": "^15.5.31",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

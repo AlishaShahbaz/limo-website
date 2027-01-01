@@ -27,9 +27,16 @@ export default function Img({
     return (
       <div className={`${ratio} overflow-hidden ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
+        {/* width and height are nominal: the wrapper sets the real box with
+            an aspect-ratio class and the image fills it. They are here so the
+            browser knows the ratio before the file arrives, which is what
+            Lighthouse's "image elements do not have explicit width and
+            height" audit asks for. */}
         <img
           src={src}
           alt={alt}
+          width={1200}
+          height={900}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           className={`w-full h-full object-cover ${imgClassName}`}

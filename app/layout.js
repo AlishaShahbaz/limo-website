@@ -1,3 +1,23 @@
+/* Fonts are SELF-HOSTED, not pulled from fonts.googleapis.com.
+
+   The <link rel="stylesheet"> to Google Fonts that used to sit in <head> was
+   render-blocking: Lighthouse measured 650ms of element render delay against
+   an LCP of 3.1s on mobile, while the hero image itself needed only 110ms to
+   find, fetch and decode. The browser could not paint until a stylesheet on
+   somebody else's domain had been resolved, connected to and parsed.
+
+   These imports are the same two families, latin subset only, shipped as
+   woff2 in the repo's own bundle and served from our own domain. Same design,
+   no third-party round trip. Only the weights the site actually uses are
+   imported - adding one here adds a file to the bundle. */
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-700.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/plus-jakarta-sans/latin-400.css';
+import '@fontsource/plus-jakarta-sans/latin-500.css';
+import '@fontsource/plus-jakarta-sans/latin-600.css';
+import '@fontsource/plus-jakarta-sans/latin-700.css';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -46,14 +66,6 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-        />
-      </head>
       <body className="min-h-screen flex flex-col">
         {/* Organization and WebSite sit in the layout, so they are on every
             page and cannot be dropped by a page rewrite. */}

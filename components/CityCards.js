@@ -28,6 +28,8 @@ function CityMedia({ city }) {
       <img
         src={`/images/city-${slug}.webp`}
         alt={`${city.cityName}, ${city.stateName}`}
+        width={1200}
+        height={900}
         loading="lazy"
         decoding="async"
         className="w-full h-[212px] object-cover transition-transform duration-700 group-hover:scale-[1.035]"

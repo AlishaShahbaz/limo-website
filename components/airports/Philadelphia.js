@@ -271,7 +271,7 @@ export default function PhiladelphiaAirport({ trail }) {
         <span className="text-xs font-semibold uppercase tracking-widest text-champagne">Timing</span>
         <h2 className="font-display text-3xl lg:text-4xl font-semibold text-ivory">When should the car collect you for a flight out of PHL?</h2>
         <p className="text-base text-ivory-muted leading-relaxed">
-          The honest answer is that the drive is rarely the problem at PHL &mdash; the security line is. Our usual guidance is to be at the terminal two hours before a domestic departure and three before international, then work backwards using the peak column in the table above.
+          The honest answer is that the drive is rarely the problem at PHL; the security line is. Our usual guidance is to be at the terminal two hours before a domestic departure and three before international, then work backwards using the peak column in the table above.
         </p>
         <p className="text-base text-ivory-muted leading-relaxed">
           Tell us the flight number rather than a pickup time, and we will set the pickup ourselves and move it if the aircraft moves.
@@ -388,13 +388,13 @@ export default function PhiladelphiaAirport({ trail }) {
           Airport limo and car service from PHL across the whole region, not only the city line:
         </p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-ivory-muted">
-          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Philadelphia County &mdash; Center City, University City, Old City, Northern Liberties, Fishtown, Manayunk, Chestnut Hill</li>
-          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Delaware County &mdash; Media, Swarthmore, Springfield, Chester</li>
-          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Montgomery County &mdash; King of Prussia, Conshohocken, Norristown, Ardmore</li>
-          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Chester County &mdash; West Chester, Malvern, Exton</li>
-          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Bucks County &mdash; Newtown, Doylestown, Yardley</li>
-          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> South Jersey &mdash; Cherry Hill, Haddonfield, Moorestown, Mount Laurel</li>
-          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> New Castle County, DE &mdash; Wilmington, Newark</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Philadelphia County: Center City, University City, Old City, Northern Liberties, Fishtown, Manayunk, Chestnut Hill</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Delaware County: Media, Swarthmore, Springfield, Chester</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Montgomery County: King of Prussia, Conshohocken, Norristown, Ardmore</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Chester County: West Chester, Malvern, Exton</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> Bucks County: Newtown, Doylestown, Yardley</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> South Jersey: Cherry Hill, Haddonfield, Moorestown, Mount Laurel</li>
+          <li className="flex gap-2"><span className="text-champagne" aria-hidden="true">&bull;</span> New Castle County, DE: Wilmington, Newark</li>
         </ul>
       </div>
     </div>
@@ -442,7 +442,7 @@ export default function PhiladelphiaAirport({ trail }) {
       <h2 className="font-display text-2xl font-semibold text-ivory">Related</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link href="/services/airport-transfers" className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 card-hover-lift"><span className="font-semibold text-ivory">Airport transfers</span><p className="text-sm text-ivory-muted mt-1">How flat-rate airport service works across every city we cover.</p></Link>
-        <Link href="/fleet" className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 card-hover-lift"><span className="font-semibold text-ivory">The fleet</span><p className="text-sm text-ivory-muted mt-1">Sedan, SUV and Sprinter van &mdash; seats and luggage capacity.</p></Link>
+        <Link href="/fleet" className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 card-hover-lift"><span className="font-semibold text-ivory">The fleet</span><p className="text-sm text-ivory-muted mt-1">Sedan, SUV and Sprinter van: seats and luggage capacity.</p></Link>
         <Link href="/services/corporate-car-service" className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 card-hover-lift"><span className="font-semibold text-ivory">Corporate travel</span><p className="text-sm text-ivory-muted mt-1">Roadshows, client collection and central billing.</p></Link>
         <Link href="/booking" className="bg-obsidian-elevated border border-obsidian-border rounded-xl p-5 card-hover-lift"><span className="font-semibold text-ivory">Get a flat rate</span><p className="text-sm text-ivory-muted mt-1">Quote your PHL transfer before you book.</p></Link>
       </div>

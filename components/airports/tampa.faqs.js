@@ -1,7 +1,7 @@
 export const faqs = [
   {
     q: 'Where does a car service pick up at Tampa airport?',
-    a: 'At the Level 1 kerb outside baggage claim in the Main Terminal. TPA does not publish a numbered limo zone the way some airports do, so your chauffeur confirms the exact spot once your flight lands — which side of the terminal you come out on depends on your airline.',
+    a: 'At the Level 1 kerb outside baggage claim in the Main Terminal. TPA does not publish a numbered limo zone the way some airports do, so your chauffeur confirms the exact spot once your flight lands; which side of the terminal you come out on depends on your airline.',
   },
   {
     q: 'What is the Red side and the Blue side?',
@@ -13,7 +13,7 @@ export const faqs = [
   },
   {
     q: 'How do the airsides work?',
-    a: 'TPA has one Main Terminal and four airsides — A, C, E and F — each reached by its own automated people mover from Level 3. You ride back to the Main Terminal before you reach baggage claim, so allow a few minutes more than the aircraft door time when you estimate your own arrival.',
+    a: 'TPA has one Main Terminal and four airsides (A, C, E and F), each reached by its own automated people mover from Level 3. You ride back to the Main Terminal before you reach baggage claim, so allow a few minutes more than the aircraft door time when you estimate your own arrival.',
   },
   {
     q: 'Can the chauffeur meet me at TPA baggage claim?',

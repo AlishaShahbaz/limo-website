@@ -176,7 +176,7 @@ export default function CitiesPage() {
             What each city gets booked for
           </h2>
           <p className="text-base text-ivory-muted leading-relaxed max-w-3xl mb-8">
-            The service standard is identical everywhere. The work is not &mdash; each metro
+            The service standard is identical everywhere. The work is not. Each metro
             has its own pattern, and the city page is written around it.
           </p>
 

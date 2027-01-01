@@ -59,7 +59,7 @@ export default function TermsPage() {
             </h1>
             <p className="text-base text-ivory-muted leading-relaxed">
               The whole of it, in plain English, on one page. If anything here is unclear, ask before
-              you book rather than after &mdash; email{' '}
+              you book rather than after. Email{' '}
               <a href={`mailto:${site.email}`} className="text-champagne">{site.email}</a>.
             </p>
           </div>
@@ -89,7 +89,7 @@ export default function TermsPage() {
               <P>
                 Address pickups include {POLICY.waitCurb} minutes free. Airport pickups include{' '}
                 {POLICY.waitAirport} minutes free, counted from the moment the aircraft lands rather
-                than from the time you booked &mdash; we track the flight, so a delayed arrival does
+                than from the time you booked. We track the flight, so a delayed arrival does
                 not cost you the car.
               </P>
               <P>
@@ -144,8 +144,8 @@ export default function TermsPage() {
             <Section id="vehicle" title="The vehicle you get">
               <P>
                 You book a class, not a registration plate. The cars come from licensed local
-                operators and the fleet differs between cities, so we guarantee the class &mdash; the
-                seats, the luggage capacity and the standard &mdash; rather than a particular make. If
+                operators and the fleet differs between cities, so we guarantee the class (the
+                seats, the luggage capacity and the standard) rather than a particular make. If
                 you need a specific vehicle, ask before booking and we will tell you honestly whether
                 it is available on that date.
               </P>
@@ -167,7 +167,7 @@ export default function TermsPage() {
             <Section id="liability" title="Delays outside our control">
               <P>
                 We plan around traffic and we track flights, and the great majority of trips run to
-                time. We are not liable for losses caused by events nobody can control &mdash; weather,
+                time. We are not liable for losses caused by events nobody can control: weather,
                 road closures, accidents, civil disruption. If a trip cannot run for a reason of that
                 kind, you are refunded in full.
               </P>

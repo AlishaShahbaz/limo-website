@@ -373,7 +373,7 @@ export default function AllAirportsPage() {
                 Send the airline, flight number and date. At most of these airports the chauffeur
                 holds in a staging area and is called forward as you reach the assigned zone, so
                 the car arrives when you do rather than circling the terminal. Where the airport
-                permits a chauffeur inside &mdash; Austin is the clearest case &mdash; you can be
+                permits a chauffeur inside, and Austin is the clearest case, you can be
                 met at baggage claim instead.
               </p>
             </div>

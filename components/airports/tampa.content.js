@@ -30,11 +30,11 @@ export const tampaContent = {
       list: {
         heading: 'Who goes where at TPA',
         items: [
-          'Taxis — kerbside outside baggage claim, at Red 1 and Blue 2',
-          'Uber and Lyft — Red Express Curbside, Blue Express Curbside, or the remote SkyCenter One kerb',
-          'Chartered and hotel buses — the four quad lots on Level 1: Blue 1, Blue 2, Red 1, Red 2',
-          'Rental cars — the Rental Car Center, reached by the SkyConnect train',
-          'Pre-arranged cars — no published zone; confirmed with you on the day',
+          'Taxis: kerbside outside baggage claim, at Red 1 and Blue 2',
+          'Uber and Lyft: Red Express Curbside, Blue Express Curbside, or the remote SkyCenter One kerb',
+          'Chartered and hotel buses: the four quad lots on Level 1: Blue 1, Blue 2, Red 1, Red 2',
+          'Rental cars: the Rental Car Center, reached by the SkyConnect train',
+          'Pre-arranged cars: no published zone; confirmed with you on the day',
         ],
       },
     },
@@ -42,7 +42,7 @@ export const tampaContent = {
       heading: 'This is an airport where pre-booking genuinely helps',
       body: [
         'That is not true everywhere. At plenty of airports the rideshare kerb is twenty steps from the bags and a pre-booked car saves you very little. TPA is not one of them.',
-        'The airport sends rideshare passengers to the Red or Blue Express Curbside, or out to the remote kerb at SkyCenter One — away from where your luggage arrives. It also adds a $6.50 service fee to departing rides. A pre-booked car meets you at the baggage claim kerb instead, or inside at the carousel if you ask for meet-and-greet.',
+        'The airport sends rideshare passengers to the Red or Blue Express Curbside, or out to the remote kerb at SkyCenter One, away from where your luggage arrives. It also adds a $6.50 service fee to departing rides. A pre-booked car meets you at the baggage claim kerb instead, or inside at the carousel if you ask for meet-and-greet.',
         'The other half of it is the airsides. TPA has one Main Terminal and four airsides, A, C, E and F, each reached by its own automated people mover from Level 3. You ride back in before you reach your bags, so the gap between the aircraft door opening and you standing at the kerb is longer here than the terminal map suggests.',
       ],
       facts: [

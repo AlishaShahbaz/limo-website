@@ -99,7 +99,7 @@ export default function RoutePage({ params }) {
               <strong className="text-ivory font-semibold">{d.miles} measured miles</strong> and
               normally takes{' '}
               <strong className="text-ivory font-semibold">{r.typicalMinutes} minutes</strong>
-              {r.worstCase ? <> &mdash; {r.worstCase}</> : null}.
+              {r.worstCase ? <>, {r.worstCase}</> : null}.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1">
@@ -291,7 +291,7 @@ export default function RoutePage({ params }) {
             <ul className="flex flex-col gap-2">
               {r.sources.map((s) => (
                 <li key={s.label} className="text-sm text-ivory-muted leading-relaxed">
-                  <span className="font-semibold text-ivory">{s.label}</span> &mdash; {s.note}
+                  <span className="font-semibold text-ivory">{s.label}</span>: {s.note}
                 </li>
               ))}
             </ul>

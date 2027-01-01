@@ -18,7 +18,7 @@ export const austinContent = {
       body: [
         'Since 1 April 2026 every airline at AUS flies from the Barbara Jordan Terminal. Allegiant and Frontier moved across when the South Terminal closed, and the South Terminal is no longer in use.',
         'That is a simplification worth knowing, because older booking confirmations, printed guides and plenty of still-published web pages send budget-airline passengers to a terminal that is shut. If anything tells you to go to the South Terminal, it is out of date.',
-        'Baggage claim is on the lower level of the Barbara Jordan Terminal. Pre-arranged cars use the ground transportation area on that level, which is a different kerb from the rideshare zone — rideshare passengers follow green TNC signage to their own area.',
+        'Baggage claim is on the lower level of the Barbara Jordan Terminal. Pre-arranged cars use the ground transportation area on that level, which is a different kerb from the rideshare zone; rideshare passengers follow green TNC signage to their own area.',
       ],
       facts: [
         { label: 'Terminal', value: 'Barbara Jordan, all airlines' },

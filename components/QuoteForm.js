@@ -102,7 +102,7 @@ export default function QuoteForm({ children, className }) {
           className="mt-4 rounded-lg border border-champagne/40 bg-champagne/5 px-4 py-3.5"
         >
           <p className="text-sm text-ivory leading-relaxed">
-            Thank you &mdash; your enquiry is with us. We reply with the rate in writing,
+            Thank you. Your enquiry is with us. We reply with the rate in writing,
             normally the same day.
           </p>
         </div>

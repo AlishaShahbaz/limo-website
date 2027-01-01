@@ -20,7 +20,7 @@ export const faqs = [
     a: 'It is worth doing. Austin Transportation and Public Works publishes a list of permitted ground transportation providers for the airport. Asking an operator whether they are on it is a fair question, and a straight answer tells you something about them.',
   },
   {
-    q: 'Austin has no convention centre right now — does that change anything?',
+    q: 'Austin has no convention centre right now, so does that change anything?',
     a: 'It changes the shape of a business trip. The Austin Convention Center closed in April 2025 and its replacement does not open until spring 2029, so conferences are spread across hotels and smaller venues. A day can mean three or four stops, which an hourly charter usually covers more cheaply than separate transfers.',
   },
   {

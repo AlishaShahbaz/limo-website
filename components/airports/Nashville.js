@@ -96,8 +96,8 @@ export default function NashvilleAirport({ trail }) {
                 </p>
                 <ul className="flex flex-col gap-2.5 text-sm text-charcoal-muted">
                   {[
-                    'Limousines and pre-arranged cars — South Wing',
-                    'Taxis — South Wing',
+                    'Limousines and pre-arranged cars: South Wing',
+                    'Taxis: South Wing',
                     'Uber and Lyft',
                     'Hotel shuttles',
                     'Off-airport shuttles and buses',
@@ -148,7 +148,7 @@ export default function NashvilleAirport({ trail }) {
               <p className="text-base text-ivory-muted leading-relaxed">
                 Two parts of it change things on the ground today. Concourse A is closed
                 and being rebuilt as a 16-gate concourse, with two more baggage claim
-                units, 24 ticket counters and two 120-foot walkways &mdash; 374,000
+                units, 24 ticket counters and two 120-foot walkways: 374,000
                 square feet added in total. And Lot A closed in July 2026 so a new
                 parking garage and rental car facility can go up on it.
               </p>
@@ -200,7 +200,7 @@ export default function NashvilleAirport({ trail }) {
             <p className="text-base text-charcoal-muted leading-relaxed">
               Two honest notes on the numbers below. They are to the middle of each
               area, not to a specific address, so your own trip can sit either side of
-              them &mdash; Brentwood stretches far enough that two addresses in it can
+              them. Brentwood stretches far enough that two addresses in it can
               be ten minutes apart. And they are typical times, not a promise: a wreck
               on I-40 rewrites all of them.
             </p>

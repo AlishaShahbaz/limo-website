@@ -29,7 +29,7 @@ const TERMS = [
   },
   {
     key: 'authCharge',
-    text: 'I authorize one charge for the total shown. Gratuity is already inside that total and is not added again at checkout. Any later charge — extra waiting time, added stops, incidentals — is confirmed with me separately before it is taken.',
+    text: 'I authorize one charge for the total shown. Gratuity is already inside that total and is not added again at checkout. Any later charge (extra waiting time, added stops, incidentals) is confirmed with me separately before it is taken.',
   },
   {
     key: 'authTerms',

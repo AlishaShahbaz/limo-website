@@ -1,7 +1,7 @@
 export const faqs = [
   {
     q: 'Where does a car service pick up at Charlotte airport?',
-    a: 'In the commercial lanes nearest the terminal. CLT separates traffic by vehicle type rather than by kerb number: commercial vehicles — shuttles, buses, taxis, rideshare and limousines — use the inside lanes closest to the building, and private cars use the outside lanes. Your chauffeur confirms the exact point once your flight is on the ground.',
+    a: 'In the commercial lanes nearest the terminal. CLT separates traffic by vehicle type rather than by kerb number: commercial vehicles (shuttles, buses, taxis, rideshare and limousines) use the inside lanes closest to the building, and private cars use the outside lanes. Your chauffeur confirms the exact point once your flight is on the ground.',
   },
   {
     q: 'Why is the Uber pickup upstairs at CLT?',

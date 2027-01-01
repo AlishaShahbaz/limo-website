@@ -42,7 +42,7 @@ const CLASSES = [
     blurb:
       'A small group in one vehicle rather than three cars. Everybody arrives together, there is one rate rather than three, and the luggage goes with the people.',
     good: ['Groups of eight to fourteen', 'Corporate teams moving between venues', 'Conference and roadshow days'],
-    watch: 'Height clearance matters. Some city-centre hotel entrances and car parks will not take a Sprinter — tell us the address and we will check.',
+    watch: 'Height clearance matters. Some city-centre hotel entrances and car parks will not take a Sprinter, so tell us the address and we will check.',
   },
   {
     key: 'stretch9',
@@ -56,7 +56,7 @@ const CLASSES = [
     blurb:
       'The same car built longer, on an SUV chassis. It takes a full wedding party or a table of guests in one vehicle instead of two.',
     good: ['Wedding parties travelling together', 'Birthdays and anniversaries', 'Nights out for a large group'],
-    watch: 'Length is the catch, not seats. Narrow streets, multi-storey car parks and some hotel forecourts cannot take one — give us the address and we will check it before you book.',
+    watch: 'Length is the catch, not seats. Narrow streets, multi-storey car parks and some hotel forecourts cannot take one, so give us the address and we will check it before you book.',
   },
   {
     key: 'minicoach',
@@ -125,8 +125,8 @@ export default function FleetPage() {
             </h1>
             <p className="text-base text-ivory-muted leading-relaxed">
               We book by vehicle class rather than by model. The cars come from licensed,
-              insured local operators, so the exact badge differs between cities &mdash;
-              what does not differ is the number of seats, the amount of luggage that
+              insured local operators, so the exact badge differs between cities.
+              What does not differ is the number of seats, the amount of luggage that
               fits and the standard the car turns up in.
             </p>
             <p className="text-base text-ivory-muted leading-relaxed">
@@ -184,7 +184,7 @@ export default function FleetPage() {
           </div>
           <p className="text-xs text-charcoal-muted mt-5 max-w-3xl leading-relaxed">
             Maximums, not comfortable numbers. A vehicle at its passenger limit is rarely
-            at its luggage limit at the same time &mdash; if you are close to both, tell us
+            at its luggage limit at the same time. If you are close to both, tell us
             and we will say which class actually works.
           </p>
           <p className="text-sm text-charcoal-muted mt-4 max-w-3xl leading-relaxed">

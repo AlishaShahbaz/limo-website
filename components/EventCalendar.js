@@ -43,7 +43,7 @@ export default function EventCalendar({ calendar, cityName }) {
         { v: total.toLocaleString(), l: 'visitors expected in total' },
         {
           v: biggest.attendance.toLocaleString(),
-          l: `largest single event — ${biggest.name.split(' ').slice(0, 3).join(' ')}`,
+          l: `largest single event: ${biggest.name.split(' ').slice(0, 3).join(' ')}`,
         },
       ]
     : [
@@ -54,7 +54,7 @@ export default function EventCalendar({ calendar, cityName }) {
         },
         {
           v: longest.dates.split(' ')[0],
-          l: `longest run — ${longest.name.split(' ').slice(0, 3).join(' ')}`,
+          l: `longest run: ${longest.name.split(' ').slice(0, 3).join(' ')}`,
         },
       ];
 
@@ -127,7 +127,7 @@ export default function EventCalendar({ calendar, cityName }) {
             >
               {calendar.source.name}
             </a>
-            , checked {calendar.source.checked}. Dates can change — confirm with the
+            , checked {calendar.source.checked}. Dates can change, so confirm with the
             organiser before you travel.
           </p>
           <Link

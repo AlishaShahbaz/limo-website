@@ -16,13 +16,13 @@ export const charlotteContent = {
     {
       heading: 'CLT splits its kerbs by vehicle type, not by zone number',
       body: [
-        'Most airports give each kind of ride a numbered kerb and send you to a number. Charlotte does it by lane instead. Under the Elevated Roadway and Terminal Curb Front project the airport put commercial vehicles — shuttles, buses, taxis, rideshare and limousines — into the inside lanes nearest the terminal, and private cars into the outside lanes further out.',
+        'Most airports give each kind of ride a numbered kerb and send you to a number. Charlotte does it by lane instead. Under the Elevated Roadway and Terminal Curb Front project the airport put commercial vehicles (shuttles, buses, taxis, rideshare and limousines) into the inside lanes nearest the terminal, and private cars into the outside lanes further out.',
         'So there is no zone number to memorise. What there is instead is a lane position, and a chauffeur who confirms the exact point once your aircraft is on the ground. If you are being collected by a friend in their own car, they are in a different set of lanes from your chauffeur.',
         'Baggage claim is on the lower level. The terminal itself is simpler than its size suggests: one main building with concourses A through E, all past security and all within walking distance of one another. Unlike most hubs this large, there is no train between concourses.',
       ],
       facts: [
         { label: 'Terminal', value: 'One, concourses A to E' },
-        { label: 'Between concourses', value: 'Walking — no train' },
+        { label: 'Between concourses', value: 'Walking, no train' },
         { label: 'Baggage claim', value: 'Lower level' },
         { label: 'Commercial vehicles', value: 'Inside lanes, nearest the terminal' },
         { label: 'Private cars', value: 'Outside lanes' },

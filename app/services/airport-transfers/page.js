@@ -21,7 +21,7 @@ const trail = [
 
 /* Mirrors the questions rendered on this page. */
 const faqs = [
-  { q: 'What happens if my flight is delayed or lands early?', a: 'We adjust your chauffeur\'s staging time automatically using live FAA flight data—there is no extra charge for flight delays.' },
+  { q: 'What happens if my flight is delayed or lands early?', a: 'We adjust your chauffeur\'s staging time automatically using live FAA flight data, and there is no extra charge for flight delays.' },
   { q: 'Where do I meet my chauffeur for Inside Meet & Greet?', a: 'For domestic arrivals, your chauffeur waits at your designated baggage carousel. For international flights, they meet you immediately outside the customs exit doors.' },
   { q: 'Do you coordinate with private FBO terminals?', a: 'Yes. Give us the tail number and the FBO name and we arrange ramp-side access where airport security permits it. Access rules differ by airport, so confirm with us when you book.' },
 ];
@@ -232,7 +232,7 @@ export default function ServicesAirportTransfersPage() {
                 <Icon name="add" className="text-charcoal-muted transition-transform group-open:rotate-45" />
               </summary>
               <p className="text-sm text-charcoal-muted mt-3 pr-8 leading-relaxed">
-                We adjust your chauffeur&#39;s staging time automatically using live FAA flight data—there is no extra charge for flight delays.
+                We adjust your chauffeur&#39;s staging time automatically using live FAA flight data, and there is no extra charge for flight delays.
               </p>
             </details>
 

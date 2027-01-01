@@ -20,7 +20,7 @@ export const metadata = {
 const faqs = [
   { q: 'How does all-inclusive pricing work?', a: 'Your quote shows one total price for your selected trip, including tolls, standard waiting time, and chauffeur gratuity.' },
   { q: 'Do you track my flight?', a: 'Yes. We monitor commercial and private flight arrivals in real time so your chauffeur is staged precisely when you land.' },
-  { q: 'Are your chauffeurs licensed professionals?', a: 'Every ride is handled by a licensed, insured, and background-checked professional chauffeur—never a rideshare driver.' },
+  { q: 'Are your chauffeurs licensed professionals?', a: 'Every ride is handled by a licensed, insured, and background-checked professional chauffeur, never a rideshare driver.' },
   { q: 'What if my plans change?', a: 'Contact our 24/7 reservations desk anytime to update pickup windows, add stops, or adjust your vehicle class.' },
 ];
 
@@ -160,7 +160,7 @@ export default function HomePage() {
                 <Icon name="add" className="text-charcoal-muted transition-transform group-open:rotate-45" />
               </summary>
               <p className="text-sm text-charcoal-muted mt-3 pr-8 leading-relaxed">
-                Every ride is handled by a licensed, insured, and background-checked professional chauffeur—never a rideshare driver.
+                Every ride is handled by a licensed, insured, and background-checked professional chauffeur, never a rideshare driver.
               </p>
             </details>
 

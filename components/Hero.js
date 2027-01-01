@@ -87,7 +87,7 @@ export default function Hero() {
         </h1>
         <p className="mt-4 max-w-2xl text-sm lg:text-base text-ivory/90 leading-relaxed">
           Airport transfers, executive journeys and private rides in five US metros
-          &mdash; with one flat rate agreed before you book.
+          with one flat rate agreed before you book.
         </p>
 
         {/* Claims that are true today, in place of the design's star rating */}

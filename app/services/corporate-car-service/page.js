@@ -97,7 +97,7 @@ export default function ServicesCorporateCarServicePage() {
                 </h3>
                 <ol className="flex flex-col gap-4">
                   {[
-                    ['Who is driving?', 'Not "a driver" — a named chauffeur, known before the journey, who the traveller can verify at the kerb.'],
+                    ['Who is driving?', 'Not "a driver" but a named chauffeur, known before the journey, who the traveller can verify at the kerb.'],
                     ['What are they driving?', 'A specific vehicle on a commercial registration, not whatever the driver owns.'],
                     ['How is it insured?', 'Commercial cover on both driver and vehicle. Personal motor policies generally exclude carrying passengers for hire.'],
                     ['Who do you call?', 'A dispatcher who can reach the chauffeur, not an in-app report form that answers tomorrow.'],
@@ -129,7 +129,7 @@ export default function ServicesCorporateCarServicePage() {
             <p className="text-base text-ivory-muted leading-relaxed">
               Rideshare cover is not one policy. It is tiered, and which tier applies
               depends on what the driver&rsquo;s app was doing at the moment of the
-              incident &mdash; offline, waiting for a request, en route to a pickup, or
+              incident: offline, waiting for a request, en route to a pickup, or
               carrying a passenger. The limits differ between those states.
             </p>
             <p className="text-base text-ivory-muted leading-relaxed">
